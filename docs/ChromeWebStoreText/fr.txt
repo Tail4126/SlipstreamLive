@@ -18,6 +18,12 @@ Les valeurs par défaut sont réglées par site et par navigateur. Les directs i
 
 Certains sites, dont Kick, ne fonctionnent qu'avec ton autorisation : ouvre la fenêtre des réglages sur ce site et clique sur « Activer sur ce site ». D'ici là, l'extension n'a aucun accès à ce site.
 
+■ Ce qu'il peut faire, et ce qu'il ne peut pas faire
+
+Ton navigateur lit le direct en gardant une petite réserve (la mémoire tampon) de l'image et du son envoyés par le serveur du site. Slipstream Live accélère tant que cette réserve est grande, pour rattraper le direct. Comme il travaille au plus près du direct, la lecture peut parfois être un peu moins régulière. Si cela te gêne, règle « Ajuster automatiquement le seuil de tampon » sur « Stable ». Sur les directs à faible réserve, il y a peu de retard à rattraper : l'effet peut alors passer inaperçu.
+
+Le navigateur ne peut lire que ce que le serveur a déjà envoyé. Si rien n'arrive (serveur ou réseau surchargé, souci du côté du streamer…), aucune extension ne peut obliger le serveur à envoyer plus vite. Les demandes de nouveaux sites sont toujours les bienvenues, mais certains sites ne pourront peut-être pas être pris en charge.
+
 ■ Aucune activité réseau en fonctionnement
 
 Pas d'analyse, de télémétrie, d'identifiants ni de publicité, et aucune connexion à des serveurs externes pendant que tu regardes. Seulement trois autorisations : « storage » pour tes réglages, « activeTab » pour vérifier si l'onglet actuel est pris en charge, et « scripting » pour démarrer sur les sites que tu as autorisés. Les réglages restent sur ton appareil. Seule exception : à la désinstallation, le navigateur ouvre un formulaire d'avis facultatif, sans aucune donnée jointe.

@@ -18,6 +18,12 @@ Os valores padrão são ajustados por site e por navegador. Transmissões que n�
 
 Alguns sites, como a Kick, só funcionam com a sua permissão: abra o popup nesse site e clique em "Ativar neste site". Até lá, a extensão não tem nenhum acesso a esse site.
 
+■ O que ele faz e o que não consegue fazer
+
+Seu navegador reproduz a transmissão guardando uma pequena reserva (o buffer) do vídeo e do áudio enviados pelo servidor do site. O Slipstream Live acelera enquanto essa reserva é grande, para alcançar o ao vivo. Como trabalha bem perto da borda ao vivo, a reprodução às vezes pode ficar um pouco menos estável. Se isso incomodar, coloque "Ajustar limite de buffer automaticamente" em "Estável". Em transmissões com pouca reserva há pouco atraso a recuperar, então o efeito pode ser pouco perceptível.
+
+O navegador só consegue reproduzir o que o servidor já enviou. Se nada chegar (servidor ou rede sobrecarregados, ou algum problema do lado do streamer), nenhuma extensão consegue fazer o servidor enviar mais rápido. Pedidos de novos sites são sempre bem-vindos, mas alguns sites talvez não possam ser suportados.
+
 ■ Nenhuma atividade de rede durante o uso
 
 Sem análises, telemetria, identificadores ou anúncios, e sem conexão com servidores externos enquanto você assiste. Só três permissões: "storage" para suas configurações, "activeTab" para verificar se a aba atual é compatível e "scripting" para começar nos sites que você permitiu. As configurações ficam no seu dispositivo. A única exceção: ao desinstalar, o navegador abre um formulário de feedback opcional, sem nenhum dado anexado.

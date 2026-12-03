@@ -85,10 +85,30 @@
      *   origins に複数のアドレスを並べたサイト（Kick は本体の kick.com と、他のサイトに埋め込まれる
      *   player.kick.com）は、1 回の許可ですべてを求め、すべてが揃っているときだけ動かします
      *   （background.js の reconcileSite() は permissions.contains() で全部を確かめます）。
-     * @type {Record<string, { label: string, host: RegExp, origins?: string[] }>}
+     *
+     * ■ extras（許可したときだけ動かす「追加のアドレス」）
+     *   静的に動かしているサイトにも、許可制で足したいアドレスがあります（YouTube の YouTube TV）。
+     *   そのサイトの一部なので、設定画面のタブも設定値もアダプターも本体と共有し、
+     *   動かし方だけ DAZN などと同じ許可制にします。
+     *     - id     : 許可の単位の ID（スクリプトの登録 ID `<id>-isolated` / `<id>-main` に使う）
+     *     - label  : 許可の案内に出す名前
+     *     - host   : そのアドレスかどうかを判定する正規表現。設定画面は、今見ているページが
+     *                ここに一致するときだけ許可の案内を出します（YouTube タブを開いた全員に
+     *                YouTube TV の案内を出さないため）
+     *     - origins: 許可を求めるアドレス。manifest の optional_host_permissions にも書きます
+     *   追加のアドレスのホスト名も、そのサイトの host に一致させておくこと（content.js と
+     *   アダプターは host でサイトを判定するため）。tv.youtube.com は YouTube の host に一致します。
+     * @type {Record<string, { label: string, host: RegExp, origins?: string[],
+     *     extras?: { id: string, label: string, host: RegExp, origins: string[] }[] }>}
      */
     const SITES = {
-        youtube:     { label: 'YouTube',     host: /(^|\.)(youtube\.com|youtube-nocookie\.com)$/ },
+        youtube:     {
+            label: 'YouTube',
+            host: /(^|\.)(youtube\.com|youtube-nocookie\.com)$/,
+            // YouTube TV（米国内向けの有料サービス）。プレーヤーは通常の YouTube と同じ
+            // （base.js・#movie_player）なので、adapters/youtube.js をそのまま使います。
+            extras: [{ id: 'youtubetv', label: 'YouTube TV', host: /^tv\.youtube\.com$/, origins: ['https://tv.youtube.com/*'] }],
+        },
         twitch:      { label: 'Twitch',      host: /(^|\.)twitch\.tv$/ },
         twitcasting: { label: 'TwitCasting', host: /(^|\.)twitcasting\.tv$/ },
         tiktok:      { label: 'TikTok',      host: /(^|\.)tiktok\.com$/ },
@@ -103,6 +123,21 @@
 
     /** 対応サイト ID の一覧（['youtube', 'twitch', 'twitcasting', 'tiktok', 'dazn', 'kick', 'abema']）。何度も使うので 1 度だけ作ります。 */
     const SITE_IDS = Object.keys(SITES);
+
+    /**
+     * 許可を得てから動かすものの一覧（許可の単位）。SITES から組み立てます。
+     *   - サイトそのものが許可制（origins を持つ DAZN・Kick・ABEMA）… id はサイト ID、required: true
+     *   - サイトの追加のアドレス（extras。YouTube TV）               … id は extras の id、required: false
+     * site は設定値とアダプターを共有するサイトの ID です（読み込むアダプターは adapters/<site>.js）。
+     * background.js はこれを見てスクリプトを登録し、設定画面は許可の案内を出し分けます。
+     * @type {{ id: string, site: string, label: string, origins: string[], required: boolean, host?: RegExp }[]}
+     */
+    const GRANTS = SITE_IDS.flatMap((site) => [
+        ...(SITES[site].origins?.length
+            ? [{ id: site, site, label: SITES[site].label, origins: SITES[site].origins, required: true }]
+            : []),
+        ...(SITES[site].extras ?? []).map((extra) => ({ ...extra, site, required: false })),
+    ]);
 
     /**
      * 「全サイトに同じ既定値を配る」ためのヘルパー。
@@ -337,5 +372,5 @@
     // この直後に読み込まれる common.js がこれを受け取り、変数ごと削除します。
     // `??=` は「左が null / undefined のときだけ代入する」演算子で、
     // 二重読み込み時に上書きしてしまうのを防いでいます。
-    globalThis.__slipstreamliveSchema ??= { KEYS, SITES, fix, settingsOf, siteOf };
+    globalThis.__slipstreamliveSchema ??= { KEYS, SITES, GRANTS, fix, settingsOf, siteOf };
 })();

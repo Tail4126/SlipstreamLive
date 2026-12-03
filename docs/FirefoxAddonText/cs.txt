@@ -18,6 +18,12 @@ Výchozí hodnoty jsou vyladěné pro každý web a prohlížeč. Přenosy, kter
 
 DAZN, Kick a ABEMA fungují jen s vaším svolením: na daném webu otevřete vyskakovací okno a klikněte na „Zapnout na tomto webu“. Do té doby k němu rozšíření nemá žádný přístup.
 
+■ Co umí a co ne
+
+Prohlížeč přehrává přenos a přitom drží malou zásobu (buffer) obrazu a zvuku, které poslal server webu. Slipstream Live zrychlí, dokud je tato zásoba velká, a tak dožene živé vysílání. Protože pracuje těsně u okraje živého vysílání, přehrávání může být občas méně plynulé. Pokud vám to vadí, nastavte „Automaticky upravovat práh bufferu“ na „Stabilní“. U přenosů s malou zásobou je jen málo zpoždění k dohnání, takže účinek nemusí být znatelný.
+
+Prohlížeč umí přehrát jen to, co server už poslal. Pokud nic nepřichází (přetížený server nebo síť, potíže na straně streamera), žádné rozšíření nedokáže server přimět posílat rychleji. Žádosti o další weby jsou vždy vítány, některé weby však bohužel podporovat nepůjde.
+
 ■ Žádná síťová aktivita za běhu
 
 Žádná analytika, telemetrie, identifikátory ani reklamy a během sledování žádné připojení k externím serverům. Jen tři oprávnění: „storage“ pro nastavení, „activeTab“ ke zjištění, zda je aktuální karta podporovaná, a „scripting“ ke spuštění na webech, které jste povolili. Nastavení zůstává ve vašem zařízení. Jediná výjimka: při odinstalaci prohlížeč otevře nepovinný formulář zpětné vazby, k němuž se nic nepřikládá.

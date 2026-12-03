@@ -18,6 +18,12 @@ Nilai lalai ditala mengikut tapak dan pelayar. Siaran yang tidak boleh dipercepa
 
 DAZN, Kick dan ABEMA hanya berfungsi dengan kebenaran anda: buka tetingkap timbul di tapak itu dan tekan “Dayakan di tapak ini”. Sebelum itu, Slipstream Live langsung tiada akses ke tapak tersebut.
 
+■ Apa yang boleh dan tidak boleh dilakukan
+
+Pelayar memainkan siaran sambil menyimpan sedikit simpanan (penimbal) video dan audio yang dihantar oleh pelayan laman. Slipstream Live mempercepat main balik selagi simpanan itu besar untuk mengejar siaran langsung. Oleh sebab ia bekerja sangat dekat dengan hujung siaran, main balik kadangkala boleh menjadi kurang stabil. Jika anda terganggu, tetapkan “Laraskan ambang penimbal secara automatik” kepada “Stabil”. Bagi siaran yang simpanannya kecil, hanya sedikit kelewatan yang boleh dikejar, jadi kesannya mungkin kurang ketara.
+
+Pelayar hanya boleh memainkan apa yang sudah dihantar oleh pelayan. Jika tiada data yang tiba (pelayan atau rangkaian sesak, atau ada masalah di pihak penstrim), tiada sambungan yang boleh membuat pelayan menghantar lebih cepat. Permintaan laman baharu sentiasa dialu-alukan, tetapi sesetengah laman mungkin tidak dapat disokong.
+
 ■ Tiada aktiviti rangkaian semasa berjalan
 
 Tiada analitik, telemetri, pengecam atau iklan, dan tiada sambungan ke pelayan luar semasa anda menonton. Hanya tiga kebenaran: “storage” untuk tetapan anda, “activeTab” untuk menyemak sama ada tab semasa disokong, dan “scripting” untuk mula berfungsi di tapak yang anda benarkan. Tetapan kekal pada peranti anda. Satu-satunya pengecualian: apabila dinyahpasang, pelayar membuka borang maklum balas pilihan tanpa sebarang data dilampirkan.

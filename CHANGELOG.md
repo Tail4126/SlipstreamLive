@@ -8,6 +8,45 @@
 
 ## [未リリース]
 
+## [1.12.0] - 2026-12-04
+
+### 追加
+
+- **YouTube TV（`tv.youtube.com`。米国内向けの有料サービス）に、許可制で試験的に対応した。** 設定値・タブ・アダプターは YouTube と共有する（専用のタブは増やさない）。
+  - **YouTube と同じ処理で動かせる根拠。** 2026 年 12 月 4 日に日本から `tv.youtube.com` を開くと、アプリは「米国外では利用できません」（`/onboard`）で止まり、再生画面には進めない。ただしその状態でも読み込まれるアプリの設定 `ytcfg` の `WEB_PLAYER_CONTEXT_CONFIGS` に、プレーヤーの設定 `WEB_PLAYER_CONTEXT_CONFIG_ID_UNPLUGGED_WATCH` があり、`jsUrl` は通常の YouTube と同じ `/s/player/…/base.js`、`rootElementId` は `movie_player`、CSS も `www-player.css` だった。アプリ本体（`ytvweb.ytu`）も、プレーヤーに `getVideoData`・`getPlayerResponse`・`getProgressState`（`isAtLiveHead`）を呼んでいる。`adapters/youtube.js` は `#movie_player` のこれらの関数で動くので、そのまま使う。`registerSite('youtube', …)` と `SITES.youtube.host` の正規表現は、もともと `tv.youtube.com` に一致する。
+  - **`shared/schema.js` に `extras` と `GRANTS` を設けた。** `SITES` の項目は、許可制で足す「追加のアドレス」を `extras`（`id`・`label`・`host`・`origins`）に持てる。YouTube には `{ id: 'youtubetv', label: 'YouTube TV', host: /^tv\.youtube\.com$/, origins: ['https://tv.youtube.com/*'] }` を持たせた。`GRANTS` は、サイトそのものが許可制のもの（DAZN・Kick・ABEMA。`id` はサイト ID、`required: true`）と `extras`（`required: false`）を 1 列に並べた「許可の単位」の一覧で、`site` は設定とアダプターを共有するサイトの ID。
+  - **`background.js` は `GRANTS` を順に見て登録する**（`reconcileSite()`・`adopt()`・`scriptsOf()` の引数をサイト ID から許可の単位に替えた）。登録 ID は `<id>-isolated` / `<id>-main` で、DAZN・Kick・ABEMA は従来どおり `dazn-isolated` などのまま（更新しても登録済みのものをそのまま上書きできる）。YouTube TV は `youtubetv-isolated` / `youtubetv-main` で、MAIN world には `adapters/youtube.js` を入れる。
+  - **設定画面の案内は、YouTube TV のページで開いたときだけ出す。** YouTube タブを開いた全員に、米国内向けのサービスの案内を出さないため。`popup.js` に `grantOf()` を設け、選択中のサイトに許可制の項目があればそれを、無ければ「今見ているページ（`activeHost`）が `host` に一致する」か「この画面でたった今許可した」`extras` を選ぶ。文言は既存の `grantDesc`（`$SITE$` に「YouTube TV」）・`grantHere`・`grantDone` をそのまま使うので、言語ファイルは変えていない。許可の状態（`granted`）と「たった今許可した」（`enabledNow`）は、サイト ID ではなく許可の単位の ID で持つようにした。
+  - 3 つのマニフェストの `optional_host_permissions` に `https://tv.youtube.com/*` を加えた。静的な `content_scripts.matches` には足していない（足すと Chrome は承認されるまで全利用者の拡張機能を無効にするため）。
+  - **`adapters/youtube.js`：YouTube TV ではプレミア公開とみなさない。** YouTube TV にプレミア公開は無く、テレビの番組で `videoDetails.isLiveContent` が `false` になっていると、既定の設定（プレミア公開は制御しない）では一切制御しなくなるため。`location.hostname === 'tv.youtube.com'`（`UNPLUGGED`）のときだけ判定を飛ばす。
+  - **Chromium（Playwright、Google Chrome）での確認（19 項目）。** そのままの拡張機能では、`youtubetv` は登録されないこと、YouTube TV のページで開いた設定画面は YouTube タブを選び、「Access to the site is needed to adjust playback speed on YouTube TV.」と「Enable on this site」を出し、押すと `https://tv.youtube.com/*` だけを求めること、`www.youtube.com` で開いたときは案内を出さないこと、DAZN の案内と求めるアドレスが変わらないこと、許可前の `tv.youtube.com` には何も入らないこと。テスト用の複製で `https://tv.youtube.com/*` を `host_permissions` へ移して許可した状態を再現すると、`youtubetv-isolated`（`shared/schema.js`・`common.js`・`content.js`）と `youtubetv-main`（`shared/util.js`・`adapters/youtube.js`・`inject.js`、MAIN world・全フレーム・`document_start`）が `https://tv.youtube.com/*` だけに登録されること、許可した後は案内を出さないこと、`#movie_player` の模型（`isLive: true`・`isLiveContent: false`）を置いた `tv.youtube.com` のページで 1.25x に加速し、ページからは 1.0 に見えること、同じ模型の `www.youtube.com` では従来どおりプレミア公開とみなして加速しないこと。
+  - **実際の YouTube TV の番組では確かめていない**（米国外からは視聴できず、契約もしていない）。広告の間の扱い（`ad-showing` が付くか）、バッジの置き場所（YouTube TV のコントロールに `.ytp-time-wrapper` などがあるか。無ければプレーヤーの左上に浮かべる）、遅延の取り方（`getStatsForNerds()` の `live_latency_secs`）は、通常の YouTube と同じ前提のままである。
+- **ほかの YouTube のライブ配信の入口も確かめた（2026 年 12 月 4 日、Chrome、ログインした YouTube）。追加の対応は要らなかった。**
+  - **YouTube Music（`music.youtube.com`）は、ライブ配信を再生しない。** Lofi Girl のライブ（`jfKfPfyJRdk`）を開くと、プレーヤーがエラー 150（この場所では再生できない）を出して次の曲へ進んだ。キューには再生時間 `33,778:11:52` の項目として並ぶが、再生はされない。
+  - **`www.youtube.com/tv`（テレビ向けの画面）** は、PC のブラウザでは「youtube.com に転送しています」と出て通常の YouTube へ移る。
+  - **埋め込みプレーヤー**（`www.youtube.com/embed/…`・`www.youtube-nocookie.com/embed/…`）は、もともと全フレームに入る対象に含まれている（直接開くと、埋め込み元が無いためエラー 153 になる）。
+
+- **設定画面の右下に「はじめに」「変更履歴」へのリンクを加えた**（取扱説明書のリンクの左右に並ぶ）。リンク先は GitHub Pages の `docs/README.html`・`docs/CHANGELOG.html` で、日本語の環境では `README.ja.html`・`CHANGELOG.ja.html` を開く（取扱説明書と同じく、言語ファイルの URL で出し分ける）。`_locales/*/messages.json`（19 言語）にキー `guide`・`guideUrl`・`changelog`・`changelogUrl` を追加した。ページは日英の 2 言語だけなので、日本語以外の 18 言語はどれも英語版を指す。
+  - `popup.html` のフッターを `<nav>` にし、リンクを 3 つ並べた。`popup.css` の `#manual-link` の指定をクラス `.doc-link` に移し、`#page-footer` に `flex-wrap: wrap` と `gap` を加えた（文字幅の広い言語でも 1 行に収まらないときは折り返す）。19 言語の中でいちばん幅の広いロシア語でも、設定画面の幅は 794px のままで変わらないことを Chromium で確かめた。
+
+### 移行に関する注意
+
+- **権限の承認は求められない。** YouTube TV へのアクセス（`https://tv.youtube.com/*`）は任意の権限なので、更新しても拡張機能が無効になったり、承認を求められたりはしない。
+- **YouTube TV は、更新しただけでは動かない。** YouTube TV のページで設定画面を開き、YouTube タブの「このサイトで有効にする」を押して、ブラウザの確認で許可すること。許可はブラウザの拡張機能の管理画面からいつでも取り消せる。
+- 設定項目・保存の形式は変わらない（`settingsVersion` は 2 のままで、移行の処理は無い）。
+
+### ドキュメント
+
+- **初心者向けの短いページを GitHub Pages に加えた。** `docs/README.html` / `docs/README.ja.html`（はじめに。どんな拡張機能か・インストール・使い方・できること・できないこと・うまくいかないとき・もっと詳しく）と、`docs/CHANGELOG.html` / `docs/CHANGELOG.ja.html`（変更履歴のかんたん版。使う人に関係のある変更だけを 1 版 1〜4 行で。1.0.x と 1.1.x はまとめた）。見た目は取扱説明書と同じ `docs/style.css` を使い、`style.css` に `.page-guide` / `.page-changelog` の小さな指定（変更履歴の節の余白を詰める）を加えた。トップページ（`docs/index.html`）のフッターの「変更履歴」を GitHub の `CHANGELOG.md` からこのページへ向け、「はじめに」を加えた。
+- **「できること・できないこと」の説明を加えた**（`README.md` / `README.ja.md` の新しい節、`docs/README*.html`、ストアの説明文 `docs/ChromeWebStoreText/`・`docs/FirefoxAddonText/` の 19 言語）。アンインストール時のアンケートの声（加速の効果を感じない・最低速度に落ちやすい・サーバーにもっと早く送らせたい・ほかのサイトにも対応してほしい）への答えを兼ねる。
+  - この拡張機能は、ブラウザがサーバーから届いた映像と音声を貯めながら再生している点に着目し、貯えが多いときに再生を速めて最先端へ追いつく。そのため、遅延が縮む代わりに再生がときどき不安定になることがある（気になるときは「バッファ閾値を自動調整する」を「安定」に）。もともと貯えが少ない配信では、詰められる遅れも少ない。
+  - サーバーから映像と音声が届かなければブラウザ側では再生できず、サーバーに早く送らせる方法はブラウザにも拡張機能にも用意されていない（届かないのは、サーバーや回線の混雑、配信者側の事情などによる）。
+  - 対応サイトの追加の要望は歓迎するが、場合によってはお応えできない（README では、プレイヤーが速度の変更を受け付けない・開発者が視聴して確かめられない・作りが頻繁に変わる、を例に挙げた）。
+  - ストアの説明文では、最後の「動作中の通信はなし」の節の前に置いた。設定名は各言語の `speedupAuto`・`speedupAutoStable` と同じ文言・同じかぎ括弧にしてある。
+- `README.md` / `README.ja.md` の冒頭と「使い方」に新しいページへのリンクを、ファイル構成の `docs/` の説明に新しいページを加えた。
+- YouTube TV について、`README.md` / `README.ja.md`（「DAZN・Kick・ABEMA で使うには」の後の段落、権限の説明、`scripting` の説明、ファイル構成、「サイトを追加するには」に `extras` の使い方）、取扱説明書（英日。`#youtubetv` の段落と権限の説明）、はじめにのページ（英日）、`PRIVACY.md` と `docs/privacy-policy.html`（任意の権限 `https://tv.youtube.com/*` の行、`scripting` の説明、対象サイトの一覧。最終更新日を 2026-12-04 にした）を更新した。ストアの説明文（`docs/ChromeWebStoreText/`・`docs/FirefoxAddonText/`）には、実機で確かめるまで載せていない。
+- 取扱説明書（英日）とはじめにのページ（英日）のページ見出しにあるバージョン表記を 1.11.0 から 1.12.0 へ更新した。
+
 ## [1.11.0] - 2026-11-25
 
 ### 変更
@@ -821,7 +860,8 @@
 
 </details>
 
-[未リリース]: https://github.com/Tail4126/SlipstreamLive/compare/v1.11.0...HEAD
+[未リリース]: https://github.com/Tail4126/SlipstreamLive/compare/v1.12.0...HEAD
+[1.12.0]: https://github.com/Tail4126/SlipstreamLive/compare/v1.11.0...v1.12.0
 [1.11.0]: https://github.com/Tail4126/SlipstreamLive/compare/v1.10.0...v1.11.0
 [1.10.0]: https://github.com/Tail4126/SlipstreamLive/compare/v1.9.0...v1.10.0
 [1.9.0]: https://github.com/Tail4126/SlipstreamLive/compare/v1.8.1...v1.9.0

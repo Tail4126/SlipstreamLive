@@ -18,6 +18,12 @@ Nilai default disetel per situs dan per browser. Siaran yang tidak bisa dipercep
 
 DAZN, Kick, dan ABEMA hanya berjalan dengan izin Anda: buka popup di situs tersebut lalu tekan “Aktifkan di situs ini”. Sebelum itu, ekstensi ini sama sekali tidak memiliki akses ke situs tersebut.
 
+■ Yang bisa dan tidak bisa dilakukan
+
+Browser memutar siaran sambil menyimpan sedikit cadangan (buffer) video dan audio yang dikirim server situs. Slipstream Live mempercepat pemutaran selama cadangan itu besar untuk mengejar siaran langsung. Karena bekerja sangat dekat dengan ujung siaran, pemutaran kadang bisa sedikit kurang stabil. Jika Anda merasa terganggu, atur “Sesuaikan ambang buffer otomatis” ke “Stabil”. Pada siaran yang cadangannya kecil, hanya sedikit ketertinggalan yang bisa dikejar, jadi efeknya mungkin kurang terasa.
+
+Browser hanya bisa memutar apa yang sudah dikirim server. Jika tidak ada data yang datang (server atau jaringan sedang padat, atau ada kendala di pihak streamer), tidak ada ekstensi yang bisa membuat server mengirim lebih cepat. Permintaan situs baru selalu kami sambut, meski beberapa situs mungkin tidak dapat didukung.
+
 ■ Tanpa aktivitas jaringan saat berjalan
 
 Tanpa analitik, telemetri, pengenal, atau iklan, dan tanpa koneksi ke server eksternal saat Anda menonton. Hanya tiga izin: “storage” untuk pengaturan, “activeTab” untuk memeriksa apakah tab saat ini didukung, dan “scripting” untuk mulai bekerja di situs yang Anda izinkan. Pengaturan tetap di perangkat Anda. Satu-satunya pengecualian: saat dicopot, browser membuka formulir masukan opsional tanpa data apa pun yang dilampirkan.
