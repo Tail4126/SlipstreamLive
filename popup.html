@@ -35,8 +35,9 @@
         └ #scopes
             ├ #site   … サイト別設定（YouTube / Twitch / TwitCasting / TikTok / DAZN / Kick / ABEMA のタブで切り替え）
             │           DAZN・Kick・ABEMA のタブでは、まだ許可していなければ先頭に「このサイトで有効にする」の案内（#grant）が出る
+            │           YouTube タブでも、YouTube TV（tv.youtube.com）のページで開いたときだけ同じ案内が出る
             └ #common … 全サイト共通設定（画面上のバッジ表示）
-        フッター（取扱説明書へのリンク）
+        フッター（はじめにガイド・取扱説明書・変更履歴へのリンク）
 -->
 <html>
 <head>
@@ -128,7 +129,7 @@
             <div class="groups">
 
                 <!--
-                    許可を得てから動かすサイト（DAZN・Kick・ABEMA）の案内。
+                    許可を得てから動かすサイト（DAZN・Kick・ABEMA と、YouTube タブの YouTube TV）の案内。
                     そのサイトのタブを選んでいて、まだサイトへのアクセスを許可していないときだけ
                     popup.js の render() が表示します（許可した直後は「有効にしました」に変わります）。
 
@@ -360,12 +361,17 @@
     </div>
 
     <!-- ===================================================================
-            フッター：取扱説明書へのリンク
+            フッター：取扱説明書・はじめにガイド・変更履歴へのリンク
             data-href を使うのは、言語ごとにリンク先の URL が違うためです
-            （日本語なら manual.ja.html、英語なら manual.html）。
+            （日本語なら manual.ja.html / README.ja.html / CHANGELOG.ja.html、
+            それ以外の言語では英語版の manual.html / README.html / CHANGELOG.html）。
+            ページはどれも GitHub Pages（docs/ フォルダ）に置いてあります。
+            <nav> にしているのは、スクリーンリーダーに「関連ページへのリンクの並び」だと伝えるためです。
             =================================================================== -->
-    <div id="page-footer">
-        <a id="manual-link" data-msg="manual" data-href="manualUrl" target="_blank" rel="noopener"></a>
-    </div>
+    <nav id="page-footer">
+        <a class="doc-link" data-msg="guide" data-href="guideUrl" target="_blank" rel="noopener"></a>
+        <a class="doc-link" data-msg="manual" data-href="manualUrl" target="_blank" rel="noopener"></a>
+        <a class="doc-link" data-msg="changelog" data-href="changelogUrl" target="_blank" rel="noopener"></a>
+    </nav>
 </body>
 </html>

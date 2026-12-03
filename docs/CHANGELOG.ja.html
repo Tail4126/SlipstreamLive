@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>変更履歴 — Slipstream Live</title>
+<meta name="description" content="Slipstream Live の変更履歴。使う人に関係のある変更だけを、バージョンごとに短くまとめています。">
+<link rel="canonical" href="https://tail4126.github.io/SlipstreamLive/CHANGELOG.ja.html">
+<link rel="alternate" hreflang="en" href="https://tail4126.github.io/SlipstreamLive/CHANGELOG.html">
+<link rel="alternate" hreflang="ja" href="https://tail4126.github.io/SlipstreamLive/CHANGELOG.ja.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="変更履歴 — Slipstream Live">
+<meta property="og:description" content="Slipstream Live の変更履歴。使う人に関係のある変更だけを、バージョンごとに短くまとめています。">
+<meta property="og:image" content="https://tail4126.github.io/SlipstreamLive/images/slipstreamlive.jpg">
+<meta property="og:url" content="https://tail4126.github.io/SlipstreamLive/CHANGELOG.ja.html">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="page page-doc page-changelog">
+
+<header class="site-header">
+    <div class="wrap header-inner">
+        <a href="index.html" class="logo">
+            <svg viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <path d="M5 22 L13 22 L17 10 L21 22 L27 22" stroke="url(#logoGrad)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+                <defs>
+                    <linearGradient id="logoGrad" x1="5" y1="10" x2="27" y2="22" gradientUnits="userSpaceOnUse">
+                        <stop stop-color="#6fb6ff"/>
+                        <stop offset="1" stop-color="#ff7a6b"/>
+                    </linearGradient>
+                </defs>
+            </svg>
+            <span>Slipstream Live</span>
+        </a>
+        <div class="header-right">
+            <a href="index.html" class="back-link">← トップページへ戻る</a>
+            <a href="CHANGELOG.html" class="lang-switch" hreflang="en" lang="en">English</a>
+        </div>
+    </div>
+</header>
+
+<main class="wrap">
+
+    <div class="page-head">
+        <h1>変更履歴</h1>
+        <p class="lede">使う人に関係のある変更だけを、バージョンごとに短くまとめています。開発者向けの細かい記録は <a href="https://github.com/Tail4126/SlipstreamLive/blob/main/CHANGELOG.md" target="_blank" rel="noopener">GitHub の CHANGELOG.md</a> にあります。</p>
+        <div class="page-meta">
+            <span>最新バージョン 1.12.0</span>
+        </div>
+        <div class="note">
+            <p><strong>更新したら、開いている配信のページを再読み込みしてください。</strong>更新の直後は、すでに開いていたタブでの制御が止まります。再読み込みすると、新しいバージョンで動き始めます。</p>
+        </div>
+    </div>
+
+
+    <section class="doc-section" id="v1-12-0">
+        <h2>1.12.0 <span class="num">2026-12-04</span></h2>
+        <ul>
+            <li>設定画面の右下に<span class="ui">「はじめに」</span>と<span class="ui">「変更履歴」</span>へのリンクを加えました。日本語の環境では日本語版、それ以外では英語版が開きます。</li>
+            <li><strong>YouTube TV（米国内向け）に試験的に対応しました。</strong>YouTube TV のページで設定画面を開き、YouTube タブの<span class="ui">「このサイトで有効にする」</span>を押すと動き始めます。設定は YouTube と共通です。</li>
+            <li>できること・できないこと（再生がときどき不安定になる理由、映像が届かないとき、対応サイトの追加のご要望）の説明を加えました。</li>
+        </ul>
+    </section>
+
+    <section class="doc-section" id="v1-11-0">
+        <h2>1.11.0 <span class="num">2026-11-25</span></h2>
+        <ul>
+            <li>自動調整（安定・標準・積極的）が、揺れやすい配信でより慎重になりました。乱れた直後はしばらく加速を控えるため、最低速度（0.15x）に落ちにくくなります。</li>
+            <li>「安定」は乱れを約 2 分、「標準」は約 20 秒覚えておくようになりました。</li>
+            <li>揺れやすい配信では、遅延が以前より少し大きめに残ることがあります。</li>
+        </ul>
+    </section>
+
+    <section class="doc-section" id="v1-10-0">
+        <h2>1.10.0 <span class="num">2026-11-19</span></h2>
+        <ul>
+            <li><strong>ABEMA に対応しました</strong>（テレビなどのライブ）。ABEMA タブの<span class="ui">「このサイトで有効にする」</span>を押すと動き始めます。</li>
+            <li>ツイキャスで加速が止まってしまう問題と、バッジが音量スライダーの中に入り込む問題を直しました。</li>
+            <li>スマートフォン版の YouTube で、遅延のバッジが出なかった問題を直しました。</li>
+            <li>Firefox で、拡張機能を無効にしても開いているタブで速度の制御が続く問題を直しました。Firefox 159 以降が必要になりました。</li>
+        </ul>
+    </section>
+
+    <section class="doc-section" id="v1-9-0">
+        <h2>1.9.0 <span class="num">2026-11-13</span></h2>
+        <ul>
+            <li>Kick で、くるくる表示のまま止まったときに自動で読み込み直す機能を追加しました（既定でオン）。</li>
+            <li>Kick の既定値を、データが途切れても止まりにくい値に変えました。自分で変えた値はそのままです（Kick タブの<span class="ui">「リセット」</span>で新しい既定値になります）。</li>
+        </ul>
+    </section>
+
+    <section class="doc-section" id="v1-8-1">
+        <h2>1.8.1 <span class="num">2026-11-08</span></h2>
+        <ul>
+            <li>ストアの説明文を短くしました。機能の変更はありません。</li>
+        </ul>
+    </section>
+
+    <section class="doc-section" id="v1-8-0">
+        <h2>1.8.0 <span class="num">2026-11-08</span></h2>
+        <ul>
+            <li><strong>Kick に対応しました。</strong>Kick タブの<span class="ui">「このサイトで有効にする」</span>を押すと動き始めます。</li>
+            <li>設定画面で<span class="ui">「バッファ閾値を自動調整する」</span>を、手動の閾値より上に移しました。</li>
+        </ul>
+    </section>
+
+    <section class="doc-section" id="v1-7-0">
+        <h2>1.7.0 <span class="num">2026-11-02</span></h2>
+        <ul>
+            <li><strong>DAZN に対応しました。</strong>DAZN タブの<span class="ui">「このサイトで有効にする」</span>を押すと動き始めます。許可したサイトでだけ動く仕組みです。</li>
+        </ul>
+    </section>
+
+    <section class="doc-section" id="v1-6-0">
+        <h2>1.6.0 <span class="num">2026-10-24</span></h2>
+        <ul>
+            <li>手動の閾値を「加速を開始する」と「加速を終了する」の 2 つに分け、倍率が細かく切り替わりにくくなりました。</li>
+            <li>一時停止中は動作の回数を減らし、電池の消費を抑えました。</li>
+            <li>加速と最低速度を行ったり来たりする問題や、Chrome で拡張機能を無効にしても制御が続く問題を直しました。</li>
+        </ul>
+    </section>
+
+    <section class="doc-section" id="v1-5-0">
+        <h2>1.5.0 <span class="num">2026-10-23</span></h2>
+        <ul>
+            <li><strong>TikTok LIVE に対応しました。</strong>Chrome では<span class="ui">「Chrome での速度変更を有効にする」</span>（既定でオン）で、速度を変えられるようにします。</li>
+        </ul>
+    </section>
+
+    <section class="doc-section" id="v1-4-0">
+        <h2>1.4.0 <span class="num">2026-10-12</span></h2>
+        <ul>
+            <li>設定画面が 19 言語になりました。アラビア語では右から左の表示になります。</li>
+        </ul>
+    </section>
+
+    <section class="doc-section" id="v1-3-2">
+        <h2>1.3.2 <span class="num">2026-10-09</span></h2>
+        <ul>
+            <li>動作中の負荷を約 3 分の 1 に減らしました。Chrome 148 以降が必要になりました。</li>
+            <li>設定画面を開いた直後に操作すると、他のサイトの設定が消えることがある問題などを直しました。</li>
+        </ul>
+    </section>
+
+    <section class="doc-section" id="v1-3-1">
+        <h2>1.3.1 <span class="num">2026-09-28</span></h2>
+        <ul>
+            <li>設定画面で、行の文字を押してもスイッチが切り替わらない問題などを直しました。</li>
+        </ul>
+    </section>
+
+    <section class="doc-section" id="v1-3-0">
+        <h2>1.3.0 <span class="num">2026-09-03</span></h2>
+        <ul>
+            <li>Twitch のプレイヤーが「エラー #3000」などで止まったとき、自動で復帰する機能を追加しました（既定でオン）。</li>
+        </ul>
+    </section>
+
+    <section class="doc-section" id="v1-2-0">
+        <h2>1.2.0 <span class="num">2026-08-18</span></h2>
+        <ul>
+            <li><span class="ui">「バッファ閾値を自動調整する」</span>に<span class="ui">「安定」</span>を加え、4 段階にしました。</li>
+            <li>YouTube のプレミア公開は、既定では制御しないようにしました（YouTube タブでオンにできます）。</li>
+        </ul>
+    </section>
+
+    <section class="doc-section" id="v1-1-0">
+        <h2>1.1.0 – 1.1.3 <span class="num">2026-08-14 – 08-17</span></h2>
+        <ul>
+            <li>取扱説明書を公開しました。</li>
+            <li>配信の最先端に追いついた後も加速を続けて細かく止まる問題や、広告の後に制御が戻らない問題を直しました。</li>
+            <li>アンインストールのときに、任意回答のアンケートが開くようにしました。</li>
+        </ul>
+    </section>
+
+    <section class="doc-section" id="v1-0-0">
+        <h2>1.0.0 – 1.0.3 <span class="num">2026-08-08 – 08-10</span></h2>
+        <ul>
+            <li>最初の公開版です。</li>
+        </ul>
+    </section>
+
+</main>
+
+<footer class="site-footer">
+    <div class="wrap footer-inner">
+        <span>© 2026 Tail4126 — Apache-2.0 OR MIT license</span>
+        <span><a href="index.html">トップページ</a> ・ <a href="privacy-policy.html">プライバシーポリシー</a> ・ <a href="https://github.com/Tail4126/SlipstreamLive" target="_blank" rel="noopener">GitHub</a></span>
+    </div>
+</footer>
+
+</body>
+</html>

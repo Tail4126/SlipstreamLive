@@ -4,6 +4,8 @@
 
 📘 **[User manual](https://tail4126.github.io/SlipstreamLive/manual.html)** — installation, every setting, and troubleshooting, with screenshots.
 
+🔰 **[Getting started](https://tail4126.github.io/SlipstreamLive/README.html)** · 📝 **[What's new](https://tail4126.github.io/SlipstreamLive/CHANGELOG.html)** — short pages with just the essentials.
+
 > **Live streams always run a few seconds behind. Slipstream Live quietly closes that gap for you.**
 
 **Slipstream Live** is a browser extension for **YouTube Live**, **Twitch**, **TwitCasting**, **TikTok LIVE**, **DAZN**, **Kick**, and **ABEMA**.
@@ -115,8 +117,11 @@ Click the toolbar icon to open the settings popup. It has two panels:
 * **All sites** — the master switch and the on-screen badges.
 
 Every row has a **?** button with a plain-language explanation, and each section has a
-**Reset** button that puts that section back to its defaults. The link in the bottom-right corner
-opens the [user manual](https://tail4126.github.io/SlipstreamLive/manual.html), which walks through the same screen with figures.
+**Reset** button that puts that section back to its defaults. The links in the bottom-right corner
+open the [user manual](https://tail4126.github.io/SlipstreamLive/manual.html) (which walks through the same screen with figures),
+the [getting-started guide](https://tail4126.github.io/SlipstreamLive/README.html), and the
+[changelog](https://tail4126.github.io/SlipstreamLive/CHANGELOG.html). If your browser is set to
+Japanese, the Japanese versions open instead.
 
 ### Using DAZN, Kick, and ABEMA
 
@@ -131,6 +136,13 @@ You can withdraw the access at any time from your browser's extension settings; 
 stops running on that site from the next page load. (These sites work this way so that adding a site never
 asks every user to approve new permissions: Chrome disables the extension until they do, and Firefox
 doesn't grant host permissions that an update adds.)
+
+**YouTube TV (`tv.youtube.com`, a paid U.S.-only service) works the same opt-in way (experimental).** Open the
+settings while a YouTube TV page is open, and **Enable on this site** appears at the top of the **YouTube** tab.
+It shares the YouTube tab's settings. YouTube TV uses the same player as regular YouTube, so Slipstream Live
+handles it the same way — but it can't be watched from outside the U.S., and the developer hasn't been able to
+test it on real programs yet. If something doesn't work, please let us know in
+[GitHub Discussions](https://github.com/Tail4126/SlipstreamLive/discussions).
 
 ### The badges (off by default)
 
@@ -476,6 +488,46 @@ immediately when the tab becomes visible again.
 
 ---
 
+## 🧭 What it can and can't do
+
+### Why playback is sometimes less steady
+
+Your browser plays a live stream while holding a small reserve (the buffer) of the video and audio
+sent by the site's server. Slipstream Live speeds playback up slightly while that reserve is large,
+so you can catch up to the live edge. The closer you get to the edge, the thinner the reserve
+becomes — so in exchange for lower delay, playback can sometimes be less steady (dropping to the
+minimum speed, or switching rates more often).
+
+If that bothers you, set **Auto-adjust buffer threshold** to **Stable**. A little more delay
+remains, but playback settles down. On streams that keep only a small reserve to begin with, there
+is little delay to recover, so the effect may be hard to notice.
+
+### When video stops arriving
+
+The browser can only play the video and audio the server has already sent. If nothing arrives,
+there is nothing left to play. Neither browsers nor extensions offer a way to make the server send
+data faster or to make the player load further ahead — how much is loaded, and when, is decided by
+each site's player and server.
+
+If video stops arriving even though your own connection is solid, the cause is almost always
+somewhere else: a busy server, congestion along the way, or trouble with the streamer's connection
+or equipment. Waiting a moment, or lowering the quality in the player, often helps.
+
+### Requesting a new site
+
+Requests are always welcome — please post them in
+[GitHub Discussions](https://github.com/Tail4126/SlipstreamLive/discussions). Some sites may not be
+possible to support, for example when:
+
+* the site's player doesn't accept speed changes (this includes streams that keep no buffer at all,
+  such as TwitCasting's ultra-low-latency mode)
+* the developer can't actually watch the site to test it (paid or region-locked services)
+* the site changes so often that keeping it working reliably isn't realistic
+
+Thank you for understanding.
+
+---
+
 ## ❓ Troubleshooting
 
 **It never speeds up.**
@@ -601,9 +653,9 @@ Slipstream Live makes **no network requests while it runs**. It asks for three p
 
 * `storage` — to save your settings locally on your device.
 * `activeTab` — to see which supported site the popup was opened on, so it can pick the right tab.
-* `scripting` — to register DAZN's, Kick's, or ABEMA's scripts once you allow that site (nothing is registered for sites you haven't allowed).
+* `scripting` — to register DAZN's, Kick's, ABEMA's, or YouTube TV's scripts once you allow that site (nothing is registered for sites you haven't allowed).
 
-Access to DAZN (`https://www.dazn.com/*`), Kick (`https://kick.com/*` and `https://player.kick.com/*`), and ABEMA (`https://abema.tv/*`) is an
+Access to DAZN (`https://www.dazn.com/*`), Kick (`https://kick.com/*` and `https://player.kick.com/*`), ABEMA (`https://abema.tv/*`), and YouTube TV (`https://tv.youtube.com/*`) is an
 **optional permission**, granted only when you press **Enable on this site** in the settings popup.
 
 The one exception is uninstalling: your browser then opens a short, optional feedback survey in a new
@@ -623,7 +675,7 @@ manifest.json          Extension manifest (MV3), shared by Chrome and Firefox �
 manifest-chrome.json   Same manifest trimmed for the Chrome Web Store package
 manifest-firefox.json  Same manifest trimmed for the addons.mozilla.org package
 background.js          Service worker (Chrome) / event page (Firefox): registers the uninstall survey URL and,
-                       for sites the user has allowed (DAZN, Kick, ABEMA), their scripts (scripting.registerContentScripts)
+                       for sites the user has allowed (DAZN, Kick, ABEMA, YouTube TV), their scripts (scripting.registerContentScripts)
 popup.html/.css/.js    Settings UI (also serves as the options page)
 common.js              Wrapper around the storage API, plus log helpers
 content.js             ISOLATED world: pushes settings into <html data-slpstrm="...">
@@ -632,7 +684,8 @@ adapters/              Per-site glue: youtube.js, twitch.js, twitcasting.js, tik
 shared/schema.js       Single source of truth for settings (types, ranges, defaults)
 shared/util.js         Small time-series, statistics and DOM helpers
 _locales/              UI translations for 19 languages
-docs/                  GitHub Pages: landing page, privacy policy, user manual (en/ja) + images/
+docs/                  GitHub Pages: landing page, privacy policy, user manual (en/ja), getting-started guide
+                       (README*.html), plain-language changelog (CHANGELOG*.html) + images/
 ```
 
 MAIN-world scripts can't reach the extension APIs (`browser.storage`), so settings cross the world boundary as a JSON
@@ -662,6 +715,11 @@ additions, with no changes to `background.js` or the popup:
    makes the popup show **Enable on this site** for it).
 3. Put the adapter at `adapters/<site id>.js`. `scriptsOf()` in `background.js` registers the same
    ISOLATED and MAIN pair as the manifests use, in the MAIN world, in all frames, at `document_start`.
+
+If the new address belongs to a site that's already supported and can share its adapter and settings
+(like YouTube TV, `tv.youtube.com`, for YouTube), add it to that site's `extras` in `SITES` instead of a new
+site entry (`id` / `label` / `host` / `origins`), and add the host to `optional_host_permissions`. It gets no
+tab of its own: the site's tab shows **Enable on this site** only while that address is open in the active tab.
 
 Content scripts get injected into every frame (`all_frames: true`), so a single page ends up
 running several independent instances. Frames without a `<video>` settle into the 1-second watch

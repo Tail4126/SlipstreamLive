@@ -77,6 +77,18 @@
     const CLOCK_MAX = 86400;
 
     /**
+     * YouTube TV（tv.youtube.com）で動いているか。
+     * YouTube TV は米国内向けの有料サービスで、プレーヤーは通常の YouTube と同じもの
+     * （base.js・#movie_player。2026 年 12 月にアプリの設定 WEB_PLAYER_CONTEXT_CONFIGS で確認）です。
+     * そのため、このアダプターをそのまま使います（許可制。shared/schema.js の SITES の extras を参照）。
+     * 違うのはプレミア公開の判定だけです。YouTube TV にプレミア公開は無く、テレビの番組では
+     * videoDetails.isLiveContent が false や欠けている可能性があるため、プレミア公開とはみなしません
+     * （みなすと、既定の設定ではテレビの番組を一切制御しなくなります）。
+     * ※ 米国外からは再生画面まで進めず、実際の番組では確かめられていません。
+     */
+    const UNPLUGGED = location.hostname === 'tv.youtube.com';
+
+    /**
      * YouTube 用アダプターを生成する。
      *
      * この関数が返すオブジェクトが、inject.js から使われる「窓口」になります。
@@ -161,7 +173,7 @@
             // 「明示的に false のときだけ」プレミアとみなします。項目そのものが無い応答を
             // プレミア扱いにすると、YouTube 側の仕様変更で項目が消えた途端、既定の設定
             // （プレミア公開は制御しない）ではすべてのライブ配信が制御されなくなるためです。
-            premiere     = details.isLiveContent === false;
+            premiere     = !UNPLUGGED && details.isLiveContent === false;
             latencyClass = String(details.latencyClass ?? '');
         }
 

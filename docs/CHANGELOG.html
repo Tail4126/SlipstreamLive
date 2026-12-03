@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Changelog — Slipstream Live</title>
+<meta name="description" content="Slipstream Live changelog: the changes that matter when you use it, version by version.">
+<link rel="canonical" href="https://tail4126.github.io/SlipstreamLive/CHANGELOG.html">
+<link rel="alternate" hreflang="en" href="https://tail4126.github.io/SlipstreamLive/CHANGELOG.html">
+<link rel="alternate" hreflang="ja" href="https://tail4126.github.io/SlipstreamLive/CHANGELOG.ja.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Changelog — Slipstream Live">
+<meta property="og:description" content="Slipstream Live changelog: the changes that matter when you use it, version by version.">
+<meta property="og:image" content="https://tail4126.github.io/SlipstreamLive/images/slipstreamlive.jpg">
+<meta property="og:url" content="https://tail4126.github.io/SlipstreamLive/CHANGELOG.html">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="page page-doc page-changelog">
+
+<header class="site-header">
+    <div class="wrap header-inner">
+        <a href="index.html" class="logo">
+            <svg viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <path d="M5 22 L13 22 L17 10 L21 22 L27 22" stroke="url(#logoGrad)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+                <defs>
+                    <linearGradient id="logoGrad" x1="5" y1="10" x2="27" y2="22" gradientUnits="userSpaceOnUse">
+                        <stop stop-color="#6fb6ff"/>
+                        <stop offset="1" stop-color="#ff7a6b"/>
+                    </linearGradient>
+                </defs>
+            </svg>
+            <span>Slipstream Live</span>
+        </a>
+        <div class="header-right">
+            <a href="index.html" class="back-link">← Home</a>
+            <a href="CHANGELOG.ja.html" class="lang-switch" hreflang="ja" lang="ja">日本語</a>
+        </div>
+    </div>
+</header>
+
+<main class="wrap">
+
+    <div class="page-head">
+        <h1>Changelog</h1>
+        <p class="lede">Only the changes that matter when you use it, version by version. The detailed developer log is in <a href="https://github.com/Tail4126/SlipstreamLive/blob/main/CHANGELOG.md" target="_blank" rel="noopener">CHANGELOG.md on GitHub</a> (Japanese).</p>
+        <div class="page-meta">
+            <span>Latest version 1.12.0</span>
+        </div>
+        <div class="note">
+            <p><strong>After an update, reload any stream page you have open.</strong> Right after an update, control stops in tabs that were already open. Reloading starts the new version.</p>
+        </div>
+    </div>
+
+
+    <section class="doc-section" id="v1-12-0">
+        <h2>1.12.0 <span class="num">2026-12-04</span></h2>
+        <ul>
+            <li>Added <span class="ui">Getting started</span> and <span class="ui">Changelog</span> links at the bottom right of the settings. They open in Japanese if your browser is set to Japanese, and in English otherwise.</li>
+            <li><strong>YouTube TV (U.S. only) is now supported, as an experiment.</strong> Open the settings on a YouTube TV page and press <span class="ui">Enable on this site</span> in the YouTube tab to start. It shares the YouTube settings.</li>
+            <li>Added an explanation of what it can and can't do (why playback is sometimes less steady, what happens when video stops arriving, and requests for new sites).</li>
+        </ul>
+    </section>
+
+    <section class="doc-section" id="v1-11-0">
+        <h2>1.11.0 <span class="num">2026-11-25</span></h2>
+        <ul>
+            <li>Auto-adjust (Stable, Standard, Aggressive) is now more careful on unsteady streams. It holds back for a while after a disruption, so it drops to the minimum speed (0.15x) less often.</li>
+            <li><span class="ui">Stable</span> now remembers disruptions for about 2 minutes, and <span class="ui">Standard</span> for about 20 seconds.</li>
+            <li>On unsteady streams, a little more delay may remain than before.</li>
+        </ul>
+    </section>
+
+    <section class="doc-section" id="v1-10-0">
+        <h2>1.10.0 <span class="num">2026-11-19</span></h2>
+        <ul>
+            <li><strong>ABEMA is now supported</strong> (TV channels and other live streams). Press <span class="ui">Enable on this site</span> in the ABEMA tab to start.</li>
+            <li>Fixed speed control stopping on TwitCasting, and the badges ending up inside the volume slider.</li>
+            <li>Fixed the latency badge not showing on mobile YouTube.</li>
+            <li>Fixed Firefox continuing to control speed in open tabs after the extension was disabled. Firefox 159 or later is now required.</li>
+        </ul>
+    </section>
+
+    <section class="doc-section" id="v1-9-0">
+        <h2>1.9.0 <span class="num">2026-11-13</span></h2>
+        <ul>
+            <li>On Kick, the player now reloads the stream automatically when it gets stuck on the loading spinner (on by default).</li>
+            <li>Kick's defaults now favor not stalling when data pauses. Values you changed yourself are kept (<span class="ui">Reset</span> in the Kick tab applies the new defaults).</li>
+        </ul>
+    </section>
+
+    <section class="doc-section" id="v1-8-1">
+        <h2>1.8.1 <span class="num">2026-11-08</span></h2>
+        <ul>
+            <li>Shortened the store description. No changes to how it works.</li>
+        </ul>
+    </section>
+
+    <section class="doc-section" id="v1-8-0">
+        <h2>1.8.0 <span class="num">2026-11-08</span></h2>
+        <ul>
+            <li><strong>Kick is now supported.</strong> Press <span class="ui">Enable on this site</span> in the Kick tab to start.</li>
+            <li>Moved <span class="ui">Auto-adjust buffer threshold</span> above the manual thresholds in the settings.</li>
+        </ul>
+    </section>
+
+    <section class="doc-section" id="v1-7-0">
+        <h2>1.7.0 <span class="num">2026-11-02</span></h2>
+        <ul>
+            <li><strong>DAZN is now supported.</strong> Press <span class="ui">Enable on this site</span> in the DAZN tab to start. It only runs on sites you allow.</li>
+        </ul>
+    </section>
+
+    <section class="doc-section" id="v1-6-0">
+        <h2>1.6.0 <span class="num">2026-10-24</span></h2>
+        <ul>
+            <li>Split the manual threshold into separate "start" and "stop" values, so the rate switches back and forth less often.</li>
+            <li>It now does much less work while a stream is paused, saving battery.</li>
+            <li>Fixed switching back and forth between speed-up and the minimum speed, and (in Chrome) control continuing after the extension was disabled.</li>
+        </ul>
+    </section>
+
+    <section class="doc-section" id="v1-5-0">
+        <h2>1.5.0 <span class="num">2026-10-23</span></h2>
+        <ul>
+            <li><strong>TikTok LIVE is now supported.</strong> In Chrome, <span class="ui">Allow speed changes in Chrome</span> (on by default) makes speed changes possible.</li>
+        </ul>
+    </section>
+
+    <section class="doc-section" id="v1-4-0">
+        <h2>1.4.0 <span class="num">2026-10-12</span></h2>
+        <ul>
+            <li>The settings are now available in 19 languages, with a right-to-left layout for Arabic.</li>
+        </ul>
+    </section>
+
+    <section class="doc-section" id="v1-3-2">
+        <h2>1.3.2 <span class="num">2026-10-09</span></h2>
+        <ul>
+            <li>Cut the extension's workload while running to about a third. Chrome 148 or later is now required.</li>
+            <li>Fixed settings for other sites sometimes being lost if you changed something right after opening the settings.</li>
+        </ul>
+    </section>
+
+    <section class="doc-section" id="v1-3-1">
+        <h2>1.3.1 <span class="num">2026-09-28</span></h2>
+        <ul>
+            <li>Fixed clicking a row's label not toggling its switch, and other small settings-screen issues.</li>
+        </ul>
+    </section>
+
+    <section class="doc-section" id="v1-3-0">
+        <h2>1.3.0 <span class="num">2026-09-03</span></h2>
+        <ul>
+            <li>When Twitch's player stops with an error such as "Error #3000", it now recovers automatically (on by default).</li>
+        </ul>
+    </section>
+
+    <section class="doc-section" id="v1-2-0">
+        <h2>1.2.0 <span class="num">2026-08-18</span></h2>
+        <ul>
+            <li>Added <span class="ui">Stable</span> to <span class="ui">Auto-adjust buffer threshold</span>, for four levels in total.</li>
+            <li>YouTube premieres are no longer controlled by default (you can turn this on in the YouTube tab).</li>
+        </ul>
+    </section>
+
+    <section class="doc-section" id="v1-1-0">
+        <h2>1.1.0 – 1.1.3 <span class="num">2026-08-14 – 08-17</span></h2>
+        <ul>
+            <li>Published the user manual.</li>
+            <li>Fixed it continuing to speed up at the live edge (causing tiny stalls), and control not resuming after long ads.</li>
+            <li>An optional feedback survey now opens when you uninstall.</li>
+        </ul>
+    </section>
+
+    <section class="doc-section" id="v1-0-0">
+        <h2>1.0.0 – 1.0.3 <span class="num">2026-08-08 – 08-10</span></h2>
+        <ul>
+            <li>First public release.</li>
+        </ul>
+    </section>
+
+</main>
+
+<footer class="site-footer">
+    <div class="wrap footer-inner">
+        <span>© 2026 Tail4126 — Apache-2.0 OR MIT license</span>
+        <span><a href="index.html">Home</a> ・ <a href="privacy-policy.html">Privacy policy</a> ・ <a href="https://github.com/Tail4126/SlipstreamLive" target="_blank" rel="noopener">GitHub</a></span>
+    </div>
+</footer>
+
+</body>
+</html>

@@ -32,7 +32,7 @@
     <div class="page-head">
         <h1>プライバシーポリシー</h1>
         <div class="page-meta">
-            <span>最終更新: 2026-11-15</span>
+            <span>最終更新: 2026-12-04</span>
         </div>
         <div class="lang-note">
             <strong>言語について。</strong>
@@ -90,10 +90,11 @@
                 <tr><th>Permission</th><th>Why</th></tr>
                 <tr><td><code>storage</code></td><td>To save and load your settings via <code>chrome.storage.local</code> / <code>browser.storage.local</code>. Local rather than synced, on purpose — so your settings stay on your device.</td></tr>
                 <tr><td><code>activeTab</code></td><td>Used only when you open the popup, to check the active tab's hostname and pick the right settings panel. The hostname itself is discarded immediately; only the site label (see §1.1) might get saved.</td></tr>
-                <tr><td><code>scripting</code></td><td>Used only for DAZN, Kick, and ABEMA, and only after you allow the site: to register the same scripts the other sites get from the manifest, and to start them on that site's pages that are already open. Nothing is registered for a site you haven't allowed.</td></tr>
+                <tr><td><code>scripting</code></td><td>Used only for DAZN, Kick, ABEMA, and YouTube TV, and only after you allow the site: to register the same scripts the other sites get from the manifest, and to start them on that site's pages that are already open. Nothing is registered for a site you haven't allowed.</td></tr>
                 <tr><td><code>https://www.dazn.com/*</code> (optional)</td><td>Not granted at install. Requested only when you press <strong>Enable on this site</strong> (or <strong>Enable on DAZN</strong>) in the settings popup, and only granted if you accept your browser's prompt. You can withdraw it at any time in your browser's extension settings.</td></tr>
                 <tr><td><code>https://kick.com/*</code> and <code>https://player.kick.com/*</code> (optional)</td><td>The same as DAZN, for Kick: requested together only when you press <strong>Enable on this site</strong> (or <strong>Enable on Kick</strong>). <code>player.kick.com</code> is Kick's player that other websites embed.</td></tr>
                 <tr><td><code>https://abema.tv/*</code> (optional)</td><td>The same as DAZN, for ABEMA: requested only when you press <strong>Enable on this site</strong> (or <strong>Enable on ABEMA</strong>).</td></tr>
+                <tr><td><code>https://tv.youtube.com/*</code> (optional)</td><td>The same as DAZN, for YouTube TV (a U.S.-only service): requested only when you press <strong>Enable on this site</strong> in the YouTube tab while a YouTube TV page is open. It shares the YouTube tab's settings.</td></tr>
             </table>
             <p>Content scripts only run on these sites — nowhere else:</p>
             <div class="host-list">https://www.youtube.com/*          https://www.twitch.tv/*
@@ -103,7 +104,8 @@ https://twitcasting.tv/*           https://*.twitcasting.tv/*
 https://www.tiktok.com/*
 https://www.dazn.com/*             (only after you allow it)
 https://kick.com/*                 https://player.kick.com/*   (only after you allow it)
-https://abema.tv/*                 (only after you allow it)</div>
+https://abema.tv/*                 (only after you allow it)
+https://tv.youtube.com/*           (only after you allow it)</div>
             <p>Live-chat frames are excluded on purpose. On these pages, the Extension only looks at the video player's buffer state and adjusts speed/volume. It doesn't touch page content, form inputs, cookies, credentials, or account info.</p>
             <p>One more thing happens on TikTok, in Chromium-based browsers only: the Extension caps the CPU core count that TikTok's pages can read (<code>navigator.hardwareConcurrency</code>) at 4. TikTok uses that number to choose how it plays LIVE video, and with fewer than 6 cores it picks the standard method whose speed can be changed. This only changes what TikTok's own pages see; nothing is read from them or sent anywhere because of it. It can be switched off with <strong>Allow speed changes in Chrome</strong> on the <strong>TikTok</strong> tab.</p>
         </div>
@@ -191,10 +193,11 @@ https://abema.tv/*                 (only after you allow it)</div>
                 <tr><th>権限</th><th>理由</th></tr>
                 <tr><td><code>storage</code></td><td>設定を <code>chrome.storage.local</code> / <code>browser.storage.local</code> に保存・読み込みするため。設定を端末外に出さないよう、あえて同期ストレージではなくローカルストレージを使っています。</td></tr>
                 <tr><td><code>activeTab</code></td><td>ポップアップを開いた瞬間だけ使い、アクティブなタブのホスト名を見て該当する設定パネルを選びます。ホスト名自体はすぐ破棄され、保存されうるのはサイトラベル（§1.1参照）だけです。</td></tr>
-                <tr><td><code>scripting</code></td><td>DAZN・Kick・ABEMA のためだけに、そのサイトが許可された後でだけ使います。ほかのサイトでマニフェストから読み込んでいるのと同じスクリプトを登録し、すでに開いているそのサイトのページでも動かし始めるためです。許可していないサイトには何も登録しません。</td></tr>
+                <tr><td><code>scripting</code></td><td>DAZN・Kick・ABEMA・YouTube TV のためだけに、そのサイトが許可された後でだけ使います。ほかのサイトでマニフェストから読み込んでいるのと同じスクリプトを登録し、すでに開いているそのサイトのページでも動かし始めるためです。許可していないサイトには何も登録しません。</td></tr>
                 <tr><td><code>https://www.dazn.com/*</code>（任意）</td><td>インストール時には付与されません。設定画面の <strong>「このサイトで有効にする」</strong>（または「DAZN で有効にする」）を押したときだけ要求し、ブラウザの確認で許可したときだけ付与されます。ブラウザの拡張機能の管理画面からいつでも取り消せます。</td></tr>
                 <tr><td><code>https://kick.com/*</code> と <code>https://player.kick.com/*</code>（任意）</td><td>Kick について DAZN と同じ扱いです。<strong>「このサイトで有効にする」</strong>（または「Kick で有効にする」）を押したときだけ、2 つをまとめて要求します。<code>player.kick.com</code> は、他のサイトに埋め込まれる Kick のプレーヤーです。</td></tr>
                 <tr><td><code>https://abema.tv/*</code>（任意）</td><td>ABEMA について DAZN と同じ扱いです。<strong>「このサイトで有効にする」</strong>（または「ABEMA で有効にする」）を押したときだけ要求します。</td></tr>
+                <tr><td><code>https://tv.youtube.com/*</code>（任意）</td><td>YouTube TV（米国内向けのサービス）について DAZN と同じ扱いです。YouTube TV のページを開いた状態で、YouTube タブの<strong>「このサイトで有効にする」</strong>を押したときだけ要求します。設定は YouTube タブと共通です。</td></tr>
             </table>
             <p>コンテンツスクリプトが動くのは以下のサイトだけです。</p>
             <div class="host-list">https://www.youtube.com/*          https://www.twitch.tv/*
@@ -204,7 +207,8 @@ https://twitcasting.tv/*           https://*.twitcasting.tv/*
 https://www.tiktok.com/*
 https://www.dazn.com/*             （許可した場合のみ）
 https://kick.com/*                 https://player.kick.com/*   （許可した場合のみ）
-https://abema.tv/*                 （許可した場合のみ）</div>
+https://abema.tv/*                 （許可した場合のみ）
+https://tv.youtube.com/*           （許可した場合のみ）</div>
             <p>ライブチャットのフレームはあえて対象外にしています。これらのページで行うのは、プレイヤーのバッファ状態を見て速度・音量を調整することだけです。ページ内容やフォーム入力、Cookie、認証情報、アカウント情報には触れません。</p>
             <p>TikTok では、Chromium 系ブラウザの場合に限り、もう 1 つだけ行うことがあります。TikTok のページから読める CPU のコア数（<code>navigator.hardwareConcurrency</code>）を最大 4 にすることです。TikTok はこの数で LIVE の再生方式を選んでおり、6 コア未満なら速度を変えられる標準の方式を選びます。変わるのは TikTok のページから見える値だけで、これによってページから何かを読み取ったり、どこかへ送ったりすることはありません。<strong>TikTok</strong> タブの<strong>「Chrome での速度変更を有効にする」</strong>でオフにできます。</p>
         </div>

@@ -11,14 +11,15 @@
  *
  *   この拡張機能では、やることは 2 つです。
  *     1) 「アンインストールされたときに開くページ（アンケート）」を登録する
- *     2) ユーザーが許可したサイト（DAZN・Kick・ABEMA）で動かすスクリプトを登録する
+ *     2) ユーザーが許可したサイト（DAZN・Kick・ABEMA と YouTube TV）で動かすスクリプトを登録する
  *
  * ■ 2) が必要な理由
  *   YouTube・Twitch・ツイキャス・TikTok のスクリプトは manifest の content_scripts に
  *   書いてありますが、そこへ新しいホストを足すと、Chrome は更新時に権限の承認を求め、
  *   承認されるまで全利用者の拡張機能を無効にします。Firefox（Manifest V3）は、更新で
  *   増えたホストの権限を付与しないため、足したサイトでは動きません。
- *   そこで DAZN・Kick・ABEMA は optional_host_permissions に置き、設定画面の「このサイトで有効にする」で
+ *   そこで DAZN・Kick・ABEMA と YouTube TV（tv.youtube.com）は optional_host_permissions に置き、
+ *   設定画面の「このサイトで有効にする」で
  *   ユーザーに許可をもらってから、ここで scripting.registerContentScripts() を使って
  *   manifest に書いたのと同じ 2 組のスクリプト（ISOLATED world と MAIN world）を登録します。
  *   許可が取り消されたら登録も外します。
@@ -56,18 +57,20 @@
 if (typeof importScripts === 'function') importScripts('shared/schema.js');
 
 // schema.js が置いていった一時変数を受け取り、すぐ消します（common.js と同じ受け取り方）。
-// 読み込めなかった場合は SITES が空になり、アンケートの登録だけを行います。
-const { SITES = {} } = globalThis.__slipstreamliveSchema ?? {};
+// 読み込めなかった場合は GRANTS が空になり、アンケートの登録だけを行います。
+const { GRANTS = [] } = globalThis.__slipstreamliveSchema ?? {};
 delete globalThis.__slipstreamliveSchema;
 
 /** アンインストール時に開くアンケートフォームの URL。識別子などは一切付けません。 */
 const SURVEY_URL = 'https://forms.gle/d6kbXD7QREL1VSmk9';
 
-/**
- * 許可を得てから動かすサイトの ID（SITES のうち origins を持つもの）。例: ['dazn', 'kick', 'abema']
- * @type {string[]}
+/*
+ * 許可を得てから動かすもの（許可の単位）は、shared/schema.js の GRANTS にまとめてあります。
+ *   例: [{ id: 'dazn', site: 'dazn', … }, { id: 'kick', … }, { id: 'abema', … },
+ *        { id: 'youtubetv', site: 'youtube', origins: ['https://tv.youtube.com/*'], … }]
+ * id はスクリプトの登録 ID に、site は読み込むアダプター（adapters/<site>.js）に使います。
+ * YouTube TV は YouTube の一部なので、YouTube と同じ adapters/youtube.js を読み込みます。
  */
-const OPTIONAL_SITES = Object.keys(SITES).filter((site) => SITES[site].origins?.length > 0);
 
 /**
  * ISOLATED world に入れるファイル。manifest の 1 つ目の content_scripts と同じ並びです
@@ -84,7 +87,7 @@ const ISOLATED_FILES = ['shared/schema.js', 'common.js', 'content.js'];
 const mainFiles = (site) => ['shared/util.js', `adapters/${site}.js`, 'inject.js'];
 
 /**
- * そのサイト用に登録するスクリプト 2 組を組み立てる。
+ * その許可の単位（GRANTS の 1 項目）用に登録するスクリプト 2 組を組み立てる。
  *
  * manifest.json の content_scripts と同じ指定です。
  *   - runAt: 'document_start' … ページのスクリプトより先に動く
@@ -92,19 +95,21 @@ const mainFiles = (site) => ['shared/util.js', `adapters/${site}.js`, 'inject.js
  *   - world: 'MAIN'           … inject.js はページと同じ実行環境で動き、video 要素の速度を横取りする
  *   - persistAcrossSessions   … ブラウザを再起動しても登録を残す
  * id は拡張機能の中で一意であればよく、先頭に「_」は使えません（ブラウザの予約）。
- * @param {string} site サイト ID
+ * 1.10.0 までの登録 ID（dazn-isolated など）は、サイトそのものが許可制のものでは id がサイト ID と
+ * 同じなので変わりません（更新しても、登録済みのものをそのまま上書きできます）。
+ * @param {{ id: string, site: string, origins: string[] }} grant 許可の単位
  * @returns {object[]} registerContentScripts() にそのまま渡せる配列
  */
-function scriptsOf(site) {
+function scriptsOf(grant) {
     const shared = {
-        matches: SITES[site].origins,
+        matches: grant.origins,
         runAt: 'document_start',
         allFrames: true,
         persistAcrossSessions: true,
     };
     return [
-        { ...shared, id: `${site}-isolated`, js: ISOLATED_FILES, world: 'ISOLATED' },
-        { ...shared, id: `${site}-main`, js: mainFiles(site), world: 'MAIN' },
+        { ...shared, id: `${grant.id}-isolated`, js: ISOLATED_FILES, world: 'ISOLATED' },
+        { ...shared, id: `${grant.id}-main`, js: mainFiles(grant.site), world: 'MAIN' },
     ];
 }
 
@@ -122,18 +127,18 @@ async function survey() {
 }
 
 /**
- * 1 サイトぶんのスクリプトの登録を、いまの許可の状態に合わせる。
+ * 許可の単位 1 つぶんのスクリプトの登録を、いまの許可の状態に合わせる。
  *
  *   許可あり … 未登録のものを登録し、登録済みのものは中身を最新の定義で上書きする
  *              （更新でファイルの並びが変わっても、古い定義が残らないように）
  *   許可なし … 登録済みのものを外す
- * @param {string} site サイト ID
+ * @param {{ id: string, site: string, origins: string[] }} grant 許可の単位
  * @returns {Promise<void>}
  */
-async function reconcileSite(site) {
-    const scripts = scriptsOf(site);
+async function reconcileSite(grant) {
+    const scripts = scriptsOf(grant);
     const [granted, registered] = await Promise.all([
-        browser.permissions.contains({ origins: SITES[site].origins }),
+        browser.permissions.contains({ origins: grant.origins }),
         browser.scripting.getRegisteredContentScripts({ ids: scripts.map((script) => script.id) }),
     ]);
     const have = new Set(registered.map((script) => script.id));
@@ -150,15 +155,15 @@ async function reconcileSite(site) {
 }
 
 /**
- * 許可制のすべてのサイトについて、登録を合わせる。1 サイトの失敗で他を止めません。
+ * 許可制のすべてのもの（GRANTS）について、登録を合わせる。1 つの失敗で他を止めません。
  * @returns {Promise<void>}
  */
 async function reconcile() {
-    for (const site of OPTIONAL_SITES) {
+    for (const grant of GRANTS) {
         try {
-            await reconcileSite(site);
+            await reconcileSite(grant);
         } catch (error) {
-            console.warn('[slipstreamlive] registerContentScripts', site, error);
+            console.warn('[slipstreamlive] registerContentScripts', grant.id, error);
         }
     }
 }
@@ -195,8 +200,8 @@ function sync() {
  */
 async function adopt(added) {
     const origins = added?.origins ?? [];
-    for (const site of OPTIONAL_SITES) {
-        const wanted = SITES[site].origins;
+    for (const grant of GRANTS) {
+        const wanted = grant.origins;
         if (!wanted.some((origin) => origins.includes(origin))) continue;
 
         let tabs = [];
@@ -204,7 +209,7 @@ async function adopt(added) {
             if (!await browser.permissions.contains({ origins: wanted })) continue;
             tabs = await browser.tabs.query({ url: wanted });
         } catch (error) {
-            console.warn('[slipstreamlive] tabs.query', site, error);
+            console.warn('[slipstreamlive] tabs.query', grant.id, error);
             continue;
         }
 
@@ -213,11 +218,11 @@ async function adopt(added) {
             try {
                 // 設定を属性へ書く側（ISOLATED）を先に入れ、それを読む側（MAIN）を後に入れます。
                 await browser.scripting.executeScript({ target, files: ISOLATED_FILES });
-                await browser.scripting.executeScript({ target, files: mainFiles(site), world: 'MAIN' });
+                await browser.scripting.executeScript({ target, files: mainFiles(grant.site), world: 'MAIN' });
             } catch (error) {
                 // 破棄されたタブや、まだ読み込み中のタブでは失敗することがあります。
                 // その場合も、次にページを読み込んだときから登録したスクリプトが動きます。
-                console.warn('[slipstreamlive] executeScript', site, tab.id, error);
+                console.warn('[slipstreamlive] executeScript', grant.id, tab.id, error);
             }
         }
     }

@@ -18,6 +18,12 @@ Defaults are tuned per site and per browser. Streams that can't be sped up, such
 
 Some sites, including Kick, work only after you allow them: open the popup on that site and press "Enable on this site." Until then, the extension has no access to that site at all.
 
+■ What it can and can't do
+
+Your browser plays a live stream while holding a small reserve (the buffer) of the video and audio sent by the site's server. Slipstream Live speeds up while that reserve is large, so you catch up to the live edge. Because it works that close to the edge, playback may sometimes be a little less steady. If that bothers you, set "Auto-adjust buffer threshold" to "Stable". On streams that keep only a small reserve, there is little delay to recover, so the effect may be hard to notice.
+
+The browser can only play what the server has already sent. If nothing arrives (the server or network may be busy, or the streamer may be having trouble), no extension can make the server send it faster. Requests for new sites are always welcome, though some sites may not be possible to support.
+
 ■ Zero network activity while it runs
 
 No analytics, telemetry, identifiers, or ads, and no connections to external servers while you watch. Just three permissions: "storage" for your settings, "activeTab" to check whether the current tab is supported, and "scripting" to start on sites you've allowed. Settings stay on your device. The only exception: on uninstall, your browser opens an optional feedback form, with nothing attached.

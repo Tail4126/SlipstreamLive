@@ -18,6 +18,12 @@ Wartości domyślne są dostrojone do każdej witryny i przeglądarki. Transmisj
 
 DAZN, Kick i ABEMA działają dopiero za twoją zgodą: otwórz wyskakujące okienko w tej witrynie i kliknij „Włącz w tej witrynie”. Do tego czasu rozszerzenie nie ma żadnego dostępu do tej witryny.
 
+■ Co potrafi, a czego nie
+
+Przeglądarka odtwarza transmisję, trzymając niewielki zapas (bufor) obrazu i dźwięku wysłanych przez serwer serwisu. Slipstream Live przyspiesza, gdy ten zapas jest duży, i w ten sposób dogania transmisję na żywo. Ponieważ działa blisko krawędzi na żywo, odtwarzanie może czasem być mniej płynne. Jeśli ci to przeszkadza, ustaw „Automatycznie dostosowuj próg bufora” na „Stabilny”. W transmisjach z małym zapasem jest niewiele opóźnienia do nadrobienia, więc efekt może być mało odczuwalny.
+
+Przeglądarka może odtworzyć tylko to, co serwer już wysłał. Jeśli nic nie dociera (przeciążony serwer lub sieć albo problemy po stronie streamera), żadne rozszerzenie nie zmusi serwera do szybszego wysyłania. Prośby o nowe serwisy są zawsze mile widziane, choć niektórych serwisów może nie dać się obsłużyć.
+
 ■ Zero ruchu sieciowego podczas działania
 
 Bez analityki, telemetrii, identyfikatorów i reklam, i bez połączeń z zewnętrznymi serwerami podczas oglądania. Tylko trzy uprawnienia: „storage” do ustawień, „activeTab”, by sprawdzić, czy bieżąca karta jest obsługiwana, oraz „scripting”, by zacząć działać w witrynach, na które pozwolisz. Ustawienia zostają na twoim urządzeniu. Jedyny wyjątek: przy odinstalowaniu przeglądarka otwiera opcjonalny formularz opinii, do którego nic nie jest dołączane.

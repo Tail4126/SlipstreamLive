@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>はじめに — Slipstream Live</title>
+<meta name="description" content="Slipstream Live を使い始めるための短いガイド。インストール、使い方、できること・できないこと、うまくいかないときの対処をまとめています。">
+<link rel="canonical" href="https://tail4126.github.io/SlipstreamLive/README.ja.html">
+<link rel="alternate" hreflang="en" href="https://tail4126.github.io/SlipstreamLive/README.html">
+<link rel="alternate" hreflang="ja" href="https://tail4126.github.io/SlipstreamLive/README.ja.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="はじめに — Slipstream Live">
+<meta property="og:description" content="Slipstream Live を使い始めるための短いガイド。インストール、使い方、できること・できないこと、うまくいかないときの対処をまとめています。">
+<meta property="og:image" content="https://tail4126.github.io/SlipstreamLive/images/slipstreamlive.jpg">
+<meta property="og:url" content="https://tail4126.github.io/SlipstreamLive/README.ja.html">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="page page-doc page-guide">
+
+<header class="site-header">
+    <div class="wrap header-inner">
+        <a href="index.html" class="logo">
+            <svg viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <path d="M5 22 L13 22 L17 10 L21 22 L27 22" stroke="url(#logoGrad)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+                <defs>
+                    <linearGradient id="logoGrad" x1="5" y1="10" x2="27" y2="22" gradientUnits="userSpaceOnUse">
+                        <stop stop-color="#6fb6ff"/>
+                        <stop offset="1" stop-color="#ff7a6b"/>
+                    </linearGradient>
+                </defs>
+            </svg>
+            <span>Slipstream Live</span>
+        </a>
+        <div class="header-right">
+            <a href="index.html" class="back-link">← トップページへ戻る</a>
+            <a href="README.html" class="lang-switch" hreflang="en" lang="en">English</a>
+        </div>
+    </div>
+</header>
+
+<main class="wrap">
+
+    <div class="page-head">
+        <h1>はじめに</h1>
+        <p class="lede">Slipstream Live を使い始めるために必要なことだけを、短くまとめたページです。すべての設定項目や詳しい仕組みは<a href="manual.ja.html">取扱説明書</a>をご覧ください。</p>
+        <div class="page-meta">
+            <span>バージョン 1.12.0</span>
+            <span>YouTube Live ・ Twitch ・ ツイキャス ・ TikTok LIVE ・ DAZN ・ Kick ・ ABEMA</span>
+        </div>
+    </div>
+
+
+    <section class="doc-section" id="about">
+        <h2><span class="num">1</span> どんな拡張機能？</h2>
+        <p>ライブ配信の映像は、配信者が実際にしゃべっている瞬間より、いつも数秒遅れて届きます。Slipstream Live は、ブラウザがどれだけ先まで映像を読み込めているか（<em>バッファ</em>）を見ながら再生速度を少しだけ上げ下げして、映像を止めずに配信の「今」へ近づけます。</p>
+        <div class="table-scroll">
+            <table>
+                <thead><tr><th>こんなとき</th><th>Slipstream Live の動き</th></tr></thead>
+                <tbody>
+                    <tr><td>遅れているが、先の映像は十分読み込めている</td><td>少しだけ加速（1.25x）して追いつく</td></tr>
+                    <tr><td>読み込み済みの映像がほぼ尽きた</td><td>0.15x まで落とし、音量も下げて、止まるのを防ぐ</td></tr>
+                    <tr><td>問題なし</td><td>何もしない（通常の 1.00x）</td></tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+    <section class="doc-section" id="install">
+        <h2><span class="num">2</span> インストール</h2>
+        <ul>
+            <li><strong>Chrome・Edge・Brave など：</strong><a href="https://chromewebstore.google.com/detail/ecbonmgnfkfkfempebmojjpkgbekkjdf" target="_blank" rel="noopener">Chrome ウェブストア</a>から追加します（Chrome 148 以降）。</li>
+            <li><strong>Firefox（Android 版を含む）：</strong><a href="https://addons.mozilla.org/firefox/addon/slipstream-live/" target="_blank" rel="noopener">Firefox アドオン</a>から追加します（Firefox 159 以降）。</li>
+        </ul>
+        <p>追加したら、ツールバーのパズルピースのアイコンから Slipstream Live を固定しておくと、設定画面をすぐ開けて便利です。</p>
+    </section>
+
+    <section class="doc-section" id="use">
+        <h2><span class="num">3</span> 使い方</h2>
+        <ol>
+            <li><strong>対応サイトでライブ配信を開くだけです。</strong>あとは自動で動きます。</li>
+            <li>動いているか確かめたいときは、アイコンをクリックして設定画面を開き、<span class="ui">「再生速度倍率を表示」</span>をオンにします。プレイヤーに <code>1.00x</code> のような表示が出れば動いています。</li>
+            <li><strong>DAZN・Kick・ABEMA</strong> は、そのサイトのページで設定画面を開き、サイトのタブにある<span class="ui">「このサイトで有効にする」</span>を押して許可すると動き始めます。米国の <strong>YouTube TV</strong> も、そのページで開いた YouTube タブの同じボタンで動くようになります（試験的な対応です）。</li>
+        </ol>
+        <p>設定項目の横にある <strong>?</strong> を押すと、その項目の説明が読めます。わからなくなったら<span class="ui">「リセット」</span>で既定値に戻せます。</p>
+    </section>
+
+    <section class="doc-section" id="limits">
+        <h2><span class="num">4</span> できること・できないこと</h2>
+
+        <h3>再生がときどき不安定になるのは</h3>
+        <p>ブラウザは、配信サイトのサーバーから届いた映像と音声を少し先まで貯めながら再生しています。Slipstream Live は、この貯えが多いときに再生を少し速めて、配信の最先端へ追いつく仕組みです。最先端に近づくほど貯えは薄くなるため、遅延が縮む代わりに、再生がときどき不安定になることがあります。</p>
+        <p>気になるときは<span class="ui">「バッファ閾値を自動調整する」</span>を<span class="ui">「安定」</span>にしてください。遅延は少し残りますが、落ち着いて見られます。もともと貯えが少ない配信では、詰められる遅れも少ないため、効果を感じにくいことがあります。</p>
+
+        <h3>映像が届かないときは</h3>
+        <p>ブラウザが再生できるのは、サーバーから届いた映像と音声だけです。「サーバーにもっと早く送ってもらう」「先に多めに読み込んでおく」といった操作は、ブラウザにも拡張機能にも用意されていません。</p>
+        <p>ご自身の回線が安定していても映像が届かないときは、サーバーや途中のネットワークの混雑、配信者側の回線や機材の事情など、別のところに理由があることがほとんどです。少し待つか、プレイヤーで画質を下げると落ち着くことがあります。</p>
+
+        <h3>対応サイトの追加のご要望</h3>
+        <p>ご要望はいつでも歓迎しています。<a href="https://github.com/Tail4126/SlipstreamLive/discussions" target="_blank" rel="noopener">GitHub Discussions</a> からお寄せください。ただし、次のような場合はお応えできないことがあります。あらかじめご了承ください。</p>
+        <ul>
+            <li>そのサイトのプレイヤーが、再生速度の変更を受け付けない</li>
+            <li>開発者がそのサイトを実際に視聴して、動作を確かめられない（有料・地域限定など）</li>
+            <li>サイトの作りが頻繁に変わり、安定して動かし続けるのが難しい</li>
+        </ul>
+    </section>
+
+    <section class="doc-section" id="troubleshooting">
+        <h2><span class="num">5</span> うまくいかないとき</h2>
+
+        <div class="qa">
+            <h3>何も起こらない</h3>
+            <p>ライブ配信を見ているか確認してください（アーカイブやクリップは対象外です）。設定画面のいちばん上の<span class="ui">「再生速度を変更する」</span>がオンかどうか、DAZN・Kick・ABEMA なら許可したかどうかも確認してください。拡張機能を更新した直後は、配信のページを再読み込みすると動き始めます。</p>
+        </div>
+
+        <div class="qa">
+            <h3>最低速度（0.15x）によく入る・再生が落ち着かない</h3>
+            <p><span class="ui">「バッファ閾値を自動調整する」</span>を 1 段階<span class="ui">「安定」</span>寄りにしてください。</p>
+        </div>
+
+        <div class="qa">
+            <h3>ほとんど加速しない</h3>
+            <p>回線が不安定なときは、わざと加速を控えています。<span class="ui">「バッファ閾値を自動調整する」</span>を 1 段階<span class="ui">「積極的」</span>寄りにしてみてください。</p>
+        </div>
+
+        <div class="qa">
+            <h3>ツイキャスで何も起こらない</h3>
+            <p>プレイヤーの歯車のメニューで<span class="ui">「超低遅延(β)」</span>がオンになっていたら、オフにしてください。超低遅延の配信は速度を変えられない方式のため、対象外です。</p>
+        </div>
+
+        <p>ほかの症状は、取扱説明書の<a href="manual.ja.html#troubleshooting">「困ったときは」</a>にまとめています。</p>
+    </section>
+
+    <section class="doc-section" id="more">
+        <h2><span class="num">6</span> もっと詳しく</h2>
+        <ul>
+            <li><a href="manual.ja.html">取扱説明書</a> — すべての設定項目・バッジの見かた・仕組み</li>
+            <li><a href="CHANGELOG.ja.html">変更履歴</a> — バージョンごとの主な変更点</li>
+            <li><a href="privacy-policy.html">プライバシーポリシー</a> — 動作中に外部との通信は一切しません</li>
+            <li><a href="https://github.com/Tail4126/SlipstreamLive/discussions" target="_blank" rel="noopener">質問・要望</a> ・ <a href="https://github.com/Tail4126/SlipstreamLive/issues/new/choose" target="_blank" rel="noopener">不具合の報告</a></li>
+        </ul>
+    </section>
+
+</main>
+
+<footer class="site-footer">
+    <div class="wrap footer-inner">
+        <span>© 2026 Tail4126 — Apache-2.0 OR MIT license</span>
+        <span><a href="index.html">トップページ</a> ・ <a href="privacy-policy.html">プライバシーポリシー</a> ・ <a href="https://github.com/Tail4126/SlipstreamLive" target="_blank" rel="noopener">GitHub</a></span>
+    </div>
+</footer>
+
+</body>
+</html>

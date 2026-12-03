@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Getting started — Slipstream Live</title>
+<meta name="description" content="A short guide to getting started with Slipstream Live: installing, using it, what it can and can't do, and what to try if something isn't working.">
+<link rel="canonical" href="https://tail4126.github.io/SlipstreamLive/README.html">
+<link rel="alternate" hreflang="en" href="https://tail4126.github.io/SlipstreamLive/README.html">
+<link rel="alternate" hreflang="ja" href="https://tail4126.github.io/SlipstreamLive/README.ja.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Getting started — Slipstream Live">
+<meta property="og:description" content="A short guide to getting started with Slipstream Live: installing, using it, what it can and can't do, and what to try if something isn't working.">
+<meta property="og:image" content="https://tail4126.github.io/SlipstreamLive/images/slipstreamlive.jpg">
+<meta property="og:url" content="https://tail4126.github.io/SlipstreamLive/README.html">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="page page-doc page-guide">
+
+<header class="site-header">
+    <div class="wrap header-inner">
+        <a href="index.html" class="logo">
+            <svg viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <path d="M5 22 L13 22 L17 10 L21 22 L27 22" stroke="url(#logoGrad)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+                <defs>
+                    <linearGradient id="logoGrad" x1="5" y1="10" x2="27" y2="22" gradientUnits="userSpaceOnUse">
+                        <stop stop-color="#6fb6ff"/>
+                        <stop offset="1" stop-color="#ff7a6b"/>
+                    </linearGradient>
+                </defs>
+            </svg>
+            <span>Slipstream Live</span>
+        </a>
+        <div class="header-right">
+            <a href="index.html" class="back-link">← Home</a>
+            <a href="README.ja.html" class="lang-switch" hreflang="ja" lang="ja">日本語</a>
+        </div>
+    </div>
+</header>
+
+<main class="wrap">
+
+    <div class="page-head">
+        <h1>Getting started</h1>
+        <p class="lede">Just the essentials for getting started with Slipstream Live. For every setting and how it all works, see the <a href="manual.html">user manual</a>.</p>
+        <div class="page-meta">
+            <span>Version 1.12.0</span>
+            <span>YouTube Live ・ Twitch ・ TwitCasting ・ TikTok LIVE ・ DAZN ・ Kick ・ ABEMA</span>
+        </div>
+    </div>
+
+
+    <section class="doc-section" id="about">
+        <h2><span class="num">1</span> What it does</h2>
+        <p>Live video always reaches you a few seconds after the streamer actually says it. Slipstream Live watches how far ahead your browser has loaded the video (the <em>buffer</em>) and nudges the playback speed up or down a little, bringing you closer to the stream's "now" without letting the video freeze.</p>
+        <div class="table-scroll">
+            <table>
+                <thead><tr><th>Situation</th><th>What Slipstream Live does</th></tr></thead>
+                <tbody>
+                    <tr><td>You're behind, and plenty of video is loaded ahead</td><td>Speeds up a little (1.25x) to catch up</td></tr>
+                    <tr><td>The loaded video is almost used up</td><td>Drops to 0.15x and lowers the volume, so the video doesn't stop</td></tr>
+                    <tr><td>Everything is fine</td><td>Nothing (normal 1.00x)</td></tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+    <section class="doc-section" id="install">
+        <h2><span class="num">2</span> Installing</h2>
+        <ul>
+            <li><strong>Chrome, Edge, Brave, and similar:</strong> add it from the <a href="https://chromewebstore.google.com/detail/ecbonmgnfkfkfempebmojjpkgbekkjdf" target="_blank" rel="noopener">Chrome Web Store</a> (Chrome 148 or later).</li>
+            <li><strong>Firefox (including Android):</strong> add it from <a href="https://addons.mozilla.org/firefox/addon/slipstream-live/" target="_blank" rel="noopener">Firefox Add-ons</a> (Firefox 159 or later).</li>
+        </ul>
+        <p>Once it's added, pin Slipstream Live from the puzzle-piece icon in the toolbar so the settings are always one click away.</p>
+    </section>
+
+    <section class="doc-section" id="use">
+        <h2><span class="num">3</span> Using it</h2>
+        <ol>
+            <li><strong>Just open a live stream on a supported site.</strong> Everything else is automatic.</li>
+            <li>To check that it's working, click the icon to open the settings and turn on <span class="ui">Show playback rate</span>. A small label such as <code>1.00x</code> appears on the player.</li>
+            <li><strong>DAZN, Kick, and ABEMA</strong> start working once you allow them: open the settings on that site and press <span class="ui">Enable on this site</span> in its tab. <strong>YouTube TV</strong> (U.S. only) works the same way from the YouTube tab, opened on a YouTube TV page (experimental).</li>
+        </ol>
+        <p>Press the <strong>?</strong> next to any setting to read what it does. If you get lost, <span class="ui">Reset</span> puts things back to the defaults.</p>
+    </section>
+
+    <section class="doc-section" id="limits">
+        <h2><span class="num">4</span> What it can and can't do</h2>
+
+        <h3>Why playback is sometimes less steady</h3>
+        <p>Your browser plays a live stream while holding a small reserve of the video and audio sent by the site's server. Slipstream Live speeds playback up slightly while that reserve is large, so you catch up to the live edge. The closer you get to the edge, the thinner the reserve becomes — so in exchange for lower delay, playback can sometimes be less steady.</p>
+        <p>If that bothers you, set <span class="ui">Auto-adjust buffer threshold</span> to <span class="ui">Stable</span>. A little more delay remains, but playback settles down. On streams that keep only a small reserve to begin with, there is little delay to recover, so the effect may be hard to notice.</p>
+
+        <h3>When video stops arriving</h3>
+        <p>The browser can only play the video and audio the server has already sent. Neither browsers nor extensions offer a way to make the server send data faster or to make the player load further ahead.</p>
+        <p>If video stops arriving even though your own connection is solid, the cause is almost always somewhere else: a busy server, congestion along the way, or trouble with the streamer's connection or equipment. Waiting a moment, or lowering the quality in the player, often helps.</p>
+
+        <h3>Requesting a new site</h3>
+        <p>Requests are always welcome — please post them in <a href="https://github.com/Tail4126/SlipstreamLive/discussions" target="_blank" rel="noopener">GitHub Discussions</a>. Some sites may not be possible to support, for example when:</p>
+        <ul>
+            <li>the site's player doesn't accept speed changes</li>
+            <li>the developer can't actually watch the site to test it (paid or region-locked services)</li>
+            <li>the site changes so often that keeping it working reliably isn't realistic</li>
+        </ul>
+    </section>
+
+    <section class="doc-section" id="troubleshooting">
+        <h2><span class="num">5</span> If something isn't working</h2>
+
+        <div class="qa">
+            <h3>Nothing happens</h3>
+            <p>Make sure you're watching a live stream (replays and clips aren't affected). Check that <span class="ui">Change playback speed</span> at the top of the settings is on, and for DAZN, Kick, or ABEMA, that you've allowed the site. Right after the extension updates, reload the stream's page to start it again.</p>
+        </div>
+
+        <div class="qa">
+            <h3>It often drops to the minimum speed (0.15x), or playback won't settle</h3>
+            <p>Move <span class="ui">Auto-adjust buffer threshold</span> one step toward <span class="ui">Stable</span>.</p>
+        </div>
+
+        <div class="qa">
+            <h3>It hardly ever speeds up</h3>
+            <p>On an unstable connection it holds back on purpose. Try moving <span class="ui">Auto-adjust buffer threshold</span> one step toward <span class="ui">Aggressive</span>.</p>
+        </div>
+
+        <div class="qa">
+            <h3>Nothing happens on TwitCasting</h3>
+            <p>If the player's gear menu has the ultra-low-latency (beta) option turned on, turn it off. Ultra-low-latency streams use a method whose speed can't be changed, so they're skipped.</p>
+        </div>
+
+        <p>For other problems, see <a href="manual.html#troubleshooting">Troubleshooting</a> in the user manual.</p>
+    </section>
+
+    <section class="doc-section" id="more">
+        <h2><span class="num">6</span> Learn more</h2>
+        <ul>
+            <li><a href="manual.html">User manual</a> — every setting, the badges, and how it works</li>
+            <li><a href="CHANGELOG.html">Changelog</a> — the main changes in each version</li>
+            <li><a href="privacy-policy.html">Privacy policy</a> — no network activity while it runs</li>
+            <li><a href="https://github.com/Tail4126/SlipstreamLive/discussions" target="_blank" rel="noopener">Questions and requests</a> ・ <a href="https://github.com/Tail4126/SlipstreamLive/issues/new/choose" target="_blank" rel="noopener">Report a bug</a></li>
+        </ul>
+    </section>
+
+</main>
+
+<footer class="site-footer">
+    <div class="wrap footer-inner">
+        <span>© 2026 Tail4126 — Apache-2.0 OR MIT license</span>
+        <span><a href="index.html">Home</a> ・ <a href="privacy-policy.html">Privacy policy</a> ・ <a href="https://github.com/Tail4126/SlipstreamLive" target="_blank" rel="noopener">GitHub</a></span>
+    </div>
+</footer>
+
+</body>
+</html>

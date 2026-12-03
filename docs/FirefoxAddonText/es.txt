@@ -18,6 +18,12 @@ Los valores por defecto están ajustados para cada sitio y navegador. Las transm
 
 DAZN, Kick y ABEMA solo funcionan con tu permiso: abre la ventana de ajustes en ese sitio y pulsa "Activar en este sitio". Hasta entonces, la extensión no tiene ningún acceso a ese sitio.
 
+■ Lo que puede hacer y lo que no
+
+Tu navegador reproduce el directo guardando una pequeña reserva (el búfer) del video y el audio que envía el servidor del sitio. Slipstream Live acelera mientras esa reserva es grande para alcanzar el directo. Como trabaja muy cerca del borde en vivo, a veces la reproducción puede ser algo menos estable. Si te molesta, pon "Ajustar automáticamente el umbral de búfer" en "Estable". En transmisiones con poca reserva hay poco retraso que recuperar, así que el efecto puede notarse poco.
+
+El navegador solo puede reproducir lo que el servidor ya ha enviado. Si no llega nada (por saturación del servidor o de la red, o por problemas del lado del streamer), ninguna extensión puede hacer que el servidor envíe más rápido. Las solicitudes de nuevos sitios siempre son bienvenidas, aunque algunos sitios quizá no se puedan admitir.
+
 ■ Sin actividad de red mientras funciona
 
 Sin análisis, telemetría, identificadores ni anuncios, y sin conexiones a servidores externos mientras ves. Solo tres permisos: "storage" para tus ajustes, "activeTab" para comprobar si la pestaña actual es compatible y "scripting" para empezar en los sitios que hayas permitido. Los ajustes se quedan en tu dispositivo. La única excepción: al desinstalar, el navegador abre un formulario de opinión opcional, sin ningún dato adjunto.

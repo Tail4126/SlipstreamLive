@@ -35,7 +35,7 @@
     'use strict';
 
     // common.js が用意した道具箱から必要なものを取り出します。
-    const { api, store, log, isRecord, KEYS, SITES, siteOf, settingsOf, fix } = globalThis.SLPSTRM ?? {};
+    const { api, store, log, isRecord, KEYS, SITES, GRANTS = [], siteOf, settingsOf, fix } = globalThis.SLPSTRM ?? {};
     if (!KEYS || !SITES) {
         console.warn('[slipstreamlive] shared/schema.js が読み込まれていません');
         return;
@@ -69,7 +69,7 @@
     const resetSite = document.getElementById('reset-site');
 
     /**
-     * 許可を得てから動かすサイト（DAZN・Kick・ABEMA）の案内と、その中の文言・ボタン。
+     * 許可を得てから動かすサイト（DAZN・Kick・ABEMA と YouTube TV）の案内と、その中の文言・ボタン。
      * 表示するかどうかと文言は renderGrant() が決めます。
      */
     const grant       = document.getElementById('grant');
@@ -77,14 +77,15 @@
     const grantButton = document.getElementById('grant-button');
 
     /**
-     * 許可を得てから動かすサイトごとの、許可の状態（サイト ID → 許可済みなら true）。
+     * 許可を得てから動かすもの（shared/schema.js の GRANTS）ごとの、許可の状態
+     * （許可の単位の ID → 許可済みなら true。ID は DAZN なら 'dazn'、YouTube TV なら 'youtubetv'）。
      * 起動時と、許可が付いた・外れたとき（permissions.onAdded / onRemoved）に読み直します。
      * @type {Map<string, boolean>}
      */
     const granted = new Map();
 
     /**
-     * この画面を開いている間に、ボタンから許可をもらったサイト。
+     * この画面を開いている間に、ボタンから許可をもらったもの（許可の単位の ID）。
      * 許可した直後だけ、案内を「有効にしました」に変えて残すために覚えておきます
      * （次にこの画面を開いたときは、許可済みなので案内そのものを出しません）。
      * @type {Set<string>}
@@ -125,6 +126,8 @@
     let locale  = api.i18n.getUILanguage();
     /** @type {string|null} 今アクティブなタブが対応サイトなら、そのサイト ID（activeSite() の結果） */
     let activeId = null;
+    /** @type {string} 今アクティブなタブのホスト名（読めなければ空文字）。YouTube TV の案内の出し分けに使う */
+    let activeHost = '';
 
     /**
      * 言語ファイルの 1 項目に、差し込む値を埋め込む（URL で言語を指定したとき用）。
@@ -262,24 +265,37 @@
     const rtl = () => document.documentElement.dir === 'rtl';
 
     /**
-     * そのサイトを動かすのに許可が必要なら、許可を求めるアドレスの一覧を返す。
-     * shared/schema.js の SITES で origins を持つサイト（DAZN・Kick・ABEMA）だけが該当します。
+     * 選択中のサイトのタブで、許可の案内に使う「許可の単位」（GRANTS の 1 項目）を選ぶ。
+     *
+     *   サイトそのものが許可制（DAZN・Kick・ABEMA） … 常にそれ
+     *   追加のアドレス（YouTube の YouTube TV）      … 今見ているページがそのアドレスのときか、
+     *                                                  この画面でたった今許可したときだけ
+     *
+     * 追加のアドレスを「今見ているページ」に限るのは、YouTube タブを開いた全員に
+     * YouTube TV（米国内向けのサービス）の案内を出さないためです。
+     * ボタンのクリックの処理から何も待たずに呼ぶため、同期の関数にしてあります。
      * @param {string} site サイト ID
-     * @returns {string[]|null} 許可を求めるアドレス（マッチパターン）。許可の要らないサイトなら null
+     * @returns {{ id: string, site: string, label: string, origins: string[], required: boolean, host?: RegExp }|null}
      */
-    const originsOf = (site) => (SITES[site]?.origins?.length ? SITES[site].origins : null);
+    function grantOf(site) {
+        return GRANTS.find((grant) => grant.site === site && (
+            grant.required
+            || enabledNow.has(grant.id)
+            || (activeId === site && grant.host?.test(activeHost) === true)
+        )) ?? null;
+    }
 
     /**
-     * 許可が必要なサイトについて、いま許可されているかを読み直す。
+     * 許可を得てから動かすものすべてについて、いま許可されているかを読み直す。
      * @returns {Promise<void>}
      */
     async function loadGrants() {
-        await Promise.all(sites.filter(originsOf).map(async (site) => {
+        await Promise.all(GRANTS.map(async (grant) => {
             try {
-                granted.set(site, await api.permissions.contains({ origins: originsOf(site) }));
+                granted.set(grant.id, await api.permissions.contains({ origins: grant.origins }));
             } catch (error) {
-                log.warn('permissions.contains', site, error);
-                granted.set(site, false);
+                log.warn('permissions.contains', grant.id, error);
+                granted.set(grant.id, false);
             }
         }));
     }
@@ -298,17 +314,20 @@
      * @returns {void}
      */
     function renderGrant() {
-        const need = originsOf(current) !== null;
-        const ok   = granted.get(current) === true;
-        const done = need && ok && enabledNow.has(current);
+        const target = grantOf(current);
+        const ok     = target !== null && granted.get(target.id) === true;
+        const done   = ok && enabledNow.has(target.id);
 
-        grant.hidden = !need || (ok && !done);
+        grant.hidden = target === null || (ok && !done);
         if (grant.hidden) return;
 
-        const label = SITES[current].label;
+        // 追加のアドレスは、今見ているページがそのアドレスのときにしか案内を出さないので、
+        // ボタンは常に「このサイトで有効にする」になります。
+        const label = target.label;
+        const here  = activeId === current && (target.required || target.host?.test(activeHost) === true);
         grantText.textContent   = done ? t('grantDone') : t('grantDesc', label);
         grantButton.hidden      = done;
-        grantButton.textContent = activeId === current ? t('grantHere') : t('grantSite', label);
+        grantButton.textContent = here ? t('grantHere') : t('grantSite', label);
     }
 
     /**
@@ -317,18 +336,18 @@
      * 許可されたあとのスクリプトの登録は、background.js が permissions.onAdded で行います。
      * Firefox では許可ダイアログが出るとこの画面が閉じることがあり、ここより後ろが動かない
      * 場合があるためです（この関数は「画面が残っていれば表示を更新する」だけの役目です）。
-     * @param {string} site 許可を求めたサイト ID
+     * @param {string} id 許可を求めた許可の単位の ID
      * @param {Promise<boolean>} asking permissions.request() が返した Promise
      * @returns {Promise<void>}
      */
-    async function settleGrant(site, asking) {
+    async function settleGrant(id, asking) {
         let ok = false;
         try {
             ok = (await asking) === true;
         } catch (error) {
-            log.warn('permissions.request', site, error);
+            log.warn('permissions.request', id, error);
         }
-        if (ok) enabledNow.add(site);
+        if (ok) enabledNow.add(id);
         await loadGrants();
         render();
     }
@@ -343,18 +362,17 @@
      * @returns {void}
      */
     function onGrantClick() {
-        const site    = current;
-        const origins = originsOf(site);
-        if (!origins) return;
+        const target = grantOf(current);
+        if (!target) return;
 
         let asking;
         try {
-            asking = api.permissions.request({ origins });
+            asking = api.permissions.request({ origins: target.origins });
         } catch (error) {
-            log.warn('permissions.request', site, error);
+            log.warn('permissions.request', target.id, error);
             return;
         }
-        void settleGrant(site, asking);
+        void settleGrant(target.id, asking);
     }
 
     /**
@@ -807,7 +825,11 @@
     async function activeSite() {
         try {
             const [tab] = await api.tabs.query({ active: true, currentWindow: true });
-            return tab?.url ? siteOf(new URL(tab.url).hostname) : null;
+            if (!tab?.url) return null;
+            // ホスト名も控えておきます（YouTube TV のように、サイトの中の一部のアドレスだけが
+            // 許可制のとき、そのアドレスを見ているかどうかで許可の案内を出し分けるため）。
+            activeHost = new URL(tab.url).hostname;
+            return siteOf(activeHost);
         } catch (error) {
             log.say('tabs.query', error);
             return null;

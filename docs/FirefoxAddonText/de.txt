@@ -18,6 +18,12 @@ Die Standardwerte sind pro Website und pro Browser abgestimmt. Streams, die sich
 
 DAZN, Kick und ABEMA funktionieren erst mit deiner Erlaubnis: Öffne auf der Website das Popup und klicke auf „Auf dieser Website aktivieren“. Bis dahin hat die Erweiterung keinerlei Zugriff auf diese Website.
 
+■ Was es kann – und was nicht
+
+Dein Browser spielt Livestreams ab und hält dabei einen kleinen Vorrat (Puffer) an Bild und Ton bereit, den der Server der Website geschickt hat. Slipstream Live beschleunigt, solange dieser Vorrat groß ist, und holt so zum Live-Rand auf. Weil es dabei nah am Rand arbeitet, kann die Wiedergabe gelegentlich etwas unruhiger werden. Stört dich das, stell „Pufferschwelle automatisch anpassen“ auf „Stabil“. Bei Streams mit nur kleinem Vorrat gibt es wenig aufzuholen, daher ist der Effekt dort kaum spürbar.
+
+Der Browser kann nur abspielen, was der Server schon geschickt hat. Kommt nichts an (etwa weil Server oder Netz ausgelastet sind oder es beim Streamer hakt), kann keine Erweiterung den Server dazu bringen, schneller zu senden. Wünsche nach weiteren Websites sind jederzeit willkommen – manche lassen sich aber leider nicht unterstützen.
+
 ■ Kein Netzwerkverkehr im Betrieb
 
 Keine Analyse, keine Telemetrie, keine Kennungen, keine Werbung und keine Verbindung zu externen Servern, während du schaust. Nur drei Berechtigungen: „storage“ für deine Einstellungen, „activeTab“, um zu prüfen, ob der aktuelle Tab unterstützt wird, und „scripting“, um auf erlaubten Websites zu starten. Die Einstellungen bleiben auf deinem Gerät. Einzige Ausnahme: Beim Deinstallieren öffnet der Browser ein freiwilliges Feedback-Formular, ohne angehängte Daten.

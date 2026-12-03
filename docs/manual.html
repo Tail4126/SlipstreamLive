@@ -49,7 +49,7 @@
         <h1>User manual</h1>
         <p class="lede">Slipstream Live watches how much video your browser has loaded ahead and nudges the playback speed so you stay close to the live edge — without the video stopping to buffer. This manual covers installation, every setting, and what to do when something looks wrong.</p>
         <div class="page-meta">
-            <span>Version 1.11.0</span>
+            <span>Version 1.12.0</span>
             <span>YouTube Live ・ Twitch ・ TwitCasting ・ TikTok LIVE ・ DAZN ・ Kick ・ ABEMA</span>
         </div>
     </div>
@@ -275,6 +275,7 @@
         <p>DAZN's player only reads about 12 seconds ahead, even when the newest point of the stream is much further on. So while Slipstream Live speeds up, buffer health barely drops until it reaches the live edge — only the latency shrinks.</p>
         <p>Kick's low-latency streams normally keep only 1.3–2.5 seconds of video loaded. Kick often stops delivering video for around 10 seconds; once it resumes, playback carries on about that far behind, and Kick's player doesn't catch up by itself. Slipstream Live uses the video that piled up to get back to the live edge — in testing, from about 12 seconds behind to about 1.6 seconds in roughly 40 seconds at 1.25x. Because the gaps are so frequent, Kick's defaults keep about 5 seconds of video loaded and bridge the last 2 seconds at 0.15x (see <em>Why are Kick's defaults different?</em> in <a href="#settings">chapter 7</a>). If playback still stalls on the loading spinner, the stream is reloaded automatically (see <a href="#kick-recover">Recovering from a dead player</a>). Kick only builds its control bar while you move the mouse over the player and removes it a few seconds later, so the badges come and go with it.</p>
         <p>ABEMA's TV channels deliver video in chunks (segments) from a few seconds up to about 10 seconds long, so buffer health saw-tooths by that much. Slipstream Live sizes its read-ahead target to the longest recent chunk, so speeding up never runs the buffer dry at the bottom of a tooth. The badges sit to the left of the buttons at the bottom right of the player (fullscreen and so on). ABEMA also shows its controls only while you move the mouse over the player, so the badges come and go with them.</p>
+        <p id="youtubetv"><strong>YouTube TV (<code>tv.youtube.com</code>, a paid U.S.-only service) works the same opt-in way (experimental).</strong> Open the settings while a YouTube TV page is open, and <span class="ui">Enable on this site</span> appears at the top of the <span class="ui">YouTube</span> tab. It shares the YouTube tab's settings. YouTube TV uses the same player as regular YouTube, so Slipstream Live handles it the same way, but it can't be watched from outside the U.S. and hasn't been tested on real programs yet. If something doesn't work, please let us know in <a href="https://github.com/Tail4126/SlipstreamLive/discussions" target="_blank" rel="noopener">GitHub Discussions</a>.</p>
 
         <h3>What Slipstream Live leaves alone</h3>
         <ul>
@@ -483,9 +484,9 @@
         <ul>
             <li><code>storage</code> — to save your settings locally on your device.</li>
             <li><code>activeTab</code> — to see which supported site the popup was opened on, so it can select the right tab.</li>
-            <li><code>scripting</code> — to register DAZN's, Kick's, or ABEMA's scripts once you allow that site (nothing is registered for sites you haven't allowed).</li>
+            <li><code>scripting</code> — to register DAZN's, Kick's, ABEMA's, or YouTube TV's scripts once you allow that site (nothing is registered for sites you haven't allowed).</li>
         </ul>
-        <p>Access to DAZN (<code>https://www.dazn.com/*</code>), Kick (<code>https://kick.com/*</code> and <code>https://player.kick.com/*</code>), and ABEMA (<code>https://abema.tv/*</code>) is an <strong>optional permission</strong>, granted only when you press <strong>Enable on this site</strong> on that site's tab. You can revoke it at any time from your browser's extension settings.</p>
+        <p>Access to DAZN (<code>https://www.dazn.com/*</code>), Kick (<code>https://kick.com/*</code> and <code>https://player.kick.com/*</code>), ABEMA (<code>https://abema.tv/*</code>), and YouTube TV (<code>https://tv.youtube.com/*</code>) is an <strong>optional permission</strong>, granted only when you press <strong>Enable on this site</strong> on that site's tab. You can revoke it at any time from your browser's extension settings.</p>
         <p>No analytics, no telemetry, no identifiers, no ads. Full details are in the <a href="privacy-policy.html">privacy policy</a>.</p>
     </section>
 

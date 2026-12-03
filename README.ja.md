@@ -4,6 +4,8 @@
 
 📘 **[取扱説明書](https://tail4126.github.io/SlipstreamLive/manual.ja.html)** — インストールから設定項目、困ったときの対処まで、画面写真つきでまとめています。
 
+🔰 **[はじめにガイド](https://tail4126.github.io/SlipstreamLive/README.ja.html)**・📝 **[変更履歴（かんたん版）](https://tail4126.github.io/SlipstreamLive/CHANGELOG.ja.html)** — 必要なところだけを短くまとめたページです。
+
 > **ライブ配信は必ず数秒遅れている。その遅れを、見ている間ずっと自動で詰め続けます。**
 
 **Slipstream Live** は、**YouTube Live**・**Twitch**・**ツイキャス（TwitCasting）**・**TikTok LIVE**・**DAZN**・**Kick**・**ABEMA** 向けのブラウザ拡張機能です。
@@ -119,8 +121,11 @@ DAZN・Kick・ABEMA は、インストールしただけでは動きません。
 許可はブラウザの拡張機能の管理画面からいつでも取り消せます。取り消すと、次にページを読み込んだときからそのサイトでは動かなくなります。
 （DAZN・Kick・ABEMA を許可制にしているのは、新しいサイトを足すたびに全員へ権限の承認を求めずに済むようにするためです。Chrome は承認されるまで拡張機能を止めてしまい、Firefox は更新で増えたサイトの権限を付与しないためです。）
 
+**YouTube TV（`tv.youtube.com`。米国内向けの有料サービス）も、同じように許可制で動きます（試験的な対応）。** YouTube TV のページを開いた状態で設定画面を開くと、**YouTube** タブの先頭に **「このサイトで有効にする」** が出ます。設定は YouTube タブと共通です。
+YouTube TV は通常の YouTube と同じプレイヤーを使っているため、YouTube と同じ処理で動かしています。ただし米国外からは視聴できず、開発者はまだ実際の番組で動作を確かめられていません。うまく動かないときは [GitHub Discussions](https://github.com/Tail4126/SlipstreamLive/discussions) で教えてください。
+
 セクションごとに **リセット** ボタンもあり、そのセクションだけを既定値に戻せます。
-右下のリンクからは[取扱説明書](https://tail4126.github.io/SlipstreamLive/manual.ja.html)が開きます。同じ画面を図つきで解説しています。
+右下のリンクからは[取扱説明書](https://tail4126.github.io/SlipstreamLive/manual.ja.html)・[はじめにガイド](https://tail4126.github.io/SlipstreamLive/README.ja.html)・[変更履歴](https://tail4126.github.io/SlipstreamLive/CHANGELOG.ja.html)が開きます（日本語以外の環境では英語版が開きます）。取扱説明書では同じ画面を図つきで解説しています。
 
 ### バッジの見かた（既定はオフ）
 
@@ -402,6 +407,35 @@ $$asked = \int (rate - 1)\,dt, \qquad got = \Delta再生位置 - \Delta実時間
 
 ---
 
+## 🧭 できること・できないこと
+
+### 再生がときどき不安定になる理由
+
+ブラウザは、配信サイトのサーバーから届いた映像と音声を少し先まで貯めながら（バッファ）再生しています。
+Slipstream Live は、この貯えが多いときに再生を少しだけ速めて、配信の最先端へ追いつくことを目指した拡張機能です。
+最先端に近づくほど手元の貯えは薄くなるため、遅延が縮む代わりに、再生がときどき不安定になる（最低速度に入る・倍率がよく切り替わる）ことがあります。
+
+気になるときは **「バッファ閾値を自動調整する」を「安定」** にしてください。遅延は少し残りますが、落ち着いて見られるようになります。
+また、もともと貯えが少ない配信では詰められる遅れも少ないため、効果を感じにくいことがあります。
+
+### 映像が届かないときは
+
+ブラウザが再生できるのは、サーバーから届いた映像と音声だけです。届かなければ、ブラウザ側では再生を続けられません。
+「サーバーにもっと早く送ってもらう」「先に多めに読み込んでおく」といった操作は、ブラウザにも拡張機能にも用意されていません。どれだけ・いつ読み込むかは、各サイトのプレイヤーとサーバーが決めています。
+
+ご自身の回線が安定していても映像が届かないときは、サーバーや途中のネットワークの混雑、配信者側の回線や機材の事情など、別のところに理由があることがほとんどです。少し待つか、プレイヤーで画質を下げると落ち着くことがあります。
+
+### 対応サイトの追加のご要望について
+
+ご要望はいつでも歓迎しています。[GitHub Discussions](https://github.com/Tail4126/SlipstreamLive/discussions) からお寄せください。
+ただし、次のような場合はお応えできないことがあります。あらかじめご了承ください。
+
+* そのサイトのプレイヤーが、再生速度の変更を受け付けない（ツイキャスの超低遅延のように、先読みの貯えを持たない配信も含みます）
+* 開発者がそのサイトを実際に視聴して、動作を確かめられない（有料・地域限定など）
+* サイトの作りが頻繁に変わり、安定して動かし続けるのが難しい
+
+---
+
 ## ❓ 困ったときは
 
 **まったく加速しない**
@@ -487,9 +521,9 @@ Slipstream Live は**動作中に外部との通信を一切行いません**。
 
 * `storage` — 設定を端末に保存するため。
 * `activeTab` — ポップアップを開いたとき、対応サイトかどうかを判定して適切なタブを選ぶため。
-* `scripting` — DAZN・Kick・ABEMA を許可したときに、そのサイト用のスクリプトを登録するため（許可していないサイトには何も登録しません）。
+* `scripting` — DAZN・Kick・ABEMA・YouTube TV を許可したときに、そのサイト用のスクリプトを登録するため（許可していないサイトには何も登録しません）。
 
-DAZN（`https://www.dazn.com/*`）・Kick（`https://kick.com/*` と `https://player.kick.com/*`）・ABEMA（`https://abema.tv/*`）へのアクセスは**任意の権限**で、設定画面の「このサイトで有効にする」を押して許可したときだけ付与されます。
+DAZN（`https://www.dazn.com/*`）・Kick（`https://kick.com/*` と `https://player.kick.com/*`）・ABEMA（`https://abema.tv/*`）・YouTube TV（`https://tv.youtube.com/*`）へのアクセスは**任意の権限**で、設定画面の「このサイトで有効にする」を押して許可したときだけ付与されます。
 
 唯一の例外はアンインストール時で、ブラウザが任意回答のアンケートページを新しいタブで開きます。
 拡張機能は固定の URL をあらかじめ登録するだけで、識別子・設定内容・視聴していた配信の情報は一切付与しません。
@@ -507,7 +541,7 @@ manifest.json          拡張機能マニフェスト（MV3）。Chrome / Firefo
 manifest-chrome.json   Chrome ウェブストア提出用（manifest.json から Firefox 専用の項目を除いたもの）
 manifest-firefox.json  Firefox アドオン提出用（manifest.json から Chrome 専用の項目を除いたもの）
 background.js          サービスワーカー（Chrome）／イベントページ（Firefox）: アンインストール時のアンケート URL の登録と、
-                       許可されたサイト（DAZN・Kick・ABEMA）のスクリプトの登録（scripting.registerContentScripts）
+                       許可されたサイト（DAZN・Kick・ABEMA・YouTube TV）のスクリプトの登録（scripting.registerContentScripts）
 popup.html/.css/.js    設定画面（オプションページも兼用）
 common.js              storage API のラッパーとログ出力
 content.js             ISOLATED world: 設定を <html data-slpstrm="..."> へ書き出す
@@ -516,7 +550,8 @@ adapters/              サイト別の橋渡し: youtube.js / twitch.js / twitca
 shared/schema.js       設定の唯一の定義元（型・範囲・既定値）
 shared/util.js         時系列窓・統計・DOM の小さなヘルパー
 _locales/              19 言語分の UI 翻訳
-docs/                  GitHub Pages: トップページ・プライバシーポリシー・取扱説明書（英日）と images/
+docs/                  GitHub Pages: トップページ・プライバシーポリシー・取扱説明書（英日）・はじめにガイド（README*.html）・
+                       変更履歴のかんたん版（CHANGELOG*.html）と images/
 ```
 
 MAIN world のスクリプトからは拡張機能の API（`browser.storage`）を触れないため、設定は `data-` 属性上の JSON 文字列として world 境界を越えます。
@@ -533,6 +568,8 @@ MAIN world のスクリプトからは拡張機能の API（`browser.storage`）
 1. 3 つのマニフェストの `optional_host_permissions` にホストを足す
 2. `shared/schema.js` の `SITES` に、同じマッチパターンを `origins` として持つ項目を足す（設定画面に「このサイトで有効にする」が出るようになります）
 3. `adapters/<サイト ID>.js` を置く（`background.js` の `scriptsOf()` が、manifest と同じ ISOLATED / MAIN の 2 組を、MAIN world・全フレーム・`document_start` で登録します）
+
+足したいアドレスが、すでに対応しているサイトの一部で、アダプターと設定をそのまま共有できる場合（YouTube に対する YouTube TV の `tv.youtube.com` など）は、新しいサイトの項目ではなく、そのサイトの `SITES` の `extras` に足してください（`id`・`label`・`host`・`origins`）。マニフェストの `optional_host_permissions` にも足します。専用のタブは増えず、今見ているページがそのアドレスのときだけ、そのサイトのタブに「このサイトで有効にする」が出ます。
 
 なおコンテンツスクリプトは全フレームへ注入されるため（`all_frames: true`）、1 つのページで複数のインスタンスが独立して起動します。
 `<video>` を持たないフレームは 1 秒周期の見張りモードに落ち着きます。1 tick あたり属性文字列の比較とセレクタ数回で終わるため、費用はごくわずかです。

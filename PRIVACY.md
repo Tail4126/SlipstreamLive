@@ -1,6 +1,6 @@
 # Privacy Policy / プライバシーポリシー
 
-**Last updated / 最終更新:** 2026-11-15
+**Last updated / 最終更新:** 2026-12-04
 
 > **Note on Language / 言語に関する注記**
 > このポリシーは英語で書いたものが正式版で、日本語訳は参考用です。両者の内容にズレがあった場合は英語版を優先します。
@@ -68,10 +68,11 @@ Three permissions, plus optional site permissions that you grant yourself, per s
 | :--- | :--- |
 | **`storage`** | To save and load your settings via `chrome.storage.local` / `browser.storage.local`. Local rather than synced, on purpose — so your settings stay on your device. |
 | **`activeTab`** | Used only when you open the popup, to check the active tab's hostname and pick the right settings panel. The hostname itself is discarded immediately; only the site label (see §1.1) might get saved. |
-| **`scripting`** | Used only for DAZN, Kick, and ABEMA, and only after you allow the site: to register the same scripts the other sites get from the manifest, and to start them on that site's pages that are already open. Nothing is registered for a site you haven't allowed. |
+| **`scripting`** | Used only for DAZN, Kick, ABEMA, and YouTube TV, and only after you allow the site: to register the same scripts the other sites get from the manifest, and to start them on that site's pages that are already open. Nothing is registered for a site you haven't allowed. |
 | **`https://www.dazn.com/*`** (optional) | Not granted at install. Requested only when you press **Enable on this site** (or **Enable on DAZN**) in the settings popup, and only granted if you accept your browser's prompt. You can withdraw it at any time in your browser's extension settings. |
 | **`https://kick.com/*`** and **`https://player.kick.com/*`** (optional) | The same as DAZN, for Kick: requested together only when you press **Enable on this site** (or **Enable on Kick**). `player.kick.com` is Kick's player that other websites embed. |
 | **`https://abema.tv/*`** (optional) | The same as DAZN, for ABEMA: requested only when you press **Enable on this site** (or **Enable on ABEMA**). |
+| **`https://tv.youtube.com/*`** (optional) | The same as DAZN, for YouTube TV (a U.S.-only service): requested only when you press **Enable on this site** in the YouTube tab while a YouTube TV page is open. It shares the YouTube tab's settings. |
 
 Content scripts only run on these sites — nowhere else:
 
@@ -84,6 +85,7 @@ https://www.tiktok.com/*
 https://www.dazn.com/*             (only after you allow it)
 https://kick.com/*                 https://player.kick.com/*   (only after you allow it)
 https://abema.tv/*                 (only after you allow it)
+https://tv.youtube.com/*           (only after you allow it)
 ```
 
 Live-chat frames are excluded on purpose. On these pages, the Extension only looks at the video player's buffer state and adjusts speed/volume. It doesn't touch page content, form inputs, cookies, credentials, or account info.
@@ -195,10 +197,11 @@ For how the Extension actually works, see the [user manual](https://tail4126.git
 | :--- | :--- |
 | **`storage`** | 設定を `chrome.storage.local` / `browser.storage.local` に保存・読み込みするため。設定を端末外に出さないよう、あえて同期ストレージではなくローカルストレージを使っています。 |
 | **`activeTab`** | ポップアップを開いた瞬間だけ使い、アクティブなタブのホスト名を見て該当する設定パネルを選びます。ホスト名自体はすぐ破棄され、保存されうるのはサイトラベル（§1.1参照）だけです。 |
-| **`scripting`** | DAZN・Kick・ABEMA のためだけに、そのサイトが許可された後でだけ使います。ほかのサイトでマニフェストから読み込んでいるのと同じスクリプトを登録し、すでに開いているそのサイトのページでも動かし始めるためです。許可していないサイトには何も登録しません。 |
+| **`scripting`** | DAZN・Kick・ABEMA・YouTube TV のためだけに、そのサイトが許可された後でだけ使います。ほかのサイトでマニフェストから読み込んでいるのと同じスクリプトを登録し、すでに開いているそのサイトのページでも動かし始めるためです。許可していないサイトには何も登録しません。 |
 | **`https://www.dazn.com/*`**（任意） | インストール時には付与されません。設定画面の **「このサイトで有効にする」**（または「DAZN で有効にする」）を押したときだけ要求し、ブラウザの確認で許可したときだけ付与されます。ブラウザの拡張機能の管理画面からいつでも取り消せます。 |
 | **`https://kick.com/*`** と **`https://player.kick.com/*`**（任意） | Kick について DAZN と同じ扱いです。**「このサイトで有効にする」**（または「Kick で有効にする」）を押したときだけ、2 つをまとめて要求します。`player.kick.com` は、他のサイトに埋め込まれる Kick のプレーヤーです。 |
 | **`https://abema.tv/*`**（任意） | ABEMA について DAZN と同じ扱いです。**「このサイトで有効にする」**（または「ABEMA で有効にする」）を押したときだけ要求します。 |
+| **`https://tv.youtube.com/*`**（任意） | YouTube TV（米国内向けのサービス）について DAZN と同じ扱いです。YouTube TV のページを開いた状態で、YouTube タブの**「このサイトで有効にする」**を押したときだけ要求します。設定は YouTube タブと共通です。 |
 
 コンテンツスクリプトが動くのは以下のサイトだけです。
 
@@ -211,6 +214,7 @@ https://www.tiktok.com/*
 https://www.dazn.com/*             （許可した場合のみ）
 https://kick.com/*                 https://player.kick.com/*   （許可した場合のみ）
 https://abema.tv/*                 （許可した場合のみ）
+https://tv.youtube.com/*           （許可した場合のみ）
 ```
 
 ライブチャットのフレームはあえて対象外にしています。これらのページで行うのは、プレイヤーのバッファ状態を見て速度・音量を調整することだけです。ページ内容やフォーム入力、Cookie、認証情報、アカウント情報には触れません。

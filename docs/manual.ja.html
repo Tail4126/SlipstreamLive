@@ -49,7 +49,7 @@
         <h1>取扱説明書</h1>
         <p class="lede">Slipstream Live は、ブラウザがどれだけ先まで映像を読み込めているかを監視し、再生速度をほんの少しだけ上げ下げすることで、映像を止めずにライブ配信の「今」へ近づけ続けます。このページでは、インストール方法・すべての設定項目・うまく動かないときの対処をまとめています。</p>
         <div class="page-meta">
-            <span>バージョン 1.11.0</span>
+            <span>バージョン 1.12.0</span>
             <span>YouTube Live ・ Twitch ・ ツイキャス ・ TikTok LIVE ・ DAZN ・ Kick ・ ABEMA</span>
         </div>
     </div>
@@ -275,6 +275,7 @@
         <p>DAZN のプレイヤーは、配信の最新地点がずっと先にあっても約 12 秒ぶんしか先読みしません。そのため加速しても、最前線に追いつくまではバッファ残量がほとんど減らず、遅延秒数だけが縮んでいきます。</p>
         <p>Kick の低遅延の配信は、ふだんは 1.3〜2.5 秒ほどしか先読みしません。ところが映像の到着が 10 秒ほど止まることがよくあり、届き始めた後もそのぶん遅れたまま再生が続きます（Kick のプレーヤーは自分では追いつきません）。Slipstream Live は、このとき溜まったバッファを使って最前線へ戻ります（実測では、約 12 秒の遅れから 1.25x で約 40 秒かけて 1.6 秒前後まで戻りました）。途切れが多いため、Kick だけは既定値で 5 秒ほどの先読みを残し、残り 2 秒からは 0.15x で途切れをつなぎます（<a href="#settings">7 章</a>の「Kick だけ既定値が違うのは？」を参照）。それでも読み込み中のまま止まったときは、自動で読み込み直します（<a href="#kick-recover">「止まったプレイヤーからの復帰」</a>を参照）。また Kick は、プレーヤーの上でマウスを動かしたときだけコントロールバーを作り、数秒で取り除くため、バッジもそれに合わせて現れたり消えたりします。</p>
         <p>ABEMA のテレビは、数秒から 10 秒ほどの塊（セグメント）で映像が届くため、バッファ残量もその長さぶん波打ちます。Slipstream Live は直近のいちばん長い塊に合わせて先読みの目安を決め、波の底で映像が尽きないように加速します。バッジは、プレーヤーの右下に並ぶボタン（フルスクリーンなど）の左に表示されます。ABEMA もマウスを動かしたときだけコントロールを表示するため、バッジもそれに合わせて現れたり消えたりします。</p>
+        <p id="youtubetv"><strong>YouTube TV（<code>tv.youtube.com</code>。米国内向けの有料サービス）も、同じように許可制で動きます（試験的な対応）。</strong>YouTube TV のページを開いた状態で設定画面を開くと、<span class="ui">YouTube</span> タブの先頭に<span class="ui">「このサイトで有効にする」</span>が出ます。設定は YouTube タブと共通です。YouTube TV は通常の YouTube と同じプレイヤーを使っているため、YouTube と同じ処理で動かしていますが、米国外からは視聴できず、実際の番組ではまだ動作を確かめられていません。うまく動かないときは <a href="https://github.com/Tail4126/SlipstreamLive/discussions" target="_blank" rel="noopener">GitHub Discussions</a> で教えてください。</p>
 
         <h3>制御しないもの</h3>
         <ul>
@@ -483,9 +484,9 @@
         <ul>
             <li><code>storage</code> — 設定を端末に保存するため。</li>
             <li><code>activeTab</code> — ポップアップを開いたとき、対応サイトかどうかを判定して適切なタブを選ぶため。</li>
-            <li><code>scripting</code> — DAZN・Kick・ABEMA を許可したときに、そのサイト用のスクリプトを登録するため（許可していないサイトには何も登録しません）。</li>
+            <li><code>scripting</code> — DAZN・Kick・ABEMA・YouTube TV を許可したときに、そのサイト用のスクリプトを登録するため（許可していないサイトには何も登録しません）。</li>
         </ul>
-        <p>DAZN（<code>https://www.dazn.com/*</code>）・Kick（<code>https://kick.com/*</code> と <code>https://player.kick.com/*</code>）・ABEMA（<code>https://abema.tv/*</code>）へのアクセスは<strong>任意の権限</strong>で、そのサイトのタブの「このサイトで有効にする」を押して許可したときだけ付与されます。許可はブラウザの拡張機能の管理画面からいつでも取り消せます。</p>
+        <p>DAZN（<code>https://www.dazn.com/*</code>）・Kick（<code>https://kick.com/*</code> と <code>https://player.kick.com/*</code>）・ABEMA（<code>https://abema.tv/*</code>）・YouTube TV（<code>https://tv.youtube.com/*</code>）へのアクセスは<strong>任意の権限</strong>で、そのサイトのタブの「このサイトで有効にする」を押して許可したときだけ付与されます。許可はブラウザの拡張機能の管理画面からいつでも取り消せます。</p>
         <p>解析・テレメトリ・識別子・広告は一切ありません。詳しくは<a href="privacy-policy.html">プライバシーポリシー</a>をご覧ください。</p>
     </section>
 

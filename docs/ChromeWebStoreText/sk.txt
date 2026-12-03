@@ -18,6 +18,12 @@ Predvolené hodnoty sú vyladené pre každý web a prehliadač. Prenosy, ktoré
 
 Niektoré weby, napríklad Kick, fungujú len s vaším povolením: na danom webe otvorte vyskakovacie okno a kliknite na „Zapnúť na tomto webe“. Dovtedy k nemu rozšírenie nemá žiadny prístup.
 
+■ Čo dokáže a čo nie
+
+Prehliadač prehráva prenos a pritom drží malú zásobu (buffer) obrazu a zvuku, ktoré poslal server webu. Slipstream Live zrýchli, kým je táto zásoba veľká, a tak dobehne živé vysielanie. Keďže pracuje tesne pri okraji živého vysielania, prehrávanie môže byť občas menej plynulé. Ak vám to prekáža, nastavte „Automaticky upravovať prah bufferu“ na „Stabilné“. Pri prenosoch s malou zásobou je len málo oneskorenia na dobehnutie, takže účinok nemusí byť badateľný.
+
+Prehliadač dokáže prehrať len to, čo server už poslal. Ak nič neprichádza (preťažený server alebo sieť, problémy na strane streamera), žiadne rozšírenie nedokáže server prinútiť posielať rýchlejšie. Žiadosti o ďalšie weby sú vždy vítané, niektoré weby však žiaľ nebude možné podporovať.
+
 ■ Žiadna sieťová aktivita počas behu
 
 Žiadna analytika, telemetria, identifikátory ani reklamy a počas sledovania žiadne pripojenie k externým serverom. Len tri povolenia: „storage“ na nastavenia, „activeTab“ na zistenie, či je aktuálna karta podporovaná, a „scripting“ na spustenie na weboch, ktoré ste povolili. Nastavenia zostávajú vo vašom zariadení. Jediná výnimka: pri odinštalovaní prehliadač otvorí nepovinný formulár spätnej väzby, ku ktorému sa nič neprikladá.
