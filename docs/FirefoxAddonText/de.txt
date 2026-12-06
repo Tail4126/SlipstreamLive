@@ -2,7 +2,7 @@ Erkennt die Latenz auf YouTube, Twitch, TwitCasting, TikTok, Kick und weiteren S
 
 Jeder Livestream läuft ein paar Sekunden hinterher, und jeder Verbindungsaussetzer macht es schlimmer. Wer von Hand auf 1,25x stellt, muss den Puffer selbst im Blick behalten – vergisst du zu bremsen, friert das Bild ein.
 
-Slipstream Live übernimmt das für dich, etwa 50-mal pro Sekunde. Es funktioniert mit YouTube Live, Twitch, TwitCasting, TikTok LIVE, DAZN, Kick und ABEMA. Installieren, fertig.
+Slipstream Live übernimmt das für dich, etwa 50-mal pro Sekunde. Es funktioniert mit YouTube Live, Twitch, TwitCasting, TikTok LIVE, DAZN, Kick, ABEMA und Douyin. Installieren, fertig.
 
 ■ Friert nie ein, übertreibt nie
 
@@ -16,7 +16,7 @@ Video kommt in Stücken an, daher steigt und fällt der Puffer wie ein Sägezahn
 
 Die Standardwerte sind pro Website und pro Browser abgestimmt. Streams, die sich nicht beschleunigen lassen, etwa die Low-Latency-Streams (WebRTC) von TwitCasting, werden übersprungen, und VODs, Clips und Werbung bleiben unberührt. YouTube-Premieren bleiben außen vor, solange du sie nicht einschaltest. Bleibt der Twitch-Player mit einem Fehler wie „Error #3000“ stehen, drückt es den Neu-laden-Knopf von Twitch selbst, sodass nur das Video zurückkommt.
 
-DAZN, Kick und ABEMA funktionieren erst mit deiner Erlaubnis: Öffne auf der Website das Popup und klicke auf „Auf dieser Website aktivieren“. Bis dahin hat die Erweiterung keinerlei Zugriff auf diese Website.
+DAZN, Kick, ABEMA und Douyin funktionieren erst mit deiner Erlaubnis: Öffne auf der Website über das Symbol der Erweiterung die Einstellungen und klicke auf „Auf dieser Website aktivieren“. Bis dahin hat die Erweiterung keinerlei Zugriff auf diese Website.
 
 ■ Was es kann – und was nicht
 
@@ -24,9 +24,11 @@ Dein Browser spielt Livestreams ab und hält dabei einen kleinen Vorrat (Puffer)
 
 Der Browser kann nur abspielen, was der Server schon geschickt hat. Kommt nichts an (etwa weil Server oder Netz ausgelastet sind oder es beim Streamer hakt), kann keine Erweiterung den Server dazu bringen, schneller zu senden. Wünsche nach weiteren Websites sind jederzeit willkommen – manche lassen sich aber leider nicht unterstützen.
 
-■ Kein Netzwerkverkehr im Betrieb
+■ Nichts geht an den Entwickler oder Dritte
 
-Keine Analyse, keine Telemetrie, keine Kennungen, keine Werbung und keine Verbindung zu externen Servern, während du schaust. Nur drei Berechtigungen: „storage“ für deine Einstellungen, „activeTab“, um zu prüfen, ob der aktuelle Tab unterstützt wird, und „scripting“, um auf erlaubten Websites zu starten. Die Einstellungen bleiben auf deinem Gerät. Einzige Ausnahme: Beim Deinstallieren öffnet der Browser ein freiwilliges Feedback-Formular, ohne angehängte Daten.
+Keine Analyse, keine Telemetrie, keine Kennungen, keine Werbung – und keine Verbindung zu Servern des Entwicklers oder Dritter. Die einzige mögliche Anfrage: Auf Twitch fragt die Erweiterung, wenn „Sendezeit anzeigen“ eingeschaltet ist (standardmäßig aus), beim eigenen Server von Twitch nach der Startzeit des Streams und sendet dabei nur den Kanalnamen oder die Videonummer. Nur drei Berechtigungen: „storage“ für deine Einstellungen, „activeTab“, um zu erkennen, auf welcher unterstützten Website du das Symbol angeklickt hast, und „scripting“, um auf erlaubten Websites zu starten. Die Einstellungen bleiben auf deinem Gerät. Einzige weitere Ausnahme: Bei der Deinstallation öffnet der Browser ein freiwilliges Feedback-Formular, ohne angehängte Daten.
+
+Außerdem kann sie in der Steuerleiste anzeigen, wann die gerade sichtbare Szene tatsächlich gesendet wurde, bei Livestreams auch die Laufzeit, in einem frei wählbaren Format, und die Steuerleiste der Website dauerhaft unter dem Video einblenden (beides standardmäßig aus).
 
 Außerdem dabei: optionale Badges für Tempo, Verzögerung und Pufferstand, Einstellungen in 19 Sprachen und eine „?“-Hilfe für jede Einstellung.
 

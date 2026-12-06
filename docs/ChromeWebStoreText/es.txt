@@ -16,7 +16,7 @@ El video llega por fragmentos, así que el búfer sube y baja como un diente de 
 
 Los valores por defecto están ajustados para cada sitio y navegador. Las transmisiones que no se pueden acelerar, como las de baja latencia (WebRTC) de TwitCasting, se omiten, y nunca toca VOD, clips ni anuncios. Los estrenos de YouTube quedan fuera salvo que los actives. Si el reproductor de Twitch se detiene con un error como "Error #3000", pulsa el propio botón de recarga de Twitch para que solo vuelva el video. En Chrome, en equipos con 6 o más núcleos de CPU, hace que TikTok LIVE use su motor estándar para que funcionen los cambios de velocidad (se puede desactivar).
 
-Algunos sitios, como Kick, solo funcionan con tu permiso: abre la ventana de ajustes en ese sitio y pulsa "Activar en este sitio". Hasta entonces, la extensión no tiene ningún acceso a ese sitio.
+Algunos sitios, como Kick, solo funcionan con tu permiso: abre los ajustes con el icono de la extensión en ese sitio y pulsa "Activar en este sitio". Hasta entonces, la extensión no tiene ningún acceso a ese sitio.
 
 ■ Lo que puede hacer y lo que no
 
@@ -24,9 +24,11 @@ Tu navegador reproduce el directo guardando una pequeña reserva (el búfer) del
 
 El navegador solo puede reproducir lo que el servidor ya ha enviado. Si no llega nada (por saturación del servidor o de la red, o por problemas del lado del streamer), ninguna extensión puede hacer que el servidor envíe más rápido. Las solicitudes de nuevos sitios siempre son bienvenidas, aunque algunos sitios quizá no se puedan admitir.
 
-■ Sin actividad de red mientras funciona
+■ No envía nada al desarrollador ni a terceros
 
-Sin análisis, telemetría, identificadores ni anuncios, y sin conexiones a servidores externos mientras ves. Solo tres permisos: "storage" para tus ajustes, "activeTab" para comprobar si la pestaña actual es compatible y "scripting" para empezar en los sitios que hayas permitido. Los ajustes se quedan en tu dispositivo. La única excepción: al desinstalar, el navegador abre un formulario de opinión opcional, sin ningún dato adjunto.
+Sin análisis, telemetría, identificadores ni anuncios, y sin conexiones a servidores del desarrollador ni de terceros. La única solicitud posible: en Twitch, cuando activas "Mostrar la hora de emisión" (desactivado por defecto), pregunta al propio servidor de Twitch cuándo empezó la transmisión, enviando solo el nombre del canal o el número del vídeo. Solo tres permisos: "storage" para tus ajustes, "activeTab" para saber en qué sitio compatible pulsaste el icono y "scripting" para empezar a funcionar en los sitios que permitas. Los ajustes se quedan en tu dispositivo. La única otra excepción: al desinstalarla, el navegador abre un formulario de opinión opcional, sin ningún dato adjunto.
+
+También puede mostrar en la barra de controles cuándo se emitió realmente la escena que ves, y en directo el tiempo transcurrido, con el formato que elijas, y mantener la barra de controles del sitio siempre visible bajo el vídeo (ambas opciones desactivadas por defecto).
 
 También incluye: indicadores opcionales en pantalla de velocidad, retraso y búfer, ajustes en 19 idiomas y ayuda "?" en cada opción.
 

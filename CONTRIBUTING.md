@@ -26,11 +26,11 @@ JSON files (`manifest.json`, `_locales/*/messages.json`) don't need one — a co
 
 These aren't preferences, they're hard constraints. A PR that breaks one of these can't be merged as-is.
 
-* **No network requests, period.** PRIVACY.md promises the extension never talks to a server. No `fetch`, no `XMLHttpRequest`, no remote fonts, no CDN links, no analytics, no telemetry.
+* **No network requests — with one documented exception.** PRIVACY.md promises the extension never talks to a server of its own or of any third party. No `fetch`, no `XMLHttpRequest`, no remote fonts, no CDN links, no analytics, no telemetry. The single exception is `clock/twitch.js`, which asks Twitch's own GraphQL API for a stream's start time, only while the opt-in broadcast time is on and only from Twitch's pages (see PRIVACY.md §3). Don't add another one, or widen that one, without discussing it in an issue first — and if one is agreed, PRIVACY.md, `docs/privacy-policy.html`, and the READMEs change in the same commit.
 * **No dependencies, no build step.** The repo *is* the extension — clone it and load it unpacked, that's it. No npm, no bundler, no transpiler.
 * **No new permissions** beyond `storage`, `activeTab` and `scripting` without discussing it in an issue first. Host access for a new site goes into `optional_host_permissions` (see [Adding a site](#adding-a-site)), never into the required permissions.
 * **Manifest V3 only.** Chrome 148+ / Firefox 159.0+ (Firefox for Android 159.0+). Use the `browser.*` namespace — both browsers provide it.
-* **Live playback only.** VODs, clips, and ad breaks stay untouched.
+* **Live playback only.** Speed control never touches VODs, clips, or ad breaks. (The opt-in broadcast time in `clock/` does show on archives, but it only adds a label to the control bar and never changes playback.)
 
 ## Before writing code
 
@@ -55,7 +55,9 @@ To preview a UI language without touching your browser settings, open the settin
 
 ## Adding a site
 
-Write one adapter exposing `video()` / `media()` / `status()` / `needs()` / `root()` / `host()` / `reset()`, plus `respectUserRate` / `gap` / `badgeClass` / `badgeStyle`. Then make the site opt-in, the way DAZN, Kick, and ABEMA work: add its hosts to `optional_host_permissions` in all three manifests (`manifest.json`, `manifest-chrome.json`, `manifest-firefox.json`), add an entry to `SITES` in `shared/schema.js` whose `origins` holds the same match patterns, and save the adapter as `adapters/<site id>.js`. A site can list more than one pattern in `origins` (Kick lists `kick.com` and its embeddable player `player.kick.com`); the popup asks for all of them in one prompt, and the scripts are registered only while every one of them is granted. `background.js` and the popup need no changes: the popup shows **Enable on this site** for the new tab, and once the user allows it, `scriptsOf()` in `background.js` registers the same ISOLATED/MAIN pair the manifests use for the original four sites (`shared/schema.js`, `common.js`, `content.js` / `shared/util.js`, your adapter, `inject.js`). **Don't add new hosts to the manifests' `content_scripts`** — Chrome would disable the extension for every user until they approve the new permission, and Firefox (MV3) never grants host permissions that an update adds. `media()` and `status()` run up to ten times a second, so returning the same result object each time is fine (and preferred). `inject.js` shouldn't need any changes, and neither should most of `KEYS` — defaults written with `all()` pick the new site up on their own, leaving `floorThreshold` to fill in, plus a `false` for the new site in `recover` and `forceMse`, which list every site by name (ABEMA added `abema: false` to both).
+Write one adapter exposing `video()` / `media()` / `status()` / `needs()` / `root()` / `host()` / `reset()`, plus `respectUserRate` / `gap` / `badgeClass` / `badgeStyle`. Then make the site opt-in, the way DAZN, Kick, ABEMA, and Douyin work: add its hosts to `optional_host_permissions` in all three manifests (`manifest.json`, `manifest-chrome.json`, `manifest-firefox.json`), add an entry to `SITES` in `shared/schema.js` whose `origins` holds the same match patterns, and save the adapter as `adapters/<site id>.js`. A site can list more than one pattern in `origins` (Kick lists `kick.com` and its embeddable player `player.kick.com`); the settings page asks for all of them in one prompt, and the scripts are registered only while every one of them is granted. `background.js` and the settings page need no changes: the settings page shows **Enable on this site** for the new tab, and once the user allows it, `scriptsOf()` in `background.js` registers the same ISOLATED/MAIN pair the manifests use for the original four sites (`shared/schema.js`, `common.js`, `content.js` / `shared/util.js`, your adapter, `inject.js`). **Don't add new hosts to the manifests' `content_scripts`** — Chrome would disable the extension for every user until they approve the new permission, and Firefox (MV3) never grants host permissions that an update adds. `media()` and `status()` run up to ten times a second, so returning the same result object each time is fine (and preferred). `inject.js` shouldn't need any changes, and neither should most of `KEYS` — defaults written with `all()` pick the new site up on their own, leaving `floorThreshold` to fill in, plus a `false` for the new site in `recover` and `forceMse`, which list every site by name (ABEMA added `abema: false` to both). If the new site's player is one of ByteDance's that picks a WebCodecs pipeline on Chrome by CPU core count (as TikTok and Douyin do), call `steerCores()` from `shared/util.js` in the adapter and give it a `true` in `forceMse` instead.
+
+The broadcast time (`clock/`) is optional for a new site. To support it, give the `SITES` entry a `clock` list of match patterns (inside `origins`, top-level pages only) and add `clock/<site id>.js` and `clock/<site id>.css`; `scriptsOf()` then also registers `<id>-clock` in the ISOLATED world, top frame only, at `document_end`. What a site file passes to `SLPSTRM_CLOCK.start()` is described at the top of `clock/core.js`. If the clock shares a container with the speed badges, place it with `SLPSTRM_CLOCK.dock()` so it lands just left of them (elapsed time and time, then speed, delay, buffer). Keep every CSS rule that touches the site's own elements behind the `html[data-slpstrm-clock]`, `[data-slpstrm-clock-elapsed]`, or `[data-slpstrm-clock-pin]` attributes — the stylesheet is always injected, and the page must look untouched while the feature is off.
 
 Include the reasoning behind any site-specific defaults you pick, especially thresholds — those numbers end up in the README tables.
 
@@ -65,8 +67,8 @@ Start from `_locales/en/messages.json`. Translate only the `message` values, lea
 
 Two keys are not phrases:
 
-* **`dir`** is the writing direction of your language — `ltr`, or `rtl` for a right-to-left script such as Arabic. The popup copies it into `<html dir>`, and with `rtl` the whole settings screen mirrors itself. It's a key of its own rather than the browser's built-in `@@bidi_dir` because that one follows the browser's UI language, not the strings actually shown: on a Hebrew browser the strings fall back to English, yet `@@bidi_dir` still says `rtl`.
-* **`manualUrl`** holds the URL the popup's bottom-right link opens. Leave it pointing at `https://tail4126.github.io/SlipstreamLive/manual.html` unless a manual actually exists in your language — a translated label on a link to a page that doesn't exist is worse than an English label. If you do translate the manual itself, add `docs/manual.<lang>.html` alongside the existing pages and point `manualUrl` at it.
+* **`dir`** is the writing direction of your language — `ltr`, or `rtl` for a right-to-left script such as Arabic. The settings page copies it into `<html dir>`, and with `rtl` the whole settings screen mirrors itself. It's a key of its own rather than the browser's built-in `@@bidi_dir` because that one follows the browser's UI language, not the strings actually shown: on a Hebrew browser the strings fall back to English, yet `@@bidi_dir` still says `rtl`.
+* **`manualUrl`** holds the URL the settings page's bottom-right link opens. Leave it pointing at `https://tail4126.github.io/SlipstreamLive/manual.html` unless a manual actually exists in your language — a translated label on a link to a page that doesn't exist is worse than an English label. If you do translate the manual itself, add `docs/manual.<lang>.html` alongside the existing pages and point `manualUrl` at it.
 
 Because the layout can flip, `popup.css` writes left/right spacing and borders with logical properties (`margin-inline-start`, `border-inline-start`, …) instead of `left` / `right`. Keep it that way in new rules, and check the mirrored screen with `popup.html?locale=ar`.
 
@@ -90,13 +92,15 @@ Some facts live in more than one file. Change only one and the project starts co
 | The look of the settings screen | the screenshots in `docs/images/`, in both languages |
 | Anything in `docs/style.css` that isn't scoped to a `page-*` class | check all four pages — that rule reaches every one of them |
 | What gets stored, or which permissions are used | `PRIVACY.md` — the body **and** the "Last updated" date, in the same commit · `docs/privacy-policy.html`, which mirrors it |
+| The Twitch start-time request in `clock/twitch.js` (what it sends, when, how often) | PRIVACY.md §3 and its at-a-glance table · `docs/privacy-policy.html` · the privacy sections and the broadcast-time section of `README.md` / `README.ja.md` · the `clockDesc` text in `_locales/*/messages.json` |
+| Where the broadcast time runs (`clock` in `SITES`) | the clock `content_scripts` entries in all three manifests (static sites) · the broadcast-time table in `README.md` / `README.ja.md` |
 | Anything in a manifest (version, permissions, matched sites, minimum browser versions…) | all three of `manifest.json`, `manifest-chrome.json` and `manifest-firefox.json`. They may differ only in `background`, `browser_specific_settings` and `minimum_chrome_version` · the requirements in `README.md` / `README.ja.md`, `docs/manual.html` / `docs/manual.ja.html` and the footer of `docs/index.html` when a minimum version changes |
 
 ## Pull requests
 
 * One logical change per PR.
 * Add an entry under `## [未リリース]` in `CHANGELOG.md`, using the existing headings (`追加` / `変更` / `非推奨` / `削除` / `修正` / `セキュリティ`). English is fine for the entries.
-* Say which browsers and which of the seven sites you actually tested on. "Chrome only" is a fine answer — just say so.
+* Say which browsers and which of the eight sites you actually tested on. "Chrome only" is a fine answer — just say so.
 * Match the surrounding style: plain modern JavaScript, no framework, no clever abstractions for their own sake.
 
 ## Security
@@ -133,11 +137,11 @@ JSON ファイル（`manifest.json`、`_locales/*/messages.json`）は対象外�
 
 これは好みの話じゃなく制約です。ここに引っかかるプルリクエストは、そのままではマージできません。
 
-* **外部通信は一切なし。** PRIVACY.md で「どのサーバーとも通信しない」とはっきり書いています。`fetch`、`XMLHttpRequest`、外部フォント、CDN リンク、アクセス解析、テレメトリ、どれも禁止です。
+* **外部通信はなし（文書にした例外 1 つを除く）。** PRIVACY.md で「開発者や第三者のどのサーバーとも通信しない」とはっきり書いています。`fetch`、`XMLHttpRequest`、外部フォント、CDN リンク、アクセス解析、テレメトリ、どれも禁止です。唯一の例外は `clock/twitch.js` で、任意機能の「配信当時の時刻」がオンのあいだだけ、Twitch のページから Twitch 自身の GraphQL API に配信開始時刻を問い合わせます（PRIVACY.md の §3）。例外を増やしたり広げたりするときは、先に Issue で相談してください。合意したら、PRIVACY.md・`docs/privacy-policy.html`・README を同じコミットで直します。
 * **依存もビルド工程もなし。** リポジトリがそのまま拡張機能です。clone したものをそのまま「パッケージ化されていない拡張機能を読み込む」で使えます。npm・バンドラ・トランスパイラは入れません。
 * **`storage`・`activeTab`・`scripting` 以外の権限は追加しません。** 必要になったら、まず Issue で相談してください。新しいサイトへのアクセスは必須の権限ではなく `optional_host_permissions` に置きます（「サイトを追加する」を参照）。
 * **Manifest V3 のみ。** Chrome 148 以降 / Firefox 159.0 以降（Firefox for Android も 159.0 以降）。拡張機能の API は両ブラウザ共通の `browser.*` で呼んでください。
-* **ライブ再生のみを制御。** VOD・クリップ・広告には触りません。
+* **ライブ再生のみを制御。** 速度の制御は VOD・クリップ・広告には触りません（任意機能の「配信当時の時刻」（`clock/`）はアーカイブにも表示しますが、再生バーに文字を足すだけで、再生には一切手を出しません）。
 
 ## コードを書く前に
 
@@ -162,7 +166,9 @@ window.__slipstreamliveDebug = true;
 
 ## サイトを追加する
 
-`video()` / `media()` / `status()` / `needs()` / `root()` / `host()` / `reset()` と、`respectUserRate` / `gap` / `badgeClass` / `badgeStyle` を公開するアダプタを1つ書いてください。そのうえで、DAZN・Kick・ABEMA と同じ「許可制」のサイトにします。3 つのマニフェスト（`manifest.json`・`manifest-chrome.json`・`manifest-firefox.json`）の `optional_host_permissions` にホストを足し、`shared/schema.js` の `SITES` に同じマッチパターンを `origins` として持つ項目を足し、アダプタを `adapters/<サイト ID>.js` に置いてください。`origins` には複数のマッチパターンを並べられます（Kick は `kick.com` と、埋め込み用のプレーヤー `player.kick.com` の 2 つ）。設定画面は 1 回の確認ですべてを求め、すべて許可されているあいだだけスクリプトが登録されます。`background.js` と設定画面には手を入れずに済みます。設定画面の新しいタブに「このサイトで有効にする」が出て、利用者が許可すると、`background.js` の `scriptsOf()` が、もとの 4 サイトでマニフェストが使っているのと同じ ISOLATED / MAIN の 2 組（`shared/schema.js`・`common.js`・`content.js` と、`shared/util.js`・作ったアダプタ・`inject.js`）を登録します。**マニフェストの `content_scripts` には新しいホストを足さないでください。** Chrome は新しい権限が承認されるまで全利用者の拡張機能を無効にし、Firefox（MV3）は更新で増えたホストの権限を付与しないためです。`media()` と `status()` は 1 秒に最大 10 回ほど呼ばれるので、毎回同じ結果オブジェクトを書き換えて返す形で構いません（そのほうが望ましいです）。`inject.js` は触らずに済むはずですし、`KEYS` もほとんど触らずに済みます。`all()` で書かれた既定値は新しいサイトを自動で拾うので、埋める必要があるのは `floorThreshold` と、サイトを 1 つずつ書き並べている `recover`・`forceMse` への `false` だけです（ABEMA は両方に `abema: false` を足しました）。
+`video()` / `media()` / `status()` / `needs()` / `root()` / `host()` / `reset()` と、`respectUserRate` / `gap` / `badgeClass` / `badgeStyle` を公開するアダプタを1つ書いてください。そのうえで、DAZN・Kick・ABEMA・抖音と同じ「許可制」のサイトにします。3 つのマニフェスト（`manifest.json`・`manifest-chrome.json`・`manifest-firefox.json`）の `optional_host_permissions` にホストを足し、`shared/schema.js` の `SITES` に同じマッチパターンを `origins` として持つ項目を足し、アダプタを `adapters/<サイト ID>.js` に置いてください。`origins` には複数のマッチパターンを並べられます（Kick は `kick.com` と、埋め込み用のプレーヤー `player.kick.com` の 2 つ）。設定画面は 1 回の確認ですべてを求め、すべて許可されているあいだだけスクリプトが登録されます。`background.js` と設定画面には手を入れずに済みます。設定画面の新しいタブに「このサイトで有効にする」が出て、利用者が許可すると、`background.js` の `scriptsOf()` が、もとの 4 サイトでマニフェストが使っているのと同じ ISOLATED / MAIN の 2 組（`shared/schema.js`・`common.js`・`content.js` と、`shared/util.js`・作ったアダプタ・`inject.js`）を登録します。**マニフェストの `content_scripts` には新しいホストを足さないでください。** Chrome は新しい権限が承認されるまで全利用者の拡張機能を無効にし、Firefox（MV3）は更新で増えたホストの権限を付与しないためです。`media()` と `status()` は 1 秒に最大 10 回ほど呼ばれるので、毎回同じ結果オブジェクトを書き換えて返す形で構いません（そのほうが望ましいです）。`inject.js` は触らずに済むはずですし、`KEYS` もほとんど触らずに済みます。`all()` で書かれた既定値は新しいサイトを自動で拾うので、埋める必要があるのは `floorThreshold` と、サイトを 1 つずつ書き並べている `recover`・`forceMse` への `false` だけです（ABEMA は両方に `abema: false` を足しました）。TikTok や抖音のように、Chrome で CPU のコア数を見て WebCodecs 方式を選ぶ ByteDance 系のプレーヤーなら、アダプターから `shared/util.js` の `steerCores()` を呼び、`forceMse` には `true` を足してください。
+
+配信当時の時刻（`clock/`）への対応は任意です。対応するなら、`SITES` の項目に `clock`（`origins` の範囲内で、本体のページだけのマッチパターン）を持たせ、`clock/<サイト ID>.js` と `clock/<サイト ID>.css` を置いてください。`scriptsOf()` が `<id>-clock` も、ISOLATED world・いちばん外側のフレームだけ・`document_end` で登録します。サイトのファイルが `SLPSTRM_CLOCK.start()` に渡すものは `clock/core.js` の冒頭に書いてあります。時計を速度などのバッジと同じ入れ物に置くときは、`SLPSTRM_CLOCK.dock()` を使ってバッジの左隣に置いてください（左から 経過時間・時刻 → 再生速度 → 遅延 → 残量 の順になります）。CSS は常にページへ入るので、サイト自身の要素に効く指定はすべて `html[data-slpstrm-clock]`・`[data-slpstrm-clock-elapsed]`・`[data-slpstrm-clock-pin]` の属性の下に書き、機能がオフのときにページの見た目を変えないようにしてください。
 
 サイトごとの既定値、特にしきい値を決めたときは、その根拠も書いてください。README の表に載る数字になるので。
 
@@ -172,8 +178,8 @@ window.__slipstreamliveDebug = true;
 
 文言ではないキーが 2 つあります。
 
-* **`dir`** はその言語を書く向きです。`ltr`、アラビア語のように右から左へ書く文字なら `rtl` にしてください。ポップアップがこの値を `<html dir>` へ写し、`rtl` なら設定画面全体が鏡写しになります。ブラウザ標準の `@@bidi_dir` を使わずに専用のキーを設けているのは、`@@bidi_dir` が実際に表示している文言ではなく、ブラウザの表示言語に従うためです。ヘブライ語のブラウザでは文言が英語にフォールバックするのに、`@@bidi_dir` は `rtl` のままになります。
-* **`manualUrl`** はポップアップ右下のリンクが開く URL です。その言語の取扱説明書が実在しない限り、`https://tail4126.github.io/SlipstreamLive/manual.html` のままにしてください。存在しないページへのリンクだけ訳されている状態は、英語表記のままより悪いので。取扱説明書自体を訳す場合は、既存のページと並べて `docs/manual.<言語コード>.html` を追加し、`manualUrl` をそこへ向けてください。
+* **`dir`** はその言語を書く向きです。`ltr`、アラビア語のように右から左へ書く文字なら `rtl` にしてください。設定画面がこの値を `<html dir>` へ写し、`rtl` なら設定画面全体が鏡写しになります。ブラウザ標準の `@@bidi_dir` を使わずに専用のキーを設けているのは、`@@bidi_dir` が実際に表示している文言ではなく、ブラウザの表示言語に従うためです。ヘブライ語のブラウザでは文言が英語にフォールバックするのに、`@@bidi_dir` は `rtl` のままになります。
+* **`manualUrl`** は設定画面の右下のリンクが開く URL です。その言語の取扱説明書が実在しない限り、`https://tail4126.github.io/SlipstreamLive/manual.html` のままにしてください。存在しないページへのリンクだけ訳されている状態は、英語表記のままより悪いので。取扱説明書自体を訳す場合は、既存のページと並べて `docs/manual.<言語コード>.html` を追加し、`manualUrl` をそこへ向けてください。
 
 配置が左右反転することがあるため、`popup.css` は左右の余白や線を `left` / `right` ではなく論理プロパティ（`margin-inline-start`、`border-inline-start` など）で書いています。新しい規則もこの書き方にそろえ、鏡写しの画面は `popup.html?locale=ar` で確認してください。
 
@@ -197,13 +203,15 @@ GitHub Pages のサイトは `docs/` にあり、このフォルダを含む変�
 | 設定画面の見た目 | `docs/images/` のスクリーンショットを英日とも撮り直し |
 | `docs/style.css` の `page-*` を前置していないルール | 4ページすべてを確認する。そのルールは全ページに届く |
 | 保存内容、使用する権限 | `PRIVACY.md` の本文**および**「最終更新」日を、同じコミットで ・ 同じ内容を載せている `docs/privacy-policy.html` |
+| `clock/twitch.js` の Twitch への問い合わせ（送るもの・タイミング・回数） | PRIVACY.md の §3 と冒頭の概要の表 ・ `docs/privacy-policy.html` ・ README.md / README.ja.md のプライバシーの節と「配信当時の時刻」の節 ・ `_locales/*/messages.json` の `clockDesc` |
+| 配信当時の時刻を動かす場所（`SITES` の `clock`） | 3 つのマニフェストの clock の `content_scripts`（静的なサイト） ・ README.md / README.ja.md の「配信当時の時刻」の表 |
 | マニフェストの内容（バージョン、権限、対象サイト、対応ブラウザの下限など） | `manifest.json`・`manifest-chrome.json`・`manifest-firefox.json` の 3 つすべて。違ってよいのは `background`・`browser_specific_settings`・`minimum_chrome_version` だけです ・ 下限バージョンを変えたときは README.md / README.ja.md、`docs/manual.html` / `docs/manual.ja.html`、`docs/index.html` のフッターにある対応環境の表記 |
 
 ## プルリクエスト
 
 * 1つのプルリクエストにつき、意味のある変更は1つに。
 * `CHANGELOG.md` の `## [未リリース]` 配下に、既存の見出し（`追加` / `変更` / `非推奨` / `削除` / `修正` / `セキュリティ`）を使って追記してください。本文は英語でも構いません。
-* どのブラウザと、7サイトのうちどれで実際に動かして確認したかを書いてください。「Chrome だけ」でも問題ありません、そう書いてあれば十分です。
+* どのブラウザと、8サイトのうちどれで実際に動かして確認したかを書いてください。「Chrome だけ」でも問題ありません、そう書いてあれば十分です。
 * 周りのコードのスタイルに合わせてください。素の現代的な JavaScript、フレームワークなし、抽象化のための抽象化もなしで。
 
 ## セキュリティ

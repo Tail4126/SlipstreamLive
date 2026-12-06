@@ -98,30 +98,62 @@
      *     - origins: 許可を求めるアドレス。manifest の optional_host_permissions にも書きます
      *   追加のアドレスのホスト名も、そのサイトの host に一致させておくこと（content.js と
      *   アダプターは host でサイトを判定するため）。tv.youtube.com は YouTube の host に一致します。
-     * @type {Record<string, { label: string, host: RegExp, origins?: string[],
+     *
+     * ■ clock（配信当時の時刻と、再生バーの常時表示を動かすアドレス）
+     *   再生バーに「配信当時の時刻」を出す仕組み（clock/ フォルダ。OnAir Clock から移植）を
+     *   読み込むアドレスです（マッチパターン）。速度の制御より狭く、各サイトの本体のページの
+     *   いちばん外側のフレームだけにします（埋め込みプレーヤーやモバイル版は、再生バーの作りが違うため）。
+     *     - 静的に動かすサイト（YouTube・Twitch・ツイキャス・TikTok）… manifest の content_scripts に
+     *       同じ値を書きます（clock/core.js・clock/<サイト ID>.js・clock/<サイト ID>.css）
+     *     - 許可制のサイト（DAZN・Kick・ABEMA）… background.js が、許可が付いたときに
+     *       `<id>-clock` の ID で登録します。origins に含まれるアドレスだけを書くこと
+     *   YouTube TV（extras）には読み込みません（再生バーの作りを確かめられていないため）。
+     * @type {Record<string, { label: string, host: RegExp, origins?: string[], clock: string[],
      *     extras?: { id: string, label: string, host: RegExp, origins: string[] }[] }>}
      */
     const SITES = {
         youtube:     {
             label: 'YouTube',
             host: /(^|\.)(youtube\.com|youtube-nocookie\.com)$/,
+            clock: ['https://www.youtube.com/*'],
             // YouTube TV（米国内向けの有料サービス）。プレーヤーは通常の YouTube と同じ
             // （base.js・#movie_player）なので、adapters/youtube.js をそのまま使います。
             extras: [{ id: 'youtubetv', label: 'YouTube TV', host: /^tv\.youtube\.com$/, origins: ['https://tv.youtube.com/*'] }],
         },
-        twitch:      { label: 'Twitch',      host: /(^|\.)twitch\.tv$/ },
-        twitcasting: { label: 'TwitCasting', host: /(^|\.)twitcasting\.tv$/ },
-        tiktok:      { label: 'TikTok',      host: /(^|\.)tiktok\.com$/ },
-        dazn:        { label: 'DAZN',        host: /(^|\.)dazn\.com$/, origins: ['https://www.dazn.com/*'] },
+        twitch:      { label: 'Twitch',      host: /(^|\.)twitch\.tv$/, clock: ['https://www.twitch.tv/*'] },
+        twitcasting: { label: 'TwitCasting', host: /(^|\.)twitcasting\.tv$/, clock: ['https://twitcasting.tv/*'] },
+        tiktok:      { label: 'TikTok',      host: /(^|\.)tiktok\.com$/, clock: ['https://www.tiktok.com/*'] },
+        dazn:        {
+            label: 'DAZN',
+            host: /(^|\.)dazn\.com$/,
+            origins: ['https://www.dazn.com/*'],
+            clock: ['https://www.dazn.com/*'],
+        },
         kick:        {
             label: 'Kick',
             host: /(^|\.)kick\.com$/,
             origins: ['https://kick.com/*', 'https://player.kick.com/*'],
+            clock: ['https://kick.com/*'],
         },
-        abema:       { label: 'ABEMA',       host: /(^|\.)abema\.tv$/, origins: ['https://abema.tv/*'] },
+        abema:       {
+            label: 'ABEMA',
+            host: /(^|\.)abema\.tv$/,
+            origins: ['https://abema.tv/*'],
+            clock: ['https://abema.tv/*'],
+        },
+        // 抖音（Douyin。中国版の TikTok）の直播。1.13.0 で追加。
+        // 対象は直播のサイト（live.douyin.com）だけです。本体（www.douyin.com）のおすすめ・フォローに流れる直播は、
+        // ログインが必要で確かめられず、短い動画の再生にも影響するため対象にしません（adapters/douyin.js の冒頭を参照）。
+        // 表示名は、中国語の環境では「抖音」、それ以外では「Douyin」です（言語ファイルの siteLabel_douyin。popup.js の siteLabel()）。
+        douyin:      {
+            label: 'Douyin',
+            host: /^live\.douyin\.com$/,
+            origins: ['https://live.douyin.com/*'],
+            clock: ['https://live.douyin.com/*'],
+        },
     };
 
-    /** 対応サイト ID の一覧（['youtube', 'twitch', 'twitcasting', 'tiktok', 'dazn', 'kick', 'abema']）。何度も使うので 1 度だけ作ります。 */
+    /** 対応サイト ID の一覧（['youtube', 'twitch', 'twitcasting', 'tiktok', 'dazn', 'kick', 'abema', 'douyin']）。何度も使うので 1 度だけ作ります。 */
     const SITE_IDS = Object.keys(SITES);
 
     /**
@@ -129,12 +161,13 @@
      *   - サイトそのものが許可制（origins を持つ DAZN・Kick・ABEMA）… id はサイト ID、required: true
      *   - サイトの追加のアドレス（extras。YouTube TV）               … id は extras の id、required: false
      * site は設定値とアダプターを共有するサイトの ID です（読み込むアダプターは adapters/<site>.js）。
+     * clock は配信当時の時刻を動かすアドレスで、サイトそのものが許可制のものだけが持ちます（SITES の clock を参照）。
      * background.js はこれを見てスクリプトを登録し、設定画面は許可の案内を出し分けます。
-     * @type {{ id: string, site: string, label: string, origins: string[], required: boolean, host?: RegExp }[]}
+     * @type {{ id: string, site: string, label: string, origins: string[], required: boolean, host?: RegExp, clock?: string[] }[]}
      */
     const GRANTS = SITE_IDS.flatMap((site) => [
         ...(SITES[site].origins?.length
-            ? [{ id: site, site, label: SITES[site].label, origins: SITES[site].origins, required: true }]
+            ? [{ id: site, site, label: SITES[site].label, origins: SITES[site].origins, required: true, clock: SITES[site].clock }]
             : []),
         ...(SITES[site].extras ?? []).map((extra) => ({ ...extra, site, required: false })),
     ]);
@@ -156,7 +189,9 @@
      * 各項目が持てるプロパティ：
      *   scope : 'common' なら全サイト共通の設定。省略時はサイトごとに個別の値を持つ。
      *   def   : 既定値。共通設定ならそのままの値、サイト別ならサイト ID をキーにしたオブジェクト。
-     *   range : [最小値, 最大値, 刻み幅]。これがある項目は数値、無い項目は ON/OFF（真偽値）。
+     *   range : [最小値, 最大値, 刻み幅]。これがある項目は数値。
+     *   text  : 最大の文字数。これがある項目は文字列。
+     *           range も text も無い項目は ON/OFF（真偽値）です。
      *   ff    : Firefox のときだけ def を上書きする値。
      *   cap   : 別の設定キーの名前。この項目の値は、そのキーの値を超えないように抑えます
      *           （例: 加速を終了する残量は、加速を開始する残量より大きくできない）。
@@ -187,7 +222,15 @@
      *                      （Twitch は「エラー #3000」などのエラー、Kick は読み込み中のまま止まった状態が対象）
      *   forceMse         … Chrome の TikTok で、速度を変えられる再生方式（MSE）を選ばせるか
      *                      （仕組みは adapters/tiktok.js の冒頭を参照）
-     * @type {Record<string, { scope?: string, def: unknown, range?: number[], ff?: Record<string, number>, cap?: string }>}
+     *   clock            … 再生バーに「配信当時の時刻」を表示するか（仕組みは clock/core.js の冒頭を参照）
+     *   clockFormat      … 配信当時の時刻の表示形式（YYYY/MM/DD hh:mm:ss などの記号。clock/core.js の formatDate）
+     *   clockElapsed     … ライブ配信中に、配信開始からの経過時間も表示するか
+     *   pinControls      … 各サイト標準の再生バーを、動画に重ねずに常に表示するか
+     *
+     * clock・clockFormat・clockElapsed・pinControls は速度の制御とは別の機能なので、
+     * 「再生速度を変更する」（enabled）がオフでも動きます。inject.js は使いません
+     * （inject.js の sanitize() は知らないキーを捨てるので、ページへ渡しても影響しません）。
+     * @type {Record<string, { scope?: string, def: unknown, range?: number[], text?: number, ff?: Record<string, number>, cap?: string }>}
      */
     const KEYS = {
         // --- 全サイト共通の設定（scope: 'common'）------------------------------
@@ -195,6 +238,13 @@
         showPlaybackRate: { scope: 'common', def: false },
         showLatency:      { scope: 'common', def: false },
         showHealth:       { scope: 'common', def: false },
+
+        // 配信当時の時刻（1.13.0 で OnAir Clock から移植）。既存の利用者の見た目を変えないよう、
+        // 時刻の表示も再生バーの常時表示も既定はオフです。表示形式と経過時間の既定は OnAir Clock と同じです。
+        clock:            { scope: 'common', def: false },
+        clockFormat:      { scope: 'common', def: '[YYYY/MM/DD hh:mm:ss]', text: 100 },
+        clockElapsed:     { scope: 'common', def: true },
+        pinControls:      { scope: 'common', def: false },
 
         // --- サイトごとに個別に保存される設定 ----------------------------------
         //
@@ -232,9 +282,10 @@
         // ABEMA は DAZN と同じ dash.js で再生し、テレビでは数秒から 10 秒ほどのセグメントが届くたびに、残量が
         // その長さぶん波打ちます（2026 年 11 月の実測で、ABEMA NEWS は等倍で約 6〜18 秒）。波の底でもたいてい
         // 数秒の余裕があるため、YouTube・DAZN と同じ 0.8 にしています。
+        // 抖音（Douyin）は TikTok と同じ HTTP-FLV で、0.02〜0.15 秒刻みに途切れなく届く（2026 年 12 月の実測）ため、TikTok と同じ 0.5 です。
         floorThreshold: {
             range: [0, 10, 0.1],
-            def: { youtube: 0.8, twitch: 2.0, twitcasting: 0.3, tiktok: 0.5, dazn: 0.8, kick: 2.0, abema: 0.8 },
+            def: { youtube: 0.8, twitch: 2.0, twitcasting: 0.3, tiktok: 0.5, dazn: 0.8, kick: 2.0, abema: 0.8, douyin: 0.5 },
             ff:  { twitch: 0.5 },
         },
 
@@ -247,13 +298,14 @@
         // 中身はサイトごとに違います。Twitch は「エラー #3000」などで止まったプレーヤーを、
         // Kick は読み込み中のくるくる表示のまま進まなくなったプレーヤーを、ページを読み込み直さずに戻します。
         recover:          {
-            def: { youtube: false, twitch: true, twitcasting: false, tiktok: false, dazn: false, kick: true, abema: false },
+            def: { youtube: false, twitch: true, twitcasting: false, tiktok: false, dazn: false, kick: true, abema: false, douyin: false },
         },
 
-        // forceMse は TikTok のアダプターにしか実装が無いため、他サイトは既定 OFF のまま置きます。
-        // TikTok では既定 ON です。OFF のままだと、Chrome（6 コア以上）では速度をまったく変えられないためです。
+        // forceMse は TikTok と抖音（Douyin）のアダプターにしか実装が無いため（どちらも shared/util.js の steerCores()）、
+        // 他サイトは既定 OFF のまま置きます。TikTok と抖音では既定 ON です。OFF のままだと、
+        // Chrome（6 コア以上）では速度をまったく変えられないためです。
         forceMse:         {
-            def: { youtube: false, twitch: false, twitcasting: false, tiktok: true, dazn: false, kick: false, abema: false },
+            def: { youtube: false, twitch: false, twitcasting: false, tiktok: true, dazn: false, kick: false, abema: false, douyin: true },
         },
     };
 
@@ -280,7 +332,7 @@
      * Firefox 用の上書き（ff）があればそれを優先します。
      * @param {string} site サイト ID
      * @param {string} key 設定キー
-     * @returns {number|boolean} 既定値
+     * @returns {number|boolean|string} 既定値
      */
     function defaultOf(site, key) {
         const spec = KEYS[key];
@@ -309,7 +361,7 @@
      * @param {string} site サイト ID
      * @param {string} key 設定キー
      * @param {unknown} value 保存されていた生の値
-     * @returns {number|boolean|undefined} 整えた値。未知のキーなら undefined
+     * @returns {number|boolean|string|undefined} 整えた値。未知のキーなら undefined
      */
     function fix(site, key, value) {
         // 知らないキーは扱わない。
@@ -320,6 +372,9 @@
         const spec = KEYS[key];
 
         const fallback = defaultOf(site, key);
+
+        // text がある＝文字列の項目。文字列でなければ既定値に戻し、長すぎる分は切り捨てます。
+        if (spec.text) return typeof value === 'string' ? value.slice(0, spec.text) : fallback;
 
         // range が無い＝ON/OFF 項目。真偽値でなければ既定値に戻します。
         if (!spec.range) return typeof value === 'boolean' ? value : fallback;
@@ -345,7 +400,7 @@
      * 受け取った側は「必ず全キーが正しい値で入っている」前提で使えます。
      * @param {Record<string, Record<string, unknown>>|null|undefined} data storage に入っている生データ
      * @param {string} site サイト ID
-     * @returns {Record<string, number|boolean>} そのサイト用に整えた設定一式
+     * @returns {Record<string, number|boolean|string>} そのサイト用に整えた設定一式
      */
     function settingsOf(data, site) {
         const out = Object.fromEntries(

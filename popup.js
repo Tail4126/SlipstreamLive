@@ -5,9 +5,10 @@
  * =============================================================================
  *
  * ■ このファイルは何をするもの？
- *   popup.html に並んだスイッチ・数値入力・スライダーを動かし、
+ *   popup.html に並んだスイッチ・数値入力・スライダー・文字の入力欄を動かし、
  *   変更内容を保存領域へ書き込むところまでを担当します。
- *   同じ画面は、新しいタブで開く「オプション」ページとしても使われます。
+ *   1.13.0 から、この画面はポップアップではなく、新しいタブで開く「オプション」ページです
+ *   （ツールバーのアイコンを押したときも、background.js の openSettings() がタブで開きます）。
  *
  * ■ 設計の考え方：HTML の data-* 属性が「設定」を持つ
  *   このファイルには「speedupRate は数値入力」といった個別の記述がありません。
@@ -26,6 +27,7 @@
  *     data-not    … ここに書いた設定が 1 つでも ON なら、その行を操作不可にする
  *     data-reset  … 押すとその範囲の設定を初期化するボタン
  *     data-site   … そのサイトのタブが選ばれているときだけ表示する要素
+ *     data-preview … 指定した設定（表示形式）で整えた日時を表示する要素
  *
  * ■ 全体が async の即時実行関数になっている理由
  *   設定の読み込み（await store.get）を待ってから画面を描くためです。
@@ -41,6 +43,13 @@
         return;
     }
 
+    /**
+     * 配信当時の時刻の書式化（clock/core.js）。表示形式のプレビューと、記号の一覧の例に使います。
+     * 読み込めなかったときは、表示形式をそのまま見せます。
+     * @type {(format: string, date: Date) => string}
+     */
+    const formatDate = globalThis.SLPSTRM_CLOCK?.formatDate ?? ((format) => format);
+
     /** 数値入力欄で、入力が止まってから保存するまでの待ち時間（ミリ秒）。 */
     const COMMIT_MS = 400;
     /** 吹き出しを画面の端から離す余白（ピクセル）。 */
@@ -50,11 +59,44 @@
     /** ツールチップをマウス位置から下へずらす量（ピクセル）。 */
     const TIP_DY    = 18;
 
-    /** 対応サイト ID の配列（['youtube', 'twitch', 'twitcasting', 'tiktok', 'dazn', 'kick', 'abema']）。 */
+    /**
+     * ツールバーのアイコンを押してから、この画面が開くまでに待つ最長の時間（ミリ秒）。
+     * background.js が storage.session に書いた「アイコンを押したときのタブ」が、これより古ければ使いません
+     * （ブラウザの拡張機能の管理画面から開いたときに、ずっと前に押したときのサイトを選ばないため）。
+     */
+    const OPENER_MS = 10000;
+
+    /**
+     * 表示形式のプレビューと記号の一覧の例に使う日時（2026 年 3 月 5 日（木）9 時 5 分 7 秒）。
+     * 月・日・時・分・秒がどれも 1 桁なので、2 桁にそろえる記号（MM・hh など）との違いが分かります。
+     */
+    const PREVIEW_DATE = new Date(2026, 2, 5, 9, 5, 7);
+
+    /**
+     * 表示形式の記号の一覧（左が見出しの文言キー、右がその行に並べる記号）。
+     * 「Y」は「YY」と同じ結果になるので一覧には載せていません（clock/core.js では使えます）。
+     */
+    const CLOCK_SYMBOLS = [
+        ['clockSymbolYear',    ['YYYY', 'YY']],
+        ['clockSymbolMonth',   ['MM', 'M', 'MMM', 'MMMM']],
+        ['clockSymbolDay',     ['DD', 'D']],
+        ['clockSymbolWeekday', ['DDD', 'DDDD', 'AAA', 'AAAA']],
+        ['clockSymbolHour',    ['hh', 'h']],
+        ['clockSymbolMinute',  ['mm', 'm']],
+        ['clockSymbolSecond',  ['ss', 's']],
+    ];
+
+    /** 対応サイト ID の配列（['youtube', 'twitch', 'twitcasting', 'tiktok', 'dazn', 'kick', 'abema', 'douyin']）。 */
     const sites  = Object.keys(SITES);
 
-    /** 設定 1 行ぶんの要素（有効/無効の切り替えに使う）。 */
-    const rows   = [...document.querySelectorAll('.row')];
+    /**
+     * 設定 1 行ぶんの要素と、行ではないが data-needs で有効・無効を切り替える要素（.dependent。
+     * 表示形式の記号の一覧など）。
+     */
+    const rows   = [...document.querySelectorAll('.row, .dependent')];
+
+    /** 表示形式で整えた日時を表示する要素（data-preview）。 */
+    const previews = [...document.querySelectorAll('[data-preview]')];
 
     /** @type {Map<string, HTMLButtonElement>} サイト ID → タブボタン */
     const tabs   = new Map();
@@ -124,9 +166,9 @@
     let strings = null;
     /** @type {string} 表示に使う言語タグ（例: 'ja'、'pt-BR'） */
     let locale  = api.i18n.getUILanguage();
-    /** @type {string|null} 今アクティブなタブが対応サイトなら、そのサイト ID（activeSite() の結果） */
+    /** @type {string|null} アイコンを押したときのタブが対応サイトなら、そのサイト ID（activeSite() の結果） */
     let activeId = null;
-    /** @type {string} 今アクティブなタブのホスト名（読めなければ空文字）。YouTube TV の案内の出し分けに使う */
+    /** @type {string} アイコンを押したときのタブのホスト名（分からなければ空文字）。YouTube TV の案内の出し分けに使う */
     let activeHost = '';
 
     /**
@@ -162,6 +204,18 @@
         const entry = strings?.[key];
         return entry?.message != null ? fill(entry, values) : api.i18n.getMessage(key, values);
     };
+
+    /**
+     * サイトの表示名（タブ・リセットボタン・許可の案内に出す名前）。
+     *
+     * 言語ファイルに siteLabel_<サイト ID> があればそれを、無ければ shared/schema.js の SITES の label を使います。
+     * いまこのキーを持つのは抖音だけで、中国語（簡体字・繁体字）の環境では「抖音」、それ以外では「Douyin」です
+     * （中国語圏では「抖音」の名前で知られているため。1.13.0）。ほかのサイトはどの言語でもブランド名のままなので、
+     * キーを持たせていません（i18n.getMessage() は知らないキーに空文字を返すので、SITES の label になります）。
+     * @param {string} site サイト ID
+     * @returns {string} 表示名
+     */
+    const siteLabel = (site) => t(`siteLabel_${site}`) || SITES[site].label;
 
     /**
      * URL のクエリ（?locale=ja）で指定された言語ファイルを読み込む（開発用）。
@@ -323,7 +377,8 @@
 
         // 追加のアドレスは、今見ているページがそのアドレスのときにしか案内を出さないので、
         // ボタンは常に「このサイトで有効にする」になります。
-        const label = target.label;
+        // サイトそのものが許可制のものはサイトの表示名を、追加のアドレス（YouTube TV）はその名前を使います。
+        const label = target.required ? siteLabel(target.site) : target.label;
         const here  = activeId === current && (target.required || target.host?.test(activeHost) === true);
         grantText.textContent   = done ? t('grantDone') : t('grantDesc', label);
         grantButton.hidden      = done;
@@ -385,7 +440,7 @@
 
         // CSS 側でサイトごとの色分けをするための目印。
         document.documentElement.dataset.site = current;
-        resetSite.textContent = `${t('reset')} · ${SITES[current].label}`;
+        resetSite.textContent = `${t('reset')} · ${siteLabel(current)}`;
 
         // 許可が必要なサイトなら「このサイトで有効にする」の案内を出します。
         renderGrant();
@@ -417,7 +472,7 @@
         // 行ごとの有効・無効を判定する。
         // 例: 「加速」が OFF のとき、その配下の「加速速度」はグレーアウトさせます。
         for (const row of rows) {
-            if (!row.querySelector('[data-key]')) continue;
+            if (!row.querySelector('[data-key]') && !row.classList.contains('dependent')) continue;
 
             // every … data-needs のすべてが ON であること
             // some  … data-not のどれか 1 つでも ON なら不可
@@ -429,6 +484,20 @@
             // これが無いとキーボード（Tab → Enter）で無効な行の説明が開けてしまいます。
             for (const control of row.querySelectorAll('input, button')) control.disabled = !on;
             row.classList.toggle('disabled', !on);
+        }
+
+        renderPreviews();
+    }
+
+    /**
+     * 表示形式のプレビューを書き換える。
+     * 保存した値ではなく入力欄の今の中身から作るので、打っている途中（保存を待っている間）もその場で変わります。
+     * @returns {void}
+     */
+    function renderPreviews() {
+        for (const node of previews) {
+            const input = inputs.find((item) => item.dataset.key === node.dataset.preview);
+            node.value = formatDate(input?.value ?? '', PREVIEW_DATE);
         }
     }
 
@@ -589,6 +658,92 @@
     }
 
     /**
+     * 文字の入力欄（表示形式）に動作を割り当てる。
+     *
+     * 数値入力欄と同じく、打つたびには保存せず、手が止まって COMMIT_MS 経ってから保存します。
+     * 入力を確定した（フォーカスを外した／Enter）ときは、すぐに保存します。
+     * プレビューは打つたびに書き換えます。空欄も有効な値です（時刻を出さず、経過時間だけになります）。
+     * 共通設定なので、保存を待っている間にサイトのタブを切り替えても保存先は変わりません。
+     * @param {HTMLInputElement} input text 要素
+     * @param {string} key 設定キー
+     * @returns {void}
+     */
+    function wireText(input, key) {
+        let timer = 0;
+        input.maxLength = KEYS[key].text;
+
+        /**
+         * 保存待ちを取り消す（タイマーと pending の両方から外す）。
+         * @returns {void}
+         */
+        const cancel = () => {
+            clearTimeout(timer);
+            pending.delete(input);
+        };
+
+        /**
+         * 今の中身を保存する。
+         * @returns {void}
+         */
+        const commitNow = () => {
+            cancel();
+            save(key, fix(current, key, input.value));
+        };
+
+        input.addEventListener('input', () => {
+            cancel();
+            renderPreviews();
+            pending.set(input, commitNow);
+            timer = setTimeout(commitNow, COMMIT_MS);
+        });
+        input.addEventListener('change', commitNow);
+    }
+
+    /**
+     * 表示形式の記号の一覧を作る（popup.html の #clock-symbols の中身）。
+     *
+     * 記号ごとにボタンを作り、例（PREVIEW_DATE をその記号だけで整えたもの）を添えます。
+     * 押すと、表示形式の入力欄のカーソルの位置（選んでいる文字があれば、それと置き換えて）へ記号を入れ、
+     * 打ったときと同じく input イベントを起こして、プレビューの更新と保存を wireText() に任せます。
+     * @returns {void}
+     */
+    function buildSymbols() {
+        const box   = document.getElementById('clock-symbols');
+        const input = inputs.find((item) => item.dataset.key === 'clockFormat');
+        if (!box || !input) return;
+
+        const table = document.createElement('table');
+        for (const [msg, symbols] of CLOCK_SYMBOLS) {
+            const row  = table.insertRow();
+            const head = document.createElement('th');
+            head.scope       = 'row';
+            head.textContent = t(msg);
+            row.append(head);
+
+            const cell = row.insertCell();
+            for (const symbol of symbols) {
+                const button = document.createElement('button');
+                button.type      = 'button';
+                button.className = 'symbol';
+                const code = document.createElement('code');
+                code.textContent = symbol;
+                const example = document.createElement('span');
+                example.textContent = formatDate(symbol, PREVIEW_DATE);
+                button.append(code, example);
+                button.addEventListener('click', () => {
+                    const start = input.selectionStart ?? input.value.length;
+                    const end   = input.selectionEnd ?? input.value.length;
+                    input.setRangeText(symbol, start, end, 'end');
+                    input.focus();
+                    input.dispatchEvent(new Event('input', { bubbles: true }));
+                });
+                cell.append(button);
+            }
+        }
+        box.append(table);
+    }
+
+    /**
      * 入力欄の種類を見分けて、適切な動作を割り当てる振り分け役。
      * 最小値・最大値・刻み幅も schema.js の定義から自動で設定します。
      * @param {HTMLInputElement} input 対象の入力欄
@@ -614,6 +769,7 @@
         if (label) label.htmlFor = input.id;
 
         if (input.type === 'checkbox') return wireSwitch(input, key);
+        if (input.type === 'text') return wireText(input, key);
 
         const { range } = KEYS[key];
         // 配列の分割代入。range の 3 つの値を min / max / step へ一度に代入します。
@@ -656,7 +812,7 @@
             tab.type        = 'button';
             tab.className   = 'tab';
             tab.role        = 'tab';
-            tab.textContent = SITES[site].label;
+            tab.textContent = siteLabel(site);
             tab.addEventListener('click', () => {
                 select(site);
                 render();
@@ -818,20 +974,36 @@
     }
 
     /**
-     * 今アクティブなタブが対応サイトなら、そのサイト ID を返す。
-     * （アイコンのクリックで activeTab 権限が一時的に付くため、URL を読めます）
+     * background.js が storage.session に書いた「アイコンを押したときのタブ」から、サイトを求める。
+     *
+     * ホスト名も控えておきます（YouTube TV のように、サイトの中の一部のアドレスだけが
+     * 許可制のとき、そのアドレスを見ているかどうかで許可の案内を出し分けるため）。
+     * @param {unknown} opener storage.session の opener（{ host: ホスト名, at: 押した時刻 }）
+     * @param {number} [within=Infinity] これより古い（ミリ秒）ものは使わない
+     * @returns {string|null} サイト ID。対応サイトでない・使えないときは null
+     */
+    function openerSite(opener, within = Infinity) {
+        if (!isRecord(opener) || typeof opener.host !== 'string') return null;
+        if (!(Date.now() - Number(opener.at) < within)) return null;
+        activeHost = opener.host;
+        return siteOf(activeHost);
+    }
+
+    /**
+     * アイコンを押したときのタブが対応サイトなら、そのサイト ID を返す。
+     *
+     * 1.12.0 まではポップアップとして開き、この画面が自分でアクティブなタブを調べていましたが、
+     * タブで開くとアクティブなタブはこの画面そのものになります。そこでアイコンを押したとき、
+     * background.js の openSettings() がそのタブのホスト名を storage.session に書いてから
+     * この画面を開きます。押してから OPENER_MS 以内に開いたときだけ使います。
      * @returns {Promise<string|null>} サイト ID。対応サイトでなければ null
      */
     async function activeSite() {
         try {
-            const [tab] = await api.tabs.query({ active: true, currentWindow: true });
-            if (!tab?.url) return null;
-            // ホスト名も控えておきます（YouTube TV のように、サイトの中の一部のアドレスだけが
-            // 許可制のとき、そのアドレスを見ているかどうかで許可の案内を出し分けるため）。
-            activeHost = new URL(tab.url).hostname;
-            return siteOf(activeHost);
+            const { opener } = await api.storage.session.get('opener');
+            return openerSite(opener, OPENER_MS);
         } catch (error) {
-            log.say('tabs.query', error);
+            log.say('storage.session', error);
             return null;
         }
     }
@@ -840,7 +1012,7 @@
      * 最初に開くタブ（サイト）を決める。
      *
      * 優先順位：
-     *   1) 今アクティブなタブが対応サイトなら、そのサイト
+     *   1) アイコンを押したときのタブが対応サイトなら、そのサイト
      *   2) 最後に選択されていたタブ（select() が記録した ui.site）
      *   3) それも無ければ先頭のサイト
      *
@@ -885,6 +1057,7 @@
 
     buildTabs();                                     // サイト切り替えタブを生成
     buildHelp();                                     // 「?」の吹き出しを生成
+    buildSymbols();                                  // 表示形式の記号の一覧を生成
 
     const [savedUi, savedData, savedActive] = await loading;
     ui       = savedUi;                              // 画面の状態
@@ -905,6 +1078,15 @@
     // ui も追いかけるのは、別の窓の設定画面で選ばれた「最後に選択されていたタブ」（ui.site）を、
     // この画面が持っている古い値で上書きしないためです。
     api.storage.onChanged.addListener((changes, area) => {
+        // この画面を開いたまま、別のタブでツールバーのアイコンが押されたとき
+        // （background.js の openSettings() がこの画面を前面に出します）。そのサイトのタブへ切り替えます。
+        if (area === 'session' && changes.opener) {
+            activeHost = '';
+            activeId   = openerSite(changes.opener.newValue);
+            if (activeId) select(activeId);
+            render();
+            return;
+        }
         if (area !== 'local') return;
         if (changes.ui) ui = isRecord(changes.ui.newValue) ? changes.ui.newValue : {};
         if (changes.settings) {

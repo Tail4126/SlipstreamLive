@@ -4,6 +4,12 @@
     popup.css — 設定画面（popup.html）の見た目
     =========================================================================
 
+    ■ タブで開く画面です（1.13.0 から）
+        1.12.0 まではツールバーのポップアップ（幅の上限 800px）でしたが、配信当時の時刻の設定が
+        加わって画面が大きくなったため、新しいタブで開く画面にしました。
+        幅の広い画面では「サイト別」と「全サイト共通」の 2 つのパネルを横に並べ、
+        狭い画面（スマートフォンの Firefox など）では縦に積みます（#scopes を参照）。
+
     ■ 全体の考え方
         色をここに直接書くのではなく、まず :root で「変数」として定義し、
         以降はその変数を参照するだけにしています。こうすると
@@ -159,6 +165,17 @@
 }
 
 /*
+    抖音（Douyin）は、ロゴの赤（#fe2c55）寄りの、紫がかった濃いピンク（マゼンタ）です。
+    ロゴの水色は TikTok の青緑と、ロゴの赤そのものは YouTube の赤と見分けにくいため、赤を紫の側へ寄せています。
+    TikTok・DAZN・Kick・ABEMA と同じ基準（つまみとの差 3:1 以上、選択中のタブの文字 4.5:1 以上）を満たします。
+    ライトはつまみ 6.5:1・タブの文字 6.2:1、ダークはつまみ 3.4:1・タブの文字 5.7:1 です。
+*/
+:root[data-site = 'douyin']
+{
+    --site-accent: light-dark(#b3126e, #e8559c);
+}
+
+/*
     * はすべての要素に当てはまるセレクター。
     box-sizing: border-box は「指定した幅に、内側の余白と枠線も含める」という設定で、
     これがないと padding を足すたびに要素が幅からはみ出して、幅の計算が煩雑になります。
@@ -179,27 +196,22 @@
 }
 
 /*
-    ポップアップの幅は「中身に合わせて自動で決める」方針です。
-    width: max-content は「折り返さずに収まる最小幅」。
-    min-width: 100% は、逆に中身が少ないときに親より狭くなりすぎないための下限です。
-    19 言語対応で文字の長さが大きく変わるため、固定幅にしていません。
+    画面全体。タブの中央に、最大 1000px の幅で置きます。
+    min-height: 100vh と html の背景色は、中身が短いときにも画面の下まで同じ色にするための指定です。
 
-    max-width: 800px は、ブラウザのポップアップの幅の上限です。中身がこれより広くなるとき
-    （文字幅の広いフォントの環境など）は、画面全体に横スクロールを出す代わりに、サイト別パネルを縮めて、
-    サイトタブの並びだけを横にスクロールさせます（#site・#common・#tabs の指定を参照）。
-    いまの 19 言語は、いちばん広いロシア語でも 794px で収まり、タブの並びはスクロールしません
-    （2026 年 11 月に Linux の Chromium で測った値です。system-ui の書体は Inter でした）。
+    タブの幅が狭く、中身が収まらないときは、画面全体に横スクロールを出す代わりに、サイト別パネルを縮めて、
+    サイトタブの並びだけを横にスクロールさせます（#site・#tabs の指定を参照）。
 */
 html
 {
-    width: max-content;
-    min-width: 100%;
+    background-color: var(--bg);
 }
 body
 {
     margin: 0 auto;   /* 左右 auto で中央寄せ */
-    width: max-content;
-    max-width: 800px;
+    max-width: 1000px;
+    min-height: 100vh;
+    padding: 16px 16px 8px;
     background-color: var(--bg);
     color: var(--fg);
 
@@ -208,7 +220,7 @@ body
         system-ui は「OS の標準の書体」を指す指定で、これを使うと
         Windows・macOS・Linux それぞれで自然な見た目になります。
     */
-    font: 13px/1.35 system-ui, sans-serif;
+    font: 14px/1.4 system-ui, sans-serif;
 }
 
 /* --- ヘッダー（ロゴと全体の ON/OFF スイッチ）--- */
@@ -221,10 +233,17 @@ body
     */
     display: flex;
     align-items: center;
-    gap: 14px;
-    padding: 6px 8px;   /* 上下 6px、左右 8px */
+
+    /*
+        幅の狭い画面（スマートフォンの Firefox など）では、ロゴと全体の ON/OFF の行が 1 行に収まらないため、
+        ON/OFF の行を次の段へ回します。
+    */
+    flex-wrap: wrap;
+    gap: 4px 14px;
+    padding: 8px 12px;   /* 上下 8px、左右 12px */
     background-color: var(--surface);
-    border-bottom: 1px solid var(--line);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-lg);
 }
 #brand
 {
@@ -244,12 +263,12 @@ body
 }
 #icon
 {
-    width: 16px;
-    height: 16px;
+    width: 24px;
+    height: 24px;
 }
 #title
 {
-    font-size: 15px;
+    font-size: 18px;
     font-weight: 600;
     letter-spacing: 0.2px;   /* 文字の間隔をわずかに広げて読みやすくする */
 }
@@ -287,8 +306,14 @@ body
         引き伸ばされてしまいます。
     */
     align-items: flex-start;
-    gap: 8px;
-    padding: 8px;
+
+    /*
+        幅が足りないときは、全サイト共通のパネルを下の段へ回します（スマートフォンの Firefox など）。
+        どちらのパネルも、下の flex の指定で残りの幅を分け合います。
+    */
+    flex-wrap: wrap;
+    gap: 12px;
+    padding: 12px 0;
 }
 .scope
 {
@@ -319,23 +344,24 @@ body
     transition: background-color 120ms ease, border-color 120ms ease;
 
     /*
+        flex: 1 1 480px は「480px を目安に、余った幅は分け合い、足りなければ縮む」指定です。
+        480px は、8 つ目（Douyin）を足したサイトタブの並びが収まる幅です（7 つのときは 413px。2026 年 11 月の実測）。
         min-width: 0 は「中身より狭くなってもよい」という指定です。flex で並べた要素は、ふだんは
-        中身（このパネルではサイトタブの並び）より狭くなりません。幅が上限に達したときに、このパネルを縮めて
+        中身（このパネルではサイトタブの並び）より狭くなりません。画面が狭いときに、このパネルを縮めて
         タブの並びをスクロールさせるために外しています（#tabs を参照）。
-        このパネルの幅を決めているのはタブの並び（どの言語でも 413px）で、ほかの中身は、いちばん広い
-        ロシア語でも 244px で収まります（2026 年 11 月の実測）。
     */
+    flex: 1 1 480px;
     min-width: 0;
 }
 
 /*
     共通設定パネル。こちらはサイト色を引き継がず、中立的な配色のままです。
-    幅が上限（body の max-width）に達したときは、こちらは縮めず、タブの並びをスクロールできる
-    サイト別パネルのほうを縮めます。
+    380px を目安にし、表示形式の記号の一覧が収まる幅を保ちます。
 */
 #common
 {
-    flex-shrink: 0;
+    flex: 1 1 380px;
+    min-width: 0;
     background-color: var(--common-tint);
     border-color: var(--common-edge);
 }
@@ -376,7 +402,7 @@ body
 /*
     タブどうしの間隔は 3px（.scope-head の 5px から詰めています。.tab の余白の説明を参照）。
 
-    ポップアップの幅が上限に達したとき（body の max-width を参照）は、タブを 2 段に折り返さず、
+    サイト別パネルが狭いとき（タブの幅が狭い画面など）は、タブを 2 段に折り返さず、
     1 段のまま横にスクロールさせます。折り返すと、タブの順番と、どれを選んでいるかが追いにくくなるためです。
     幅が足りている間はスクロールせず、見た目も変わりません。
       overflow-x: auto       … はみ出したときだけ横にスクロールできるようにする
@@ -457,6 +483,8 @@ body
         いったん 10px から 7px に詰めました。7 つ目（ABEMA）を足すとさらに 68px 広がって 848px になったため、
         7px から 4px に詰め、タブどうしの間隔（#tabs の gap）も 5px から 3px に詰めました。
         いちばん広いロシア語でも 794px に収まります（3px まで詰めると、文字が丸い端に触れて窮屈に見えます）。
+        1.13.0 で設定画面がタブで開くようになり、ポップアップの幅の上限は無くなりましたが、
+        サイト別パネルの幅を抑えるため、余白はこのままにしています。
     */
     padding: 4px 4px;
     background-color: var(--surface);
@@ -579,10 +607,10 @@ body
     /*
         flex: 0 1 auto は「必要なら縮むが、自分から伸びはしない」設定。
         max-width と組み合わせることで、長い翻訳文が来たときに
-        ポップアップが横に広がりすぎるのを防いでいます。
+        行が横に広がりすぎるのを防いでいます。
     */
     flex: 0 1 auto;
-    max-width: 250px;
+    max-width: 320px;
 }
 
 /* 入力欄はすべて終わり側の端（横書きの日本語・英語なら右端）に寄せてそろえます（前述の margin-inline-start: auto の応用）。 */
@@ -643,7 +671,8 @@ body
     要素を隠さず薄く表示するのは、「条件を満たせば使える設定がある」と
     分かるようにするためです。
 */
-.row.disabled
+.row.disabled,
+.dependent.disabled
 {
     opacity: 0.4;
     cursor: default;
@@ -710,7 +739,7 @@ body
 .grant-text
 {
     margin: 0;
-    max-width: 270px;   /* 長い翻訳文でポップアップが横に広がりすぎないように（.note と同じ） */
+    max-width: 270px;   /* 長い翻訳文で横に広がりすぎないように（.note と同じ） */
     line-height: 1.5;
 }
 
@@ -841,6 +870,133 @@ body
     border-color: var(--muted);
 }
 .number:focus-visible
+{
+    outline: 2px solid var(--ui-accent);
+    outline-offset: 1px;
+}
+
+/*
+    -------------------------------------------------------------------------
+    文字の入力欄（配信当時の時刻の表示形式）
+    -------------------------------------------------------------------------
+    数値入力欄と同じ見た目で、幅だけを広げます。記号をそのまま読めるよう、等幅の書体にしています。
+    flex: 0 1 220px は「220px を目安に、足りなければ縮む」指定です。
+*/
+.text
+{
+    flex: 0 1 220px;
+    min-width: 120px;
+    padding: 3px 6px;
+    background-color: var(--bg);
+    color: var(--fg);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-sm);
+    font: 13px/1.35 ui-monospace, monospace;
+}
+.text:enabled:hover
+{
+    border-color: var(--muted);
+}
+.text:focus-visible
+{
+    outline: 2px solid var(--ui-accent);
+    outline-offset: 1px;
+}
+.row:has(.text)
+{
+    cursor: default;
+}
+
+/*
+    表示例と、使える記号の一覧。見出しの行の下の項目と同じだけ字下げします（.row.head ~ .row > span を参照）。
+*/
+.clock-format
+{
+    padding-block: 2px 6px;
+    padding-inline: 18px 6px;
+}
+.clock-preview
+{
+    margin: 0 0 6px;
+    color: var(--muted);
+}
+.clock-preview output
+{
+    margin-inline-start: 6px;
+    color: var(--fg);
+    font-family: ui-monospace, monospace;
+    font-variant-numeric: tabular-nums;
+
+    /* 長い表示形式でも、画面の外へはみ出さずに折り返します。 */
+    overflow-wrap: anywhere;
+}
+.clock-symbols-title
+{
+    margin: 0 0 4px;
+    color: var(--muted);
+    font-size: 12px;
+}
+.clock-symbols table
+{
+    border-collapse: collapse;
+}
+.clock-symbols th
+{
+    padding: 2px 0;
+    padding-inline-end: 8px;
+    color: var(--muted);
+    font-size: 12px;
+    font-weight: 600;
+    text-align: start;
+    vertical-align: top;
+    white-space: nowrap;
+}
+.clock-symbols td
+{
+    display: flex;
+    flex-wrap: wrap;
+    gap: 3px;
+    padding: 1px 0;
+}
+
+/*
+    記号のボタン。押すと表示形式の入力欄へその記号が入ります（popup.js の buildSymbols()）。
+    記号（等幅）と、その記号で表した例（薄い色）を並べます。
+*/
+.symbol
+{
+    display: inline-flex;
+    align-items: baseline;
+    gap: 5px;
+    padding: 1px 7px;
+    background-color: var(--surface);
+    color: var(--fg);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-sm);
+    font: inherit;
+    font-size: 12px;
+    cursor: pointer;
+    transition: background-color 120ms ease, border-color 120ms ease;
+}
+.symbol code
+{
+    font-family: ui-monospace, monospace;
+    font-weight: 600;
+}
+.symbol span
+{
+    color: var(--muted);
+}
+.symbol:enabled:hover
+{
+    background-color: var(--surface-hover);
+    border-color: var(--muted);
+}
+.symbol:disabled
+{
+    cursor: default;
+}
+.symbol:focus-visible
 {
     outline: 2px solid var(--ui-accent);
     outline-offset: 1px;
@@ -1099,7 +1255,7 @@ body
     flex-wrap: wrap;          /* 文字幅の広い言語でも、はみ出さずに次の行へ回す */
     justify-content: flex-end;
     gap: 2px 4px;
-    padding: 0 10px 8px;
+    padding: 0 0 8px;
 }
 .doc-link
 {

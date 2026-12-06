@@ -16,7 +16,7 @@ Wideo przychodzi kawałkami, więc bufor rośnie i spada jak piła; przyspieszen
 
 Wartości domyślne są dostrojone do każdej witryny i przeglądarki. Transmisje, których nie da się przyspieszyć, np. transmisje TwitCastingu o niskim opóźnieniu (WebRTC), są pomijane, a nagrania, klipy i reklamy nigdy nie są ruszane. Premiery na YouTube są pomijane, chyba że je włączysz. Jeśli odtwarzacz Twitcha zatrzyma się z błędem w rodzaju „Error #3000”, rozszerzenie naciska własny przycisk ponownego wczytania Twitcha, więc wraca tylko obraz. W Chrome na komputerach z 6 lub więcej rdzeniami procesora sprawia, że TikTok LIVE używa standardowego silnika, dzięki czemu zmiana prędkości działa (można to wyłączyć).
 
-Niektóre witryny, np. Kick, działają dopiero za twoją zgodą: otwórz wyskakujące okienko w tej witrynie i kliknij „Włącz w tej witrynie”. Do tego czasu rozszerzenie nie ma żadnego dostępu do tej witryny.
+Niektóre witryny, np. Kick, działają dopiero za twoją zgodą: otwórz ustawienia ikoną rozszerzenia w tej witrynie i kliknij „Włącz w tej witrynie”. Do tego czasu rozszerzenie nie ma żadnego dostępu do tej witryny.
 
 ■ Co potrafi, a czego nie
 
@@ -24,9 +24,11 @@ Przeglądarka odtwarza transmisję, trzymając niewielki zapas (bufor) obrazu i 
 
 Przeglądarka może odtworzyć tylko to, co serwer już wysłał. Jeśli nic nie dociera (przeciążony serwer lub sieć albo problemy po stronie streamera), żadne rozszerzenie nie zmusi serwera do szybszego wysyłania. Prośby o nowe serwisy są zawsze mile widziane, choć niektórych serwisów może nie dać się obsłużyć.
 
-■ Zero ruchu sieciowego podczas działania
+■ Nic nie trafia do autora ani do osób trzecich
 
-Bez analityki, telemetrii, identyfikatorów i reklam, i bez połączeń z zewnętrznymi serwerami podczas oglądania. Tylko trzy uprawnienia: „storage” do ustawień, „activeTab”, by sprawdzić, czy bieżąca karta jest obsługiwana, oraz „scripting”, by zacząć działać w witrynach, na które pozwolisz. Ustawienia zostają na twoim urządzeniu. Jedyny wyjątek: przy odinstalowaniu przeglądarka otwiera opcjonalny formularz opinii, do którego nic nie jest dołączane.
+Bez analityki, telemetrii, identyfikatorów i reklam, i bez połączeń z serwerami autora ani osób trzecich. Jedyne możliwe zapytanie: na Twitchu, gdy włączysz „Pokazuj czas emisji” (domyślnie wyłączone), rozszerzenie pyta serwer samego Twitcha, kiedy zaczęła się transmisja, wysyłając tylko nazwę kanału lub numer filmu. Tylko trzy uprawnienia: „storage” do zapisu ustawień, „activeTab”, by wiedzieć, w której obsługiwanej witrynie kliknięto ikonę, oraz „scripting”, by uruchamiać się w dozwolonych witrynach. Ustawienia zostają na twoim urządzeniu. Jedyny inny wyjątek: przy odinstalowaniu przeglądarka otwiera opcjonalny formularz opinii, bez żadnych dołączonych danych.
+
+Może też pokazywać na pasku sterowania, kiedy widoczna scena została faktycznie wyemitowana, a na żywo także czas trwania, w wybranym formacie, oraz utrzymywać pasek sterowania serwisu stale pod filmem (obie funkcje domyślnie wyłączone).
 
 W zestawie także: opcjonalne plakietki na ekranie z prędkością, opóźnieniem i buforem, ustawienia w 19 językach i pomoc „?” przy każdej opcji.
 

@@ -1,0 +1,62 @@
+/* SPDX-License-Identifier: Apache-2.0 OR MIT */
+/*
+    =========================================================================
+    clock/abema.css — ABEMA の「配信当時の時刻」と再生バーの常時表示
+    =========================================================================
+    時計の要素（.slpstrm-clock）以外への指定は、clock/core.js が <html> に付ける属性があるときだけ効くように書きます。
+*/
+
+/* 配信当時の時刻 */
+.slpstrm-clock
+{
+    align-self: center;
+    color: #fff;
+    font-size: 14px;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+}
+
+/* 放送中：画面下の操作部の段の左端（右端の全画面・音量ボタンとは離します）。 */
+.com-tv-LinearFooter__controller .slpstrm-clock
+{
+    margin-inline: 24px auto;
+}
+
+/* 見逃し：再生時間の右 */
+.com-vod-VideoControlBar .slpstrm-clock
+{
+    margin-inline-start: 12px;
+}
+
+/*
+    再生バーを動画に重ねずに常に表示します。全画面表示では ABEMA 標準のまま。
+*/
+html[data-slpstrm-clock-pin]
+{
+    /* 放送中：画面下の操作部（番組名・全画面・音量など）を出したままにし、動画をその高さだけ縮めます。 */
+    .com-tv-TVScreen:not(:fullscreen, :fullscreen *)
+    {
+        .com-tv-TVScreen__footer-container
+        {
+            transform: none !important;
+            visibility: visible !important;
+        }
+
+        .com-tv-TVScreen__player video
+        {
+            height: calc(100% - 112px);
+        }
+    }
+
+    /* 見逃し：動画を再生バーの高さだけ縮め、操作していなくても再生バーを隠しません。 */
+    .com-vod-VODScreen-container:not(:fullscreen, :fullscreen *) .com-a-Video__video
+    {
+        height: calc(100% - 70px);
+    }
+
+    .com-vod-VideoControlBar:not(:fullscreen *)
+    {
+        opacity: 1 !important;
+        visibility: visible !important;
+    }
+}

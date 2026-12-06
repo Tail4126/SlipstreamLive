@@ -1,6 +1,6 @@
 # Privacy Policy / プライバシーポリシー
 
-**Last updated / 最終更新:** 2026-12-04
+**Last updated / 最終更新:** 2026-12-06
 
 > **Note on Language / 言語に関する注記**
 > このポリシーは英語で書いたものが正式版で、日本語訳は参考用です。両者の内容にズレがあった場合は英語版を優先します。
@@ -13,13 +13,13 @@
 | Question / 質問 | Answer / 回答 |
 | :--- | :--- |
 | Does it collect personal data? / 個人情報を収集しますか？ | **No / いいえ** |
-| Does it make network requests? / 外部と通信しますか？ | **No while running / 動作中は一切ありません**（§3: uninstalling opens a survey page / アンインストール時のみアンケートページが開きます） |
+| Does it make network requests? / 外部と通信しますか？ | **Only one, to Twitch itself / Twitch 自身への 1 件だけ**: when you turn on *Show broadcast time* (off by default) and open a Twitch stream, the stream's start time is requested from Twitch's own server (§3) / 「配信当時の時刻を表示する」（既定はオフ）をオンにして Twitch の配信を開いたときだけ、配信開始時刻を Twitch 自身のサーバーに問い合わせます（§3）。Nothing else while running; uninstalling opens a survey page / それ以外の通信は動作中にはなく、アンインストール時にアンケートページが開くだけです |
 | Does it use analytics or telemetry? / 解析・テレメトリはありますか？ | **No / ありません** |
 | Does it record browsing history? / 閲覧履歴を記録しますか？ | **No / いいえ** |
 | Where are settings stored? / 設定の保存先は？ | Locally, on your device only / お使いの端末内のみ |
 | Are settings synced across devices? / 端末間で同期されますか？ | **No / されません** |
 | Does it load remote code? / 外部コードを読み込みますか？ | **No / いいえ** |
-| Does the settings popup link out? / 設定画面から外部ページを開きますか？ | Only when you click a link / クリックしたときだけ |
+| Does the settings page link out? / 設定画面から外部ページを開きますか？ | Only when you click a link / クリックしたときだけ |
 | Can I delete everything? / 完全に削除できますか？ | Yes — uninstalling removes all data / はい。アンインストールで全て消えます |
 | Firefox data collection declaration / Firefox のデータ収集宣言 | `none` — nothing is collected / 収集なし |
 
@@ -31,7 +31,7 @@
 
 This policy explains what data the **Slipstream Live** browser extension (the "Extension") touches and how.
 
-The Extension runs entirely on your device. It doesn't collect, transmit, store remotely, or sell any personal data, browsing history, or activity of any kind. It never contacts an external server — the only code it runs is what's bundled inside the extension itself.
+The Extension runs on your device. It doesn't collect, store remotely, or sell any personal data, browsing history, or activity of any kind, and it never contacts a server of the developer or of any third party. The one request it can make goes to Twitch's own server, on Twitch's own pages, and only when you turn on the broadcast time (§3). The only code it runs is what's bundled inside the extension itself.
 
 ---
 
@@ -41,12 +41,12 @@ The Extension runs entirely on your device. It doesn't collect, transmit, store 
 
 | Item | Example | Why |
 | :--- | :--- | :--- |
-| Per-site settings | Playback rate, buffer thresholds, feature toggles for YouTube / Twitch / TwitCasting / TikTok / DAZN / Kick / ABEMA | So your preferences apply on each site |
-| Global settings | Master switch, badge display | So your preferences apply everywhere |
-| Popup tab state | `youtube`, `twitch`, `twitcasting`, `tiktok`, `dazn`, `kick`, or `abema` | So the popup opens on the tab you last selected when you're not on a supported site |
+| Per-site settings | Playback rate, buffer thresholds, feature toggles for YouTube / Twitch / TwitCasting / TikTok / DAZN / Kick / ABEMA / Douyin | So your preferences apply on each site |
+| Global settings | Master switch, badge display, broadcast time on/off and its display format (e.g. `[YYYY/MM/DD hh:mm:ss]`), elapsed time on/off, always-visible control bar on/off | So your preferences apply everywhere |
+| Settings tab state | `youtube`, `twitch`, `twitcasting`, `tiktok`, `dazn`, `kick`, `abema`, or `douyin` | So the settings open on the tab you last selected when you're not on a supported site |
 | Settings format version | `2` | So settings saved by an older version are converted to the current format once, after an update |
 
-The "popup tab state" is just a short label for which of the seven site tabs you last had selected in the popup. No URLs, titles, channel names, video IDs, timestamps — nothing like that. And for any site outside the supported seven, nothing is recorded at all.
+The "settings tab state" is just a short label for which of the eight site tabs you last had selected in the settings. No URLs, titles, channel names, video IDs, timestamps — nothing like that. And for any site outside the supported eight, nothing is recorded at all.
 
 #### 1.2 Only ever in memory (never saved)
 
@@ -55,8 +55,10 @@ The "popup tab state" is just a short label for which of the seven site tabs you
 | Playback position | To measure how much video is buffered ahead |
 | Buffer health | To decide whether to speed up, slow down, or leave it alone |
 | Stream latency | To show the optional latency badge |
+| Stream start time, and the broadcast time shown | To show the optional broadcast time. Read from the page itself (its structured data or the player), or on Twitch from Twitch's server (§3) |
+| Host name of the tab you clicked the toolbar icon on (e.g. `www.twitch.tv`) | So the settings open on that site's tab. Kept in session memory (`storage.session`), overwritten on the next click and cleared when the browser closes; never the full address |
 
-This exists only while the video is playing, gets used to compute a speed adjustment, and is discarded right after. None of it is ever written to disk or sent anywhere.
+This exists only while the video is playing (or, for the host name, until the browser closes), gets used for the purpose above, and is discarded right after. None of it is ever written to disk or sent anywhere.
 
 ---
 
@@ -67,11 +69,12 @@ Three permissions, plus optional site permissions that you grant yourself, per s
 | Permission | Why |
 | :--- | :--- |
 | **`storage`** | To save and load your settings via `chrome.storage.local` / `browser.storage.local`. Local rather than synced, on purpose — so your settings stay on your device. |
-| **`activeTab`** | Used only when you open the popup, to check the active tab's hostname and pick the right settings panel. The hostname itself is discarded immediately; only the site label (see §1.1) might get saved. |
-| **`scripting`** | Used only for DAZN, Kick, ABEMA, and YouTube TV, and only after you allow the site: to register the same scripts the other sites get from the manifest, and to start them on that site's pages that are already open. Nothing is registered for a site you haven't allowed. |
-| **`https://www.dazn.com/*`** (optional) | Not granted at install. Requested only when you press **Enable on this site** (or **Enable on DAZN**) in the settings popup, and only granted if you accept your browser's prompt. You can withdraw it at any time in your browser's extension settings. |
+| **`activeTab`** | Used only when you click the toolbar icon, to read the host name of the tab you clicked it on and open the settings on the right site tab. Only the host name is passed on, in session memory (§1.2); only the site label (§1.1) might get saved. |
+| **`scripting`** | Used only for DAZN, Kick, ABEMA, Douyin, and YouTube TV, and only after you allow the site: to register the same scripts the other sites get from the manifest, and to start them on that site's pages that are already open. Nothing is registered for a site you haven't allowed. |
+| **`https://www.dazn.com/*`** (optional) | Not granted at install. Requested only when you press **Enable on this site** (or **Enable on DAZN**) in the settings, and only granted if you accept your browser's prompt. You can withdraw it at any time in your browser's extension settings. |
 | **`https://kick.com/*`** and **`https://player.kick.com/*`** (optional) | The same as DAZN, for Kick: requested together only when you press **Enable on this site** (or **Enable on Kick**). `player.kick.com` is Kick's player that other websites embed. |
 | **`https://abema.tv/*`** (optional) | The same as DAZN, for ABEMA: requested only when you press **Enable on this site** (or **Enable on ABEMA**). |
+| **`https://live.douyin.com/*`** (optional) | The same as DAZN, for Douyin's live site: requested only when you press **Enable on this site** (or **Enable on Douyin**). |
 | **`https://tv.youtube.com/*`** (optional) | The same as DAZN, for YouTube TV (a U.S.-only service): requested only when you press **Enable on this site** in the YouTube tab while a YouTube TV page is open. It shares the YouTube tab's settings. |
 
 Content scripts only run on these sites — nowhere else:
@@ -85,24 +88,28 @@ https://www.tiktok.com/*
 https://www.dazn.com/*             (only after you allow it)
 https://kick.com/*                 https://player.kick.com/*   (only after you allow it)
 https://abema.tv/*                 (only after you allow it)
+https://live.douyin.com/*          (only after you allow it)
 https://tv.youtube.com/*           (only after you allow it)
 ```
 
 Live-chat frames are excluded on purpose. On these pages, the Extension only looks at the video player's buffer state and adjusts speed/volume. It doesn't touch page content, form inputs, cookies, credentials, or account info.
 
-One more thing happens on TikTok, in Chromium-based browsers only: the Extension caps the CPU core count that TikTok's pages can read (`navigator.hardwareConcurrency`) at 4. TikTok uses that number to choose how it plays LIVE video, and with fewer than 6 cores it picks the standard method whose speed can be changed. This only changes what TikTok's own pages see; nothing is read from them or sent anywhere because of it. It can be switched off with **Allow speed changes in Chrome** on the **TikTok** tab.
+When you turn on the broadcast time or the always-visible control bar (both off by default), the Extension also, on the top-level page of each site only: reads the stream's start time from the page (its structured data for search engines, the player, or the broadcast date printed on the page), inserts a small time display into the player's control bar, and changes the layout so the control bar stays visible. What it reads is used only to compute the time shown, and nothing from the page is saved or sent anywhere (the Twitch request in §3 sends only the channel name or video number from the address).
+
+One more thing happens on TikTok and Douyin, in Chromium-based browsers only: the Extension caps the CPU core count that their pages can read (`navigator.hardwareConcurrency`) at 4. Both sites use that number to choose how they play live video, and with fewer than 6 cores they pick the standard method whose speed can be changed. This only changes what those sites' own pages see; nothing is read from them or sent anywhere because of it. It can be switched off with **Allow speed changes in Chrome** on the **TikTok** and **Douyin** tabs.
 
 ---
 
 ### 3. External communication and tracking
 
-* **No network requests** — not to a developer server, an analytics provider, an ad network, a CDN, anything.
+* **One request, to Twitch itself, only when you ask for it** — when **Show broadcast time** is on (it's off by default) and you open a live stream or an archive on Twitch, the Extension asks Twitch's own server (`https://gql.twitch.tv/gql`, the same public API Twitch's website uses, with Twitch's own public client ID) when that stream started. It sends only the channel name or video number taken from the page's address, without cookies or any other credentials, at most once per page (and again after 30 seconds if the stream hasn't started or the request failed). The answer (the start time) is kept in memory only. Twitch's own privacy policy applies to that request, as it does to the rest of the page you're on.
+* **No other network requests** — not to a developer server, an analytics provider, an ad network, a CDN, anything. On every other site, the broadcast time uses only what's already in the page.
 * **No remote code** — everything that runs ships inside the package. Nothing gets downloaded or evaluated at runtime.
 * **No tracking** — no analytics, no telemetry, no unique IDs, no fingerprinting, no tracking cookies, no ads.
 
-#### Links in the settings popup
+#### Links in the settings page
 
-The popup holds two links to the project's documentation site on GitHub Pages: the extension icon opens the home page, and the link in the bottom-right corner opens the user manual. Both open in a new tab.
+The settings page holds two links to the project's documentation site on GitHub Pages: the extension icon opens the home page, and the link in the bottom-right corner opens the user manual. Both open in a new tab.
 
 Nothing is loaded until you click one. Clicking one is an ordinary navigation your browser performs, exactly as if you had typed the address in yourself — the Extension attaches no identifier, no settings, and nothing about what you were watching. Once a page from `github.io` is open, GitHub's own privacy policy applies to it, as it would for any other site you visit.
 
@@ -116,9 +123,9 @@ Opening it is an ordinary navigation, exactly as if you had typed the address in
 
 ### 4. Third parties
 
-There's nothing to share, sell, or hand over, because nothing is collected or transmitted in the first place — including in a business transfer scenario.
+There's nothing to share, sell, or hand over, because nothing is collected in the first place — including in a business transfer scenario. The only thing ever transmitted is the Twitch request in §3, and it goes to Twitch itself, not to the developer or anyone else.
 
-The Extension also isn't acting as a data processor for YouTube, Twitch, TwitCasting, TikTok, DAZN, Kick, or ABEMA. Using those sites is still governed by their own privacy policies.
+The Extension also isn't acting as a data processor for YouTube, Twitch, TwitCasting, TikTok, DAZN, Kick, ABEMA, or Douyin. Using those sites is still governed by their own privacy policies.
 
 ---
 
@@ -126,7 +133,7 @@ The Extension also isn't acting as a data processor for YouTube, Twitch, TwitCas
 
 Settings stay on your device until you remove them. You can:
 
-* hit **Reset** in the settings popup to restore defaults, or
+* hit **Reset** in the settings to restore defaults, or
 * uninstall the Extension, which wipes its local storage along with it (this is also when the survey page above opens).
 
 Since no copy exists anywhere else, there's no separate deletion request to make.
@@ -160,7 +167,7 @@ For how the Extension actually works, see the [user manual](https://tail4126.git
 
 このポリシーでは、ブラウザ拡張機能「**Slipstream Live**」（以下「本拡張機能」）がどんなデータを扱うのか、扱わないのかを説明します。
 
-本拡張機能は端末内だけで完結して動きます。個人情報や閲覧履歴、利用状況を収集・送信・外部保存・販売することは一切ありません。外部サーバーとの通信も一切なく、実行されるのは拡張機能に同梱されたコードだけです。
+本拡張機能は端末内で動きます。個人情報や閲覧履歴、利用状況を収集・外部保存・販売することは一切なく、開発者や第三者のサーバーと通信することもありません。行いうる通信は、配信当時の時刻をオンにしたときに、Twitch のページから Twitch 自身のサーバーへ送る問い合わせ 1 種類だけです（§3）。実行されるのは拡張機能に同梱されたコードだけです。
 
 ---
 
@@ -170,12 +177,12 @@ For how the Extension actually works, see the [user manual](https://tail4126.git
 
 | 内容 | 例 | 理由 |
 | :--- | :--- | :--- |
-| サイト別設定 | YouTube / Twitch / ツイキャス / TikTok / DAZN / Kick / ABEMA ごとの再生速度、しきい値、機能のオン・オフ | 各サイトで設定を反映させるため |
-| 全体設定 | マスタースイッチ、バッジ表示 | どのサイトでも設定を反映させるため |
-| ポップアップのタブ状態 | `youtube` / `twitch` / `twitcasting` / `tiktok` / `dazn` / `kick` / `abema` | 対応サイト以外を開いているときに、最後に選択していたタブで設定画面を開くため |
+| サイト別設定 | YouTube / Twitch / ツイキャス / TikTok / DAZN / Kick / ABEMA / 抖音 ごとの再生速度、しきい値、機能のオン・オフ | 各サイトで設定を反映させるため |
+| 全体設定 | マスタースイッチ、バッジ表示、配信当時の時刻のオン・オフと表示形式（例: `[YYYY/MM/DD hh:mm:ss]`）、経過時間のオン・オフ、再生バーの常時表示のオン・オフ | どのサイトでも設定を反映させるため |
+| 設定画面のタブ状態 | `youtube` / `twitch` / `twitcasting` / `tiktok` / `dazn` / `kick` / `abema` / `douyin` | 対応サイト以外を開いているときに、最後に選択していたタブで設定画面を開くため |
 | 設定の形式の版 | `2` | 古い版で保存された設定を、更新後に 1 度だけ今の形式へ書き換えるため |
 
-「ポップアップのタブ状態」は、設定画面で対応7サイトのうちどのタブを最後に選択していたかを示す短いラベルにすぎません。URL、タイトル、チャンネル名、動画ID、日時などは一切記録しません。対応サイト以外については何も記録しません。
+「設定画面のタブ状態」は、設定画面で対応8サイトのうちどのタブを最後に選択していたかを示す短いラベルにすぎません。URL、タイトル、チャンネル名、動画ID、日時などは一切記録しません。対応サイト以外については何も記録しません。
 
 #### 1.2 メモリ上だけで扱うもの（保存しない）
 
@@ -184,8 +191,10 @@ For how the Extension actually works, see the [user manual](https://tail4126.git
 | 再生位置 | バッファの先読み量を測るため |
 | バッファ残量 | 加速・減速・そのままにするかを判断するため |
 | 配信の遅延 | 任意機能である遅延バッジの表示のため |
+| 配信開始時刻と、表示する配信当時の時刻 | 任意機能である配信当時の時刻の表示のため。ページ自身（検索エンジン向けの構造化データやプレイヤー）から読みます。Twitch だけは Twitch のサーバーに問い合わせます（§3） |
+| ツールバーのアイコンを押したときのタブのホスト名（例: `www.twitch.tv`） | 設定画面をそのサイトのタブで開くため。セッション用のメモリ上の領域（`storage.session`）に置き、次に押したときに上書きされ、ブラウザを閉じると消えます。アドレス全体は扱いません |
 
-これらは再生中だけメモリ上に存在し、速度計算に使われた直後に破棄されます。保存も送信もされません。
+これらは再生中（ホスト名はブラウザを閉じるまで）だけメモリ上に存在し、上の目的に使われた直後に破棄されます。保存も送信もされません。
 
 ---
 
@@ -196,11 +205,12 @@ For how the Extension actually works, see the [user manual](https://tail4126.git
 | 権限 | 理由 |
 | :--- | :--- |
 | **`storage`** | 設定を `chrome.storage.local` / `browser.storage.local` に保存・読み込みするため。設定を端末外に出さないよう、あえて同期ストレージではなくローカルストレージを使っています。 |
-| **`activeTab`** | ポップアップを開いた瞬間だけ使い、アクティブなタブのホスト名を見て該当する設定パネルを選びます。ホスト名自体はすぐ破棄され、保存されうるのはサイトラベル（§1.1参照）だけです。 |
-| **`scripting`** | DAZN・Kick・ABEMA・YouTube TV のためだけに、そのサイトが許可された後でだけ使います。ほかのサイトでマニフェストから読み込んでいるのと同じスクリプトを登録し、すでに開いているそのサイトのページでも動かし始めるためです。許可していないサイトには何も登録しません。 |
+| **`activeTab`** | ツールバーのアイコンを押した瞬間だけ使い、押したときのタブのホスト名を読んで、設定画面を該当するサイトのタブで開きます。渡すのはホスト名だけで、置き場所はセッション用のメモリ上の領域です（§1.2）。保存されうるのはサイトラベル（§1.1参照）だけです。 |
+| **`scripting`** | DAZN・Kick・ABEMA・抖音・YouTube TV のためだけに、そのサイトが許可された後でだけ使います。ほかのサイトでマニフェストから読み込んでいるのと同じスクリプトを登録し、すでに開いているそのサイトのページでも動かし始めるためです。許可していないサイトには何も登録しません。 |
 | **`https://www.dazn.com/*`**（任意） | インストール時には付与されません。設定画面の **「このサイトで有効にする」**（または「DAZN で有効にする」）を押したときだけ要求し、ブラウザの確認で許可したときだけ付与されます。ブラウザの拡張機能の管理画面からいつでも取り消せます。 |
 | **`https://kick.com/*`** と **`https://player.kick.com/*`**（任意） | Kick について DAZN と同じ扱いです。**「このサイトで有効にする」**（または「Kick で有効にする」）を押したときだけ、2 つをまとめて要求します。`player.kick.com` は、他のサイトに埋め込まれる Kick のプレーヤーです。 |
 | **`https://abema.tv/*`**（任意） | ABEMA について DAZN と同じ扱いです。**「このサイトで有効にする」**（または「ABEMA で有効にする」）を押したときだけ要求します。 |
+| **`https://live.douyin.com/*`**（任意） | 抖音の直播のサイトについて DAZN と同じ扱いです。**「このサイトで有効にする」**（または「Douyin で有効にする」）を押したときだけ要求します。 |
 | **`https://tv.youtube.com/*`**（任意） | YouTube TV（米国内向けのサービス）について DAZN と同じ扱いです。YouTube TV のページを開いた状態で、YouTube タブの**「このサイトで有効にする」**を押したときだけ要求します。設定は YouTube タブと共通です。 |
 
 コンテンツスクリプトが動くのは以下のサイトだけです。
@@ -214,18 +224,22 @@ https://www.tiktok.com/*
 https://www.dazn.com/*             （許可した場合のみ）
 https://kick.com/*                 https://player.kick.com/*   （許可した場合のみ）
 https://abema.tv/*                 （許可した場合のみ）
+https://live.douyin.com/*          （許可した場合のみ）
 https://tv.youtube.com/*           （許可した場合のみ）
 ```
 
 ライブチャットのフレームはあえて対象外にしています。これらのページで行うのは、プレイヤーのバッファ状態を見て速度・音量を調整することだけです。ページ内容やフォーム入力、Cookie、認証情報、アカウント情報には触れません。
 
-TikTok では、Chromium 系ブラウザの場合に限り、もう 1 つだけ行うことがあります。TikTok のページから読める CPU のコア数（`navigator.hardwareConcurrency`）を最大 4 にすることです。TikTok はこの数で LIVE の再生方式を選んでおり、6 コア未満なら速度を変えられる標準の方式を選びます。変わるのは TikTok のページから見える値だけで、これによってページから何かを読み取ったり、どこかへ送ったりすることはありません。**TikTok** タブの **「Chrome での速度変更を有効にする」** でオフにできます。
+配信当時の時刻か、再生バーの常時表示をオンにしたとき（どちらも既定はオフ）は、各サイトのいちばん外側のページでだけ、次のことも行います。配信開始時刻をページから読む（検索エンジン向けの構造化データ、プレイヤー、ページに書かれた放送日時）、プレイヤーの再生バーに小さな時刻の表示を入れる、再生バーが隠れないようにレイアウトを変える。読んだ内容は表示する時刻の計算にだけ使い、ページから読んだものを保存したり送ったりはしません（§3 の Twitch への問い合わせで送るのは、アドレスにあるチャンネル名か動画の番号だけです）。
+
+TikTok と抖音では、Chromium 系ブラウザの場合に限り、もう 1 つだけ行うことがあります。それぞれのページから読める CPU のコア数（`navigator.hardwareConcurrency`）を最大 4 にすることです。どちらのサイトもこの数でライブの再生方式を選んでおり、6 コア未満なら速度を変えられる標準の方式を選びます。変わるのはそのサイトのページから見える値だけで、これによってページから何かを読み取ったり、どこかへ送ったりすることはありません。**TikTok** タブと **Douyin** タブの **「Chrome での速度変更を有効にする」** でオフにできます。
 
 ---
 
 ### 3. 外部通信・トラッキング
 
-* **通信なし** — 開発者のサーバーにも、解析サービスにも、広告ネットワークにも、CDNにも、どこにも接続しません。
+* **Twitch 自身への問い合わせ 1 種類だけ（オンにしたときだけ）** — **「配信当時の時刻を表示する」**（既定はオフ）がオンのときに Twitch のライブかアーカイブを開くと、その配信が始まった時刻を Twitch 自身のサーバー（`https://gql.twitch.tv/gql`。Twitch の Web サイトが使っているのと同じ公開の API で、Twitch 自身の公開の Client-ID を使います）に問い合わせます。送るのはページのアドレスにあるチャンネル名か動画の番号だけで、Cookie などの認証情報は付けません。問い合わせはページごとに 1 回までです（配信がまだ始まっていない・失敗したときは 30 秒後にもう 1 回）。答え（開始時刻）はメモリ上にだけ置きます。この問い合わせには、開いているページと同じく Twitch のプライバシーポリシーが適用されます。
+* **それ以外の通信なし** — 開発者のサーバーにも、解析サービスにも、広告ネットワークにも、CDNにも、どこにも接続しません。ほかのサイトの配信当時の時刻は、ページの中にある情報だけを使います。
 * **外部コードなし** — 動くコードは全部パッケージ内にあります。実行時に何かをダウンロードしたり評価したりはしません。
 * **トラッキングなし** — 解析、テレメトリ、識別子、フィンガープリンティング、トラッキングCookie、広告、どれも使いません。
 
@@ -245,9 +259,9 @@ TikTok では、Chromium 系ブラウザの場合に限り、もう 1 つだけ�
 
 ### 4. 第三者への提供
 
-そもそも何も収集・送信していないので、渡せるものがありません。事業譲渡があった場合も同じです。
+そもそも何も収集していないので、渡せるものがありません。事業譲渡があった場合も同じです。送信するのは §3 の Twitch への問い合わせだけで、送り先は Twitch 自身です。開発者や他の誰かには送りません。
 
-また本拡張機能はYouTube・Twitch・ツイキャス・TikTok・DAZN・Kick・ABEMAの処理者として動くものでもありません。これらのサービスの利用には、それぞれのプライバシーポリシーが適用されます。
+また本拡張機能はYouTube・Twitch・ツイキャス・TikTok・DAZN・Kick・ABEMA・抖音の処理者として動くものでもありません。これらのサービスの利用には、それぞれのプライバシーポリシーが適用されます。
 
 ---
 

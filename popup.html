@@ -5,6 +5,12 @@
     popup.html — ツールバーのアイコンを押すと開く「設定画面」の骨組み
     =========================================================================
 
+    ■ ポップアップではなくタブで開く（1.13.0 から）
+        配信当時の時刻の設定が加わって画面が大きくなったため、ツールバーのアイコンを押すと
+        この画面を新しいタブで開きます（background.js の openSettings()）。ブラウザの拡張機能の
+        管理画面の「オプション」からも、同じくタブで開きます。ファイル名は、取扱説明書などに書いた
+        popup.html?locale=xx の確認方法を変えないよう、そのままにしています。
+
     ■ このファイルは何をするもの？
         設定画面に並ぶ項目の「並び順と構造」だけを書いたファイルです。
         表示される文字（ラベルや説明文）はここには一切書かれておらず、
@@ -29,14 +35,15 @@
         data-not    … ここに挙げた設定が 1 つでも ON なら、その行を操作不可にする
         data-reset  … 押すとその範囲の設定を初期化するボタン（'site' / 'common'）
         data-site   … そのサイトのタブが選ばれているときだけ表示する要素
+        data-preview … 指定した設定（表示形式）で整えた日時の表示先
 
     ■ 画面の構造
         ヘッダー（ロゴ＋全体の ON/OFF）
         └ #scopes
-            ├ #site   … サイト別設定（YouTube / Twitch / TwitCasting / TikTok / DAZN / Kick / ABEMA のタブで切り替え）
-            │           DAZN・Kick・ABEMA のタブでは、まだ許可していなければ先頭に「このサイトで有効にする」の案内（#grant）が出る
+            ├ #site   … サイト別設定（YouTube / Twitch / TwitCasting / TikTok / DAZN / Kick / ABEMA / Douyin のタブで切り替え）
+            │           DAZN・Kick・ABEMA・Douyin のタブでは、まだ許可していなければ先頭に「このサイトで有効にする」の案内（#grant）が出る
             │           YouTube タブでも、YouTube TV（tv.youtube.com）のページで開いたときだけ同じ案内が出る
-            └ #common … 全サイト共通設定（画面上のバッジ表示）
+            └ #common … 全サイト共通設定（画面上のバッジ表示・配信当時の時刻・再生バーの常時表示）
         フッター（はじめにガイド・取扱説明書・変更履歴へのリンク）
 -->
 <html>
@@ -48,7 +55,8 @@
         読み込む順番に意味があります。
             1. shared/schema.js … 設定の設計図をグローバルの一時変数へ置く
             2. common.js        … それを受け取り、道具箱 SLPSTRM を組み立てる
-            3. popup.js         … 道具箱を使って画面を動かす
+            3. clock/core.js    … 配信当時の時刻の書式化（表示形式のプレビューに使う）
+            4. popup.js         … 道具箱を使って画面を動かす
 
         defer は「HTML を全部読み終えてから、書いた順に実行する」指定です。
         これがないと、popup.js が実行された時点でまだ <body> の要素が存在せず、
@@ -56,6 +64,7 @@
     -->
     <script src="shared/schema.js" defer></script>
     <script src="common.js" defer></script>
+    <script src="clock/core.js" defer></script>
     <script src="popup.js" defer></script>
 
     <!-- popup.js の translate() が、選択中の言語のタイトルへ置き換えます。 -->
@@ -303,6 +312,20 @@
                         <input class="switch" type="checkbox" data-key="forceMse" />
                     </label>
                 </div>
+
+                <!--
+                    抖音（Douyin）でしか意味を持たない設定のまとまり。
+                    TikTok と同じく、Chrome の抖音の直播は速度を変えられない方式で再生されるため、
+                    速度を変えられる方式を選ばせるかどうかを切り替えます（shared/util.js の steerCores() を参照）。
+                    設定キーは TikTok と同じ forceMse で、説明だけ抖音用の文言（forceMseDesc_douyin）を使います。
+                -->
+                <div class="group" data-site="douyin">
+                    <label class="row" data-needs="enabled">
+                        <span data-msg="forceMse"></span>
+                        <button class="help-icon" type="button" data-help="forceMseDesc_douyin">?</button>
+                        <input class="switch" type="checkbox" data-key="forceMse" />
+                    </label>
+                </div>
             </div>
 
             <!--
@@ -345,6 +368,62 @@
                         <span data-msg="showHealth"></span>
                         <button class="help-icon" type="button" data-help="showHealthDesc">?</button>
                         <input class="switch" type="checkbox" data-key="showHealth" />
+                    </label>
+                </div>
+
+                <!--
+                    配信当時の時刻（1.13.0 で OnAir Clock から移植。仕組みは clock/core.js）。
+                    速度の制御とは別の機能なので、data-needs に enabled（再生速度を変更する）は入れません。
+                -->
+                <div class="group">
+                    <label class="row head">
+                        <span data-msg="clock"></span>
+                        <button class="help-icon" type="button" data-help="clockDesc">?</button>
+                        <input class="switch" type="checkbox" data-key="clock" />
+                    </label>
+
+                    <!--
+                        表示形式（文字列）。class="text" の入力欄は、popup.js の wireText() が
+                        打ち終わるのを待ってから保存し、下のプレビューをその場で書き換えます。
+                        最大の文字数は schema.js の text から popup.js が設定します。
+                        dir="ltr" は、右から左へ書く言語の画面でも、記号や日時の並びを入れ替えずに見せるための指定です
+                        （"[YYYY/MM/DD hh:mm:ss]" の括弧や数字が、文字の向きの規則で並べ替えられてしまうため）。下のプレビューも同じです。
+                    -->
+                    <label class="row" data-needs="clock">
+                        <span data-msg="clockFormat"></span>
+                        <button class="help-icon" type="button" data-help="clockFormatDesc">?</button>
+                        <input class="text" type="text" data-key="clockFormat" dir="ltr"
+                            autocomplete="off" autocapitalize="none" spellcheck="false" />
+                    </label>
+
+                    <!--
+                        表示例と、使える記号の一覧。行（.row）ではないので、class="dependent" を付けて
+                        data-needs による有効・無効の切り替えだけを受けます。
+                        記号のボタン（#clock-symbols の中身）は popup.js の buildSymbols() が作り、
+                        押すと表示形式の入力欄のカーソルの位置へその記号を入れます。
+                    -->
+                    <div class="dependent clock-format" data-needs="clock">
+                        <p class="clock-preview">
+                            <span data-msg="clockPreview"></span>
+                            <output data-preview="clockFormat" dir="ltr"></output>
+                        </p>
+                        <p class="clock-symbols-title" data-msg="clockSymbols"></p>
+                        <div id="clock-symbols" class="clock-symbols"></div>
+                    </div>
+
+                    <label class="row" data-needs="clock">
+                        <span data-msg="clockElapsed"></span>
+                        <button class="help-icon" type="button" data-help="clockElapsedDesc">?</button>
+                        <input class="switch" type="checkbox" data-key="clockElapsed" />
+                    </label>
+                </div>
+
+                <!-- 各サイト標準の再生バーを、動画に重ねずに常に表示する（時刻の表示とは別に使えます）。 -->
+                <div class="group">
+                    <label class="row">
+                        <span data-msg="pinControls"></span>
+                        <button class="help-icon" type="button" data-help="pinControlsDesc">?</button>
+                        <input class="switch" type="checkbox" data-key="pinControls" />
                     </label>
                 </div>
             </div>

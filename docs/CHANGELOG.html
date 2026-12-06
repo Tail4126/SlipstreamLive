@@ -46,13 +46,24 @@
         <h1>Changelog</h1>
         <p class="lede">Only the changes that matter when you use it, version by version. The detailed developer log is in <a href="https://github.com/Tail4126/SlipstreamLive/blob/main/CHANGELOG.md" target="_blank" rel="noopener">CHANGELOG.md on GitHub</a> (Japanese).</p>
         <div class="page-meta">
-            <span>Latest version 1.12.0</span>
+            <span>Latest version 1.13.0</span>
         </div>
         <div class="note">
             <p><strong>After an update, reload any stream page you have open.</strong> Right after an update, control stops in tabs that were already open. Reloading starts the new version.</p>
         </div>
     </div>
 
+
+    <section class="doc-section" id="v1-13-0">
+        <h2>1.13.0 <span class="num">2026-12-06</span></h2>
+        <ul>
+            <li><strong>The control bar can now show the broadcast time</strong> (merged from OnAir Clock; off by default). Turn on <span class="ui">Show broadcast time</span> under <span class="ui">All sites</span> to see when the scene on screen actually aired, plus the elapsed time during live streams. The display format can be changed freely with symbols. On Twitch, and only then, the start time is requested from Twitch's own server.</li>
+            <li>Added <span class="ui">Always show the control bar below the video</span> (off by default), which keeps each site's own control bar visible instead of hiding it over the picture.</li>
+            <li><strong>The settings now open in a new tab instead of a popup.</strong> The tab for the site you were on when you clicked the icon is selected.</li>
+            <li><strong>Douyin (抖音, China's TikTok) live streams are now supported</strong> on its live site (<code>live.douyin.com</code>). Open the settings on a Douyin page and press <span class="ui">Enable on this site</span> in the <span class="ui">Douyin</span> tab (<span class="ui">抖音</span> when the browser is set to Chinese) to start. As with TikTok, <span class="ui">Allow speed changes in Chrome</span> (on by default) lets the speed be changed in Chrome too.</li>
+            <li>The control bar reads, from left to right: elapsed time, broadcast time, playback speed, delay, and buffer (on sites where the time and the badges share a spot). TikTok LIVE and Douyin now show the elapsed time too.</li>
+        </ul>
+    </section>
 
     <section class="doc-section" id="v1-12-0">
         <h2>1.12.0 <span class="num">2026-12-04</span></h2>

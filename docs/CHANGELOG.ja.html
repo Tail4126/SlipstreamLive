@@ -46,13 +46,24 @@
         <h1>変更履歴</h1>
         <p class="lede">使う人に関係のある変更だけを、バージョンごとに短くまとめています。開発者向けの細かい記録は <a href="https://github.com/Tail4126/SlipstreamLive/blob/main/CHANGELOG.md" target="_blank" rel="noopener">GitHub の CHANGELOG.md</a> にあります。</p>
         <div class="page-meta">
-            <span>最新バージョン 1.12.0</span>
+            <span>最新バージョン 1.13.0</span>
         </div>
         <div class="note">
             <p><strong>更新したら、開いている配信のページを再読み込みしてください。</strong>更新の直後は、すでに開いていたタブでの制御が止まります。再読み込みすると、新しいバージョンで動き始めます。</p>
         </div>
     </div>
 
+
+    <section class="doc-section" id="v1-13-0">
+        <h2>1.13.0 <span class="num">2026-12-06</span></h2>
+        <ul>
+            <li><strong>再生バーに「配信当時の時刻」を表示できるようになりました</strong>（OnAir Clock の機能を取り込みました。既定はオフ）。設定画面の<span class="ui">「全サイト共通」</span>で<span class="ui">「配信当時の時刻を表示する」</span>をオンにすると、いま映っている場面が実際に配信された日時と、ライブ中は経過時間が出ます。表示形式は記号で自由に変えられます。Twitch では、このときだけ配信開始時刻を Twitch 自身のサーバーに問い合わせます。</li>
+            <li><span class="ui">「再生バーを動画の下に常に表示する」</span>を加えました（既定はオフ）。各サイト標準の再生バーを、動画に重ねずに出しっぱなしにします。</li>
+            <li><strong>設定画面は、ポップアップではなく新しいタブで開くようになりました。</strong>アイコンを押したときに見ていたサイトのタブが選ばれます。</li>
+            <li><strong>抖音（Douyin。中国版の TikTok）の直播に対応しました。</strong>対象は直播のサイト（<code>live.douyin.com</code>）の直播間です。抖音のページで設定画面を開き、<span class="ui">Douyin</span>（中国語の環境では<span class="ui">抖音</span>）タブの<span class="ui">「このサイトで有効にする」</span>を押して許可すると動き始めます。Chrome でも速度を変えられるよう、TikTok と同じ<span class="ui">「Chrome での速度変更を有効にする」</span>（既定はオン）があります。</li>
+            <li>再生バーの並びは、左から配信経過時間・配信当時の時刻・再生速度・遅延・バッファ残量です（時刻とバッジが同じ場所に出るサイト）。TikTok LIVE と抖音でも配信経過時間を表示します。</li>
+        </ul>
+    </section>
 
     <section class="doc-section" id="v1-12-0">
         <h2>1.12.0 <span class="num">2026-12-04</span></h2>

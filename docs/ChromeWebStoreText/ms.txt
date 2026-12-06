@@ -16,7 +16,7 @@ Video tiba secara berketul, jadi penimbal naik turun seperti gigi gergaji; mempe
 
 Nilai lalai ditala mengikut tapak dan pelayar. Siaran yang tidak boleh dipercepat, seperti siaran kependaman rendah (WebRTC) TwitCasting, dilangkau, dan VOD, klip serta iklan tidak pernah disentuh. Tayangan perdana YouTube juga dibiarkan kecuali anda menghidupkannya. Jika pemain Twitch terhenti dengan ralat seperti “Error #3000”, ia menekan butang muat semula Twitch sendiri supaya hanya video yang kembali. Dalam Chrome pada komputer dengan 6 teras CPU atau lebih, ia membuat TikTok LIVE menggunakan enjin standardnya supaya perubahan kelajuan berfungsi (boleh dimatikan).
 
-Sesetengah tapak, seperti Kick, hanya berfungsi dengan kebenaran anda: buka tetingkap timbul di tapak itu dan tekan “Dayakan di tapak ini”. Sebelum itu, Slipstream Live langsung tiada akses ke tapak tersebut.
+Sesetengah tapak, seperti Kick, hanya berfungsi dengan kebenaran anda: buka tetapan melalui ikon sambungan di tapak itu dan tekan “Dayakan di tapak ini”. Sebelum itu, Slipstream Live langsung tiada akses ke tapak tersebut.
 
 ■ Apa yang boleh dan tidak boleh dilakukan
 
@@ -24,9 +24,11 @@ Pelayar memainkan siaran sambil menyimpan sedikit simpanan (penimbal) video dan 
 
 Pelayar hanya boleh memainkan apa yang sudah dihantar oleh pelayan. Jika tiada data yang tiba (pelayan atau rangkaian sesak, atau ada masalah di pihak penstrim), tiada sambungan yang boleh membuat pelayan menghantar lebih cepat. Permintaan laman baharu sentiasa dialu-alukan, tetapi sesetengah laman mungkin tidak dapat disokong.
 
-■ Tiada aktiviti rangkaian semasa berjalan
+■ Tiada apa-apa dihantar kepada pembangun atau pihak ketiga
 
-Tiada analitik, telemetri, pengecam atau iklan, dan tiada sambungan ke pelayan luar semasa anda menonton. Hanya tiga kebenaran: “storage” untuk tetapan anda, “activeTab” untuk menyemak sama ada tab semasa disokong, dan “scripting” untuk mula berfungsi di tapak yang anda benarkan. Tetapan kekal pada peranti anda. Satu-satunya pengecualian: apabila dinyahpasang, pelayar membuka borang maklum balas pilihan tanpa sebarang data dilampirkan.
+Tiada analitik, telemetri, pengecam atau iklan, dan tidak pernah bersambung ke pelayan pembangun atau pihak ketiga. Satu-satunya permintaan yang mungkin: di Twitch, apabila "Tunjukkan waktu siaran" dihidupkan (dimatikan secara lalai), sambungan ini bertanya kepada pelayan Twitch sendiri bila siaran bermula, dengan menghantar nama saluran atau nombor video sahaja. Hanya tiga kebenaran: "storage" untuk tetapan anda, "activeTab" untuk mengetahui tapak disokong tempat anda mengklik ikon, dan "scripting" untuk mula berfungsi di tapak yang anda benarkan. Tetapan kekal dalam peranti anda. Satu-satunya pengecualian lain: apabila dinyahpasang, pelayar membuka borang maklum balas pilihan, tanpa sebarang data dilampirkan.
+
+Ia juga boleh menunjukkan pada bar kawalan bila adegan di skrin benar-benar disiarkan, serta tempoh semasa siaran langsung, dalam format pilihan anda, dan mengekalkan bar kawalan tapak sentiasa kelihatan di bawah video (kedua-duanya dimatikan secara lalai).
 
 Turut disertakan: lencana pilihan pada skrin untuk kelajuan, kelewatan dan penimbal, tetapan dalam 19 bahasa, dan bantuan “?” pada setiap tetapan.
 

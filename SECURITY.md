@@ -43,7 +43,7 @@ Haven't heard anything after two weeks? Feel free to nudge the advisory thread.
 * A page script sneaking out-of-range values through the `data-` attribute into the control loop.
 * Anything that makes the extension send network requests, load remote code, or transmit user data — [PRIVACY.md](PRIVACY.md) says it never does any of that.
 * A page reading or changing the extension's stored settings without the user doing anything.
-* Anything in `docs/` that could be turned against a reader — an injected script on the published pages, or a link in the settings popup or the manual that leads somewhere other than where it says.
+* Anything in `docs/` that could be turned against a reader — an injected script on the published pages, or a link in the settings page or the manual that leads somewhere other than where it says.
 
 **Out of scope**
 
