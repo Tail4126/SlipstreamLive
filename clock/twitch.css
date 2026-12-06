@@ -1,0 +1,51 @@
+/* SPDX-License-Identifier: Apache-2.0 OR MIT */
+/*
+    =========================================================================
+    clock/twitch.css — Twitch の「配信当時の時刻」と再生バーの常時表示
+    =========================================================================
+    時計の要素（.slpstrm-clock）以外への指定は、clock/core.js が <html> に付ける属性があるときだけ効くように書きます。
+*/
+
+/* 配信経過時間と配信当時の時刻（再生バーの左側） */
+.slpstrm-clock
+{
+    margin-inline-start: 10px;
+    color: #fff;
+    font-size: 13px;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+}
+
+/*
+    再生バーを動画に重ねずに常に表示します。プレイヤーの大きさは Twitch が決めるので、
+    動画を再生バーの高さだけ縮めて、空いた下端に再生バーを置きます。
+    全画面表示（#root が全画面になる）とミニプレイヤーでは Twitch 標準のまま。
+*/
+html[data-slpstrm-clock-pin] #root:not(:fullscreen) .persistent-player:not(.persistent-player__border--mini) .video-player
+{
+    /* 再生バーの高さ。ライブはボタンの段だけ、アーカイブはシークバーの段もあります。 */
+    --slpstrm-controls-height: 40px;
+
+    &:has([data-a-target="player-seekbar"])
+    {
+        --slpstrm-controls-height: 80px;
+    }
+
+    /* 動画を描く要素（Twitch が大きさを指定しているもの） */
+    :is(video, canvas, .video-render-surface)
+    {
+        height: calc(100% - var(--slpstrm-controls-height));
+    }
+
+    /* 操作していなくても再生バーを透明にしません。 */
+    div:has(> [data-a-target="player-controls"])
+    {
+        opacity: 1 !important;
+    }
+
+    /* 動画に重なっていたときの上側の余白をなくします。 */
+    [data-a-target="player-controls"]
+    {
+        padding-top: 0;
+    }
+}

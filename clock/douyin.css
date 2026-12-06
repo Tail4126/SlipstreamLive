@@ -1,0 +1,40 @@
+/* SPDX-License-Identifier: Apache-2.0 OR MIT */
+/*
+    =========================================================================
+    clock/douyin.css — 抖音（Douyin）の「配信当時の時刻」と再生バーの常時表示
+    =========================================================================
+    時計の要素（.slpstrm-clock）以外への指定は、clock/core.js が <html> に付ける属性があるときだけ効くように書きます。
+*/
+
+/* 配信当時の時刻（再生バーの左側、再生・再読み込みボタンの右） */
+.slpstrm-clock
+{
+    align-self: center;
+    margin-inline-start: 8px;
+    color: #fff;
+    font-size: 14px;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+}
+
+/*
+    再生バーを動画に重ねずに常に表示します。全画面表示では抖音標準のまま。
+    抖音は操作していない間、プレーヤーに douyin-player-inactive を付け、コントロールバー（高さ 48px）を
+    bottom: -220px へずらして隠します（2026 年 12 月 6 日に確認）。この指定は抖音自身の指定より詳細度が高くないと
+    負けるため、:not(#slpstrm-none)（どの要素にも無い ID）で詳細度だけを上げています。
+    動画はコントロールバーの高さだけ縮め、空いた下端にコントロールバーを置きます。
+    対象は live.douyin.com の直播間で映っているプレーヤー（LivePlayer_LivingPlayer）だけです。トップページの大きなプレビュー
+    （LivePlayer_LiveBigCardPlayer）も .douyin-player なので、これで除きます。
+*/
+html[data-slpstrm-clock-pin] .douyin-player.LivePlayer_LivingPlayer:not(:fullscreen, :fullscreen *)
+{
+    .douyin-player-controls:not(#slpstrm-none)
+    {
+        bottom: 0 !important;
+    }
+
+    video
+    {
+        height: calc(100% - 48px) !important;
+    }
+}

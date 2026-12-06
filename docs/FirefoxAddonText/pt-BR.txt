@@ -2,7 +2,7 @@ Detecta a latência no YouTube, Twitch, TwitCasting, TikTok, Kick e mais, e ajus
 
 Toda transmissão ao vivo chega alguns segundos atrasada, e cada falha na conexão aumenta o atraso. Para alcançar na mão a 1,25x, você precisa vigiar o buffer — se esquecer de desacelerar, o vídeo trava.
 
-O Slipstream Live faz essa vigilância por você, cerca de 50 vezes por segundo. Funciona com YouTube Live, Twitch, TwitCasting, TikTok LIVE, DAZN, Kick e ABEMA. É só instalar.
+O Slipstream Live faz essa vigilância por você, cerca de 50 vezes por segundo. Funciona com YouTube Live, Twitch, TwitCasting, TikTok LIVE, DAZN, Kick, ABEMA e Douyin. É só instalar.
 
 ■ Nunca trava, nunca exagera
 
@@ -16,7 +16,7 @@ O vídeo chega em blocos, então o buffer sobe e desce como um dente de serra; a
 
 Os valores padrão são ajustados por site e por navegador. Transmissões que não podem ser aceleradas, como as de baixa latência (WebRTC) do TwitCasting, são ignoradas, e VODs, clipes e anúncios nunca são tocados. As estreias do YouTube ficam de fora, a menos que você as ative. Se o player da Twitch parar com um erro como "Error #3000", ele aperta o próprio botão de recarregar da Twitch para que só o vídeo volte.
 
-O DAZN, a Kick e o ABEMA só funcionam com a sua permissão: abra o popup nesse site e clique em "Ativar neste site". Até lá, a extensão não tem nenhum acesso a esse site.
+O DAZN, a Kick, o ABEMA e o Douyin só funcionam com a sua permissão: abra as configurações pelo ícone da extensão nesse site e clique em "Ativar neste site". Até lá, a extensão não tem nenhum acesso a esse site.
 
 ■ O que ele faz e o que não consegue fazer
 
@@ -24,9 +24,11 @@ Seu navegador reproduz a transmissão guardando uma pequena reserva (o buffer) d
 
 O navegador só consegue reproduzir o que o servidor já enviou. Se nada chegar (servidor ou rede sobrecarregados, ou algum problema do lado do streamer), nenhuma extensão consegue fazer o servidor enviar mais rápido. Pedidos de novos sites são sempre bem-vindos, mas alguns sites talvez não possam ser suportados.
 
-■ Nenhuma atividade de rede durante o uso
+■ Nada é enviado ao desenvolvedor nem a terceiros
 
-Sem análises, telemetria, identificadores ou anúncios, e sem conexão com servidores externos enquanto você assiste. Só três permissões: "storage" para suas configurações, "activeTab" para verificar se a aba atual é compatível e "scripting" para começar nos sites que você permitiu. As configurações ficam no seu dispositivo. A única exceção: ao desinstalar, o navegador abre um formulário de feedback opcional, sem nenhum dado anexado.
+Sem análises, telemetria, identificadores nem anúncios, e nenhuma conexão com servidores do desenvolvedor ou de terceiros. A única solicitação possível: na Twitch, quando "Exibir o horário da transmissão" está ativado (desativado por padrão), a extensão pergunta ao próprio servidor da Twitch quando a transmissão começou, enviando apenas o nome do canal ou o número do vídeo. Só três permissões: "storage" para suas configurações, "activeTab" para saber em qual site compatível você clicou no ícone e "scripting" para começar a funcionar nos sites que você permitir. As configurações ficam no seu dispositivo. A única outra exceção: ao desinstalar, o navegador abre um formulário de feedback opcional, sem nenhum dado anexado.
+
+Também pode exibir na barra de controles quando a cena na tela foi realmente transmitida, e o tempo decorrido nas transmissões ao vivo, no formato que você escolher, além de manter a barra de controles do site sempre visível abaixo do vídeo (ambos desativados por padrão).
 
 Inclui também: selos opcionais na tela com velocidade, atraso e buffer, configurações em 19 idiomas e ajuda "?" em cada opção.
 

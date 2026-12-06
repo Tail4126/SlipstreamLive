@@ -46,8 +46,8 @@
         <h1>はじめに</h1>
         <p class="lede">Slipstream Live を使い始めるために必要なことだけを、短くまとめたページです。すべての設定項目や詳しい仕組みは<a href="manual.ja.html">取扱説明書</a>をご覧ください。</p>
         <div class="page-meta">
-            <span>バージョン 1.12.0</span>
-            <span>YouTube Live ・ Twitch ・ ツイキャス ・ TikTok LIVE ・ DAZN ・ Kick ・ ABEMA</span>
+            <span>バージョン 1.13.0</span>
+            <span>YouTube Live ・ Twitch ・ ツイキャス ・ TikTok LIVE ・ DAZN ・ Kick ・ ABEMA ・ 抖音</span>
         </div>
     </div>
 
@@ -80,8 +80,9 @@
         <h2><span class="num">3</span> 使い方</h2>
         <ol>
             <li><strong>対応サイトでライブ配信を開くだけです。</strong>あとは自動で動きます。</li>
-            <li>動いているか確かめたいときは、アイコンをクリックして設定画面を開き、<span class="ui">「再生速度倍率を表示」</span>をオンにします。プレイヤーに <code>1.00x</code> のような表示が出れば動いています。</li>
-            <li><strong>DAZN・Kick・ABEMA</strong> は、そのサイトのページで設定画面を開き、サイトのタブにある<span class="ui">「このサイトで有効にする」</span>を押して許可すると動き始めます。米国の <strong>YouTube TV</strong> も、そのページで開いた YouTube タブの同じボタンで動くようになります（試験的な対応です）。</li>
+            <li>動いているか確かめたいときは、アイコンをクリックして設定画面を開き（新しいタブで開きます）、<span class="ui">「再生速度倍率を表示」</span>をオンにします。プレイヤーに <code>1.00x</code> のような表示が出れば動いています。</li>
+            <li>アーカイブを見ながら「この場面は何時ごろの配信か」を知りたいときは、設定画面の<span class="ui">「配信当時の時刻を表示する」</span>をオンにすると、再生バーに配信当時の日時が出ます（既定はオフ）。</li>
+            <li><strong>DAZN・Kick・ABEMA・抖音</strong> は、そのサイトのページで設定画面を開き、サイトのタブにある<span class="ui">「このサイトで有効にする」</span>を押して許可すると動き始めます。米国の <strong>YouTube TV</strong> も、そのページで開いた YouTube タブの同じボタンで動くようになります（試験的な対応です）。</li>
         </ol>
         <p>設定項目の横にある <strong>?</strong> を押すと、その項目の説明が読めます。わからなくなったら<span class="ui">「リセット」</span>で既定値に戻せます。</p>
     </section>
@@ -111,7 +112,7 @@
 
         <div class="qa">
             <h3>何も起こらない</h3>
-            <p>ライブ配信を見ているか確認してください（アーカイブやクリップは対象外です）。設定画面のいちばん上の<span class="ui">「再生速度を変更する」</span>がオンかどうか、DAZN・Kick・ABEMA なら許可したかどうかも確認してください。拡張機能を更新した直後は、配信のページを再読み込みすると動き始めます。</p>
+            <p>ライブ配信を見ているか確認してください（アーカイブやクリップは対象外です）。設定画面のいちばん上の<span class="ui">「再生速度を変更する」</span>がオンかどうか、DAZN・Kick・ABEMA・抖音なら許可したかどうかも確認してください。拡張機能を更新した直後は、配信のページを再読み込みすると動き始めます。</p>
         </div>
 
         <div class="qa">
@@ -137,7 +138,7 @@
         <ul>
             <li><a href="manual.ja.html">取扱説明書</a> — すべての設定項目・バッジの見かた・仕組み</li>
             <li><a href="CHANGELOG.ja.html">変更履歴</a> — バージョンごとの主な変更点</li>
-            <li><a href="privacy-policy.html">プライバシーポリシー</a> — 動作中に外部との通信は一切しません</li>
+            <li><a href="privacy-policy.html">プライバシーポリシー</a> — 開発者や第三者への通信は一切しません（通信するのは、Twitch で配信当時の時刻をオンにしたときの、Twitch 自身への問い合わせだけです）</li>
             <li><a href="https://github.com/Tail4126/SlipstreamLive/discussions" target="_blank" rel="noopener">質問・要望</a> ・ <a href="https://github.com/Tail4126/SlipstreamLive/issues/new/choose" target="_blank" rel="noopener">不具合の報告</a></li>
         </ul>
     </section>

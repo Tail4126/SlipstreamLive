@@ -1,0 +1,57 @@
+/* SPDX-License-Identifier: Apache-2.0 OR MIT */
+/*
+    =========================================================================
+    clock/tiktok.css — TikTok LIVE の「配信当時の時刻」と再生バーの常時表示
+    =========================================================================
+    時計の要素（.slpstrm-clock）以外への指定は、clock/core.js が <html> に付ける属性があるときだけ効くように書きます。
+*/
+
+/* 配信経過時間と現在時刻（再生バーの左側、再生・再読み込みボタンの右） */
+.slpstrm-clock
+{
+    margin-inline-start: 12px;
+    color: #fff;
+    font-size: 14px;
+    line-height: 40px;
+    white-space: nowrap;
+}
+
+/* 再生バーの数字の幅をそろえ、時刻が進むたびに横に揺れないようにします（TikTok の経過時間も）。 */
+html[data-slpstrm-clock] [data-e2e="control-bar-id-v2"]
+{
+    font-variant-numeric: tabular-nums;
+}
+
+/*
+    自前の時計に配信経過時間を出しているときは、TikTok 自身の経過時間を隠して二重に出さないようにします。
+    目印（data-slpstrm-tiktok-elapsed）は、clock/tiktok.js が配信開始時刻を分かっているときだけ付けます。
+*/
+html[data-slpstrm-clock-elapsed] [data-e2e="control-bar-id-v2"] [data-slpstrm-tiktok-elapsed]
+{
+    display: none !important;
+}
+
+/*
+    再生バーを動画に重ねずに常に表示します。動画を再生バーの高さだけ縮めて、空いた下端に再生バーを置きます。
+    全画面表示では TikTok 標準のまま。
+*/
+html[data-slpstrm-clock-pin] .live-room-container:not(:fullscreen) [data-e2e="live-room-content"]
+{
+    .xgplayer
+    {
+        height: calc(100% - 56px) !important;
+    }
+
+    /* 操作していなくても再生バーを隠しません（TikTok はアニメーションで隠しています）。 */
+    div:has(> [data-e2e="control-bar-id-v2"])
+    {
+        animation: none !important;
+    }
+
+    /* 動画に重なっていたときの上側の余白をなくします（上下 8px + ボタン 40px）。 */
+    [data-e2e="control-bar-id-v2"]
+    {
+        height: 56px;
+        padding-top: 8px;
+    }
+}

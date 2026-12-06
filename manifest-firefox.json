@@ -3,7 +3,7 @@
 
     "name": "__MSG_appName__",
     "short_name": "__MSG_appShortName__",
-    "version": "1.12.0",
+    "version": "1.13.0",
     "description": "__MSG_appDesc__",
 
     "default_locale": "en",
@@ -116,6 +116,65 @@
                 "https://www.tiktok.com/*"
             ],
             "all_frames": true
+        },
+        {
+            "js": [
+                "clock/core.js",
+                "clock/youtube.js"
+            ],
+            "css": [
+                "clock/youtube.css"
+            ],
+            "run_at": "document_end",
+            "matches": [
+                "https://www.youtube.com/*"
+            ],
+            "exclude_matches": [
+                "https://www.youtube.com/live_chat*"
+            ]
+        },
+        {
+            "js": [
+                "clock/core.js",
+                "clock/twitch.js"
+            ],
+            "css": [
+                "clock/twitch.css"
+            ],
+            "run_at": "document_end",
+            "matches": [
+                "https://www.twitch.tv/*"
+            ],
+            "exclude_matches": [
+                "https://www.twitch.tv/popout/*/chat*",
+                "https://www.twitch.tv/embed/*/chat*"
+            ]
+        },
+        {
+            "js": [
+                "clock/core.js",
+                "clock/twitcasting.js"
+            ],
+            "css": [
+                "clock/twitcasting.css"
+            ],
+            "run_at": "document_end",
+            "matches": [
+                "https://twitcasting.tv/*"
+            ]
+        },
+        {
+            "js": [
+                "clock/core.js",
+                "clock/tiktok.js"
+            ],
+            "css": [
+                "clock/tiktok.css"
+            ],
+            "run_at": "document_end",
+            "matches": [
+                "https://www.tiktok.com/*"
+            ]
         }
     ],
 
@@ -124,7 +183,7 @@
     },
 
     "action": {
-        "default_popup": "popup.html"
+        "default_title": "__MSG_actionTitle__"
     },
 
     "options_ui": {
@@ -143,6 +202,7 @@
         "https://kick.com/*",
         "https://player.kick.com/*",
         "https://abema.tv/*",
-        "https://tv.youtube.com/*"
+        "https://tv.youtube.com/*",
+        "https://live.douyin.com/*"
     ]
 }

@@ -9,9 +9,10 @@
  *   Chrome では Service Worker、Firefox ではイベントページとして読み込まれ、
  *   必要なときだけ起動して、仕事が終わると自動で停止します（常駐しません）。
  *
- *   この拡張機能では、やることは 2 つです。
+ *   この拡張機能では、やることは 3 つです。
  *     1) 「アンインストールされたときに開くページ（アンケート）」を登録する
  *     2) ユーザーが許可したサイト（DAZN・Kick・ABEMA と YouTube TV）で動かすスクリプトを登録する
+ *     3) ツールバーのアイコンが押されたら、設定画面をタブで開く（openSettings()）
  *
  * ■ 2) が必要な理由
  *   YouTube・Twitch・ツイキャス・TikTok のスクリプトは manifest の content_scripts に
@@ -87,13 +88,25 @@ const ISOLATED_FILES = ['shared/schema.js', 'common.js', 'content.js'];
 const mainFiles = (site) => ['shared/util.js', `adapters/${site}.js`, 'inject.js'];
 
 /**
- * その許可の単位（GRANTS の 1 項目）用に登録するスクリプト 2 組を組み立てる。
+ * 配信当時の時刻（clock/）のファイル。manifest の clock の content_scripts と同じ並びで、
+ * サイトごとのファイル名はサイト ID から決めます（kick → clock/kick.js と clock/kick.css）。
+ * ISOLATED world で、content.js などより後に動きます（clock/core.js の冒頭を参照）。
+ * @param {string} site サイト ID
+ * @returns {{ js: string[], css: string[] }} 読み込むファイル
+ */
+const clockFiles = (site) => ({ js: ['clock/core.js', `clock/${site}.js`], css: [`clock/${site}.css`] });
+
+/**
+ * その許可の単位（GRANTS の 1 項目）用に登録するスクリプト（2 組か 3 組）を組み立てる。
  *
  * manifest.json の content_scripts と同じ指定です。
  *   - runAt: 'document_start' … ページのスクリプトより先に動く
  *   - allFrames: true         … iframe の中のプレーヤーにも入る
  *   - world: 'MAIN'           … inject.js はページと同じ実行環境で動き、video 要素の速度を横取りする
  *   - persistAcrossSessions   … ブラウザを再起動しても登録を残す
+ * 配信当時の時刻を持つもの（grant.clock がある DAZN・Kick・ABEMA）は、3 組目として `<id>-clock` も登録します。
+ * こちらは manifest の clock の content_scripts と同じく、いちばん外側のフレームだけ・document_end です。
+ * 時刻の表示も再生バーの常時表示もオフのときは、clock/core.js が何もしません（登録はしたままにします）。
  * id は拡張機能の中で一意であればよく、先頭に「_」は使えません（ブラウザの予約）。
  * 1.10.0 までの登録 ID（dazn-isolated など）は、サイトそのものが許可制のものでは id がサイト ID と
  * 同じなので変わりません（更新しても、登録済みのものをそのまま上書きできます）。
@@ -107,10 +120,22 @@ function scriptsOf(grant) {
         allFrames: true,
         persistAcrossSessions: true,
     };
-    return [
+    const scripts = [
         { ...shared, id: `${grant.id}-isolated`, js: ISOLATED_FILES, world: 'ISOLATED' },
         { ...shared, id: `${grant.id}-main`, js: mainFiles(grant.site), world: 'MAIN' },
     ];
+    if (grant.clock?.length) {
+        scripts.push({
+            ...shared,
+            ...clockFiles(grant.site),
+            id: `${grant.id}-clock`,
+            matches: grant.clock,
+            runAt: 'document_end',
+            allFrames: false,
+            world: 'ISOLATED',
+        });
+    }
+    return scripts;
 }
 
 /**
@@ -195,6 +220,8 @@ function sync() {
  * しなくても、許可した直後から動くようにします。
  * 万一、同じページに 2 回入っても、inject.js は二重起動を防ぐ印（window.__slipstreamlive）で
  * 2 回目を止め、content.js は同じ設定を同じ属性に書くだけなので、動きは変わりません。
+ * 配信当時の時刻（clock/）も、いちばん外側のフレームにだけ入れます。2 回入っても、
+ * clock/core.js の claim() が 2 回目を止めます（CSS は同じ指定が重なるだけです）。
  * @param {{ origins?: string[] }} added permissions.onAdded が渡す「新しく付いた許可」
  * @returns {Promise<void>}
  */
@@ -213,18 +240,79 @@ async function adopt(added) {
             continue;
         }
 
+        // 配信当時の時刻を入れるタブ（速度の制御より狭いアドレスなので、別に問い合わせます）。
+        let clockTabs = new Set();
+        if (grant.clock?.length) {
+            try {
+                clockTabs = new Set((await browser.tabs.query({ url: grant.clock })).map((tab) => tab.id));
+            } catch (error) {
+                console.warn('[slipstreamlive] tabs.query', `${grant.id}-clock`, error);
+            }
+        }
+
         for (const tab of tabs) {
             const target = { tabId: tab.id, allFrames: true };
             try {
                 // 設定を属性へ書く側（ISOLATED）を先に入れ、それを読む側（MAIN）を後に入れます。
                 await browser.scripting.executeScript({ target, files: ISOLATED_FILES });
                 await browser.scripting.executeScript({ target, files: mainFiles(grant.site), world: 'MAIN' });
+
+                // 配信当時の時刻は、道具箱（common.js）を入れたあと、いちばん外側のフレームにだけ入れます。
+                if (clockTabs.has(tab.id)) {
+                    const top   = { tabId: tab.id };
+                    const files = clockFiles(grant.site);
+                    await browser.scripting.insertCSS({ target: top, files: files.css });
+                    await browser.scripting.executeScript({ target: top, files: files.js });
+                }
             } catch (error) {
                 // 破棄されたタブや、まだ読み込み中のタブでは失敗することがあります。
                 // その場合も、次にページを読み込んだときから登録したスクリプトが動きます。
                 console.warn('[slipstreamlive] executeScript', grant.id, tab.id, error);
             }
         }
+    }
+}
+
+/**
+ * ツールバーのアイコンが押されたとき、設定画面をタブで開く。
+ *
+ * ■ なぜポップアップではなくタブ？
+ *   配信当時の時刻の設定（表示形式・記号の一覧・プレビュー）が加わって画面が大きくなり、
+ *   ポップアップの大きさの上限（幅 800px・高さ 600px）に収まらなくなったためです（1.13.0）。
+ *   manifest の action には default_popup を書かず、アイコンを押すとここが呼ばれます
+ *   （default_popup があると action.onClicked は届きません）。
+ *
+ * ■ どのサイトを見ていたかを設定画面へ伝える
+ *   ポップアップのころは、設定画面が自分でアクティブなタブを調べていましたが、タブで開くと
+ *   アクティブなタブは設定画面そのものになってしまいます。そこで、アイコンを押したときのタブの
+ *   ホスト名を storage.session（メモリ上だけの保存領域。ブラウザを閉じると消える）に書いてから開きます。
+ *   設定画面はそれを読んで、そのサイトのタブを選びます。アドレスのうちホスト名だけを書き、
+ *   パス（見ていた配信のチャンネル名など）は残しません。
+ *   tab.url は、アイコンのクリックで一時的に付く activeTab の権限で読めます。
+ *
+ *   すでに設定画面が開いていれば、runtime.openOptionsPage() はそのタブを前面に出すだけです。
+ *   開いている設定画面は storage.session の変化を見て、選ぶタブを切り替えます。
+ *   同じサイトで 2 回押したときも変化として届くよう、押した時刻（at）も一緒に書きます。
+ * @param {{ url?: string }|undefined} tab アイコンを押したときのタブ
+ * @returns {Promise<void>}
+ */
+async function openSettings(tab) {
+    let host = '';
+    try {
+        host = tab?.url ? new URL(tab.url).hostname : '';
+    } catch {
+        host = '';
+    }
+    try {
+        await browser.storage.session.set({ opener: { host, at: Date.now() } });
+    } catch (error) {
+        // 伝えられなくても、設定画面は最後に選ばれていたタブで開きます。
+        console.warn('[slipstreamlive] storage.session', error);
+    }
+    try {
+        await browser.runtime.openOptionsPage();
+    } catch (error) {
+        console.warn('[slipstreamlive] openOptionsPage', error);
     }
 }
 
@@ -263,4 +351,9 @@ browser.permissions.onAdded.addListener(async (added) => {
 browser.permissions.onRemoved.addListener(async () => {
     await started;
     await sync();
+});
+
+// ツールバーのアイコンが押されたら、設定画面をタブで開きます（openSettings() を参照）。
+browser.action.onClicked.addListener((tab) => {
+    void openSettings(tab);
 });

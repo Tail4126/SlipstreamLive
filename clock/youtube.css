@@ -1,0 +1,127 @@
+/* SPDX-License-Identifier: Apache-2.0 OR MIT */
+/*
+    =========================================================================
+    clock/youtube.css — YouTube の「配信当時の時刻」と再生バーの常時表示
+    =========================================================================
+    このファイルは拡張機能が読み込んだ時点で常にページに入っています。
+    設定がオフのときに YouTube の見た目を変えないよう、時計の要素（.slpstrm-clock）以外への指定は、
+    clock/core.js が <html> に付ける属性（data-slpstrm-clock・-elapsed・-pin）があるときだけ効くように書きます。
+*/
+
+/* 配信当時の時刻（再生時間の右） */
+.slpstrm-clock
+{
+    margin-inline-start: 10px;
+    color: #ddd;
+    white-space: nowrap;
+}
+
+/*
+    ライブ配信中、YouTube は再生時間の表示（時計を置いている場所）ごと隠します。
+    配信経過時間（＝YouTube の再生位置）か時計を出すときは表示し直します。「/ 長さ」はライブでは出しません。
+*/
+html[data-slpstrm-clock-elapsed] #movie_player .ytp-time-display.ytp-live .ytp-time-contents,
+html[data-slpstrm-clock] #movie_player .ytp-time-display.ytp-live .ytp-time-contents:has(.slpstrm-clock)
+{
+    display: inline;
+
+    /* 後ろの「● ライブ」との間をあけます。 */
+    + .ytp-live-badge
+    {
+        margin-inline-start: 10px;
+    }
+}
+
+html[data-slpstrm-clock] #movie_player .ytp-time-display.ytp-live :is(.ytp-time-separator, .ytp-time-duration)
+{
+    display: none;
+}
+
+/* 配信経過時間を出さない設定のときは、ライブ中の再生位置を隠して時計だけにします。 */
+html[data-slpstrm-clock]:not([data-slpstrm-clock-elapsed]) #movie_player .ytp-time-display.ytp-live
+{
+    .ytp-time-current
+    {
+        display: none;
+    }
+
+    .slpstrm-clock
+    {
+        margin-inline-start: 0;
+    }
+}
+
+/*
+    再生バーを動画の外（プレイヤーの下）に常に表示します。通常モードとシアターモードだけで、全画面では YouTube 標準のまま。
+    再生バーをずらす量 --slpstrm-clock-controls-space は、clock/youtube.js が実際の再生バーから測って <html> に設定します。
+*/
+html[data-slpstrm-clock-pin] ytd-watch-flexy:not([fullscreen])
+{
+    --slpstrm-shift: var(--slpstrm-clock-controls-space, 60px);
+
+    /* プレイヤーの下に、再生バーを置く場所を空けます（通常モードは #player、シアターモードは #full-bleed-container）。 */
+    &:not([full-bleed-player]) #player,
+    &[full-bleed-player] #full-bleed-container
+    {
+        padding-bottom: var(--slpstrm-shift);
+    }
+
+    /* 通常モードのプレイヤーの角丸 */
+    &[rounded-player]
+    {
+        --slpstrm-radius: 12px;
+    }
+
+    /* プレイヤーの下へはみ出した部分も見えるようにして、そこに再生バーの下地を敷きます。角丸は clip-path で保ちます。 */
+    #ytd-player,
+    #movie_player
+    {
+        overflow: visible;
+    }
+
+    #movie_player
+    {
+        clip-path: inset(0 0 calc(-1 * var(--slpstrm-shift)) 0 round var(--slpstrm-radius, 0));
+        box-shadow: 0 var(--slpstrm-shift) #0f0f0f;
+    }
+
+    /* 再生バーと、そこから開く設定メニュー・ツールチップを動画の下へずらします。 */
+    #movie_player :is(.ytp-chrome-bottom, .ytp-settings-menu, .ytp-tooltip.ytp-bottom)
+    {
+        translate: 0 var(--slpstrm-shift);
+    }
+
+    /* clock/youtube.js が表示に戻すまでの一瞬も、再生バーを消しません。 */
+    #movie_player .ytp-chrome-bottom
+    {
+        opacity: 1;
+    }
+
+    /* 再生バーが動画に重ならなくなったので、下端の影をなくし、字幕を下端に寄せます。 */
+    #movie_player .ytp-gradient-bottom
+    {
+        display: none;
+    }
+
+    #movie_player .caption-window.ytp-caption-window-bottom
+    {
+        margin-bottom: 0;
+    }
+
+    /* 再生バーの上に出ていたお知らせや終了画面の要素も、下端に寄せます。 */
+    #movie_player .ytp-overlays-container
+    {
+        bottom: 24px;
+    }
+
+    #movie_player .ytp-iv-player-content
+    {
+        bottom: 12px;
+    }
+
+    /* 再生バーを出し続けていても、右上の情報カードのボタンはマウスを乗せたときだけ出します。 */
+    #movie_player:not(:hover, .ytp-cards-teaser-shown) .ytp-cards-button
+    {
+        display: none;
+    }
+}

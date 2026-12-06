@@ -16,7 +16,7 @@ Video datang per potongan, sehingga buffer naik-turun seperti gigi gergaji; memp
 
 Nilai default disetel per situs dan per browser. Siaran yang tidak bisa dipercepat, seperti siaran latensi rendah (WebRTC) TwitCasting, dilewati, dan VOD, klip, serta iklan tidak pernah disentuh. Premiere YouTube juga dibiarkan kecuali Anda mengaktifkannya. Jika pemutar Twitch berhenti dengan galat seperti “Error #3000”, ekstensi ini menekan tombol muat ulang milik Twitch sendiri sehingga hanya videonya yang kembali. Di Chrome pada komputer dengan 6 inti CPU atau lebih, ekstensi ini membuat TikTok LIVE memakai mesin standarnya agar perubahan kecepatan berfungsi (bisa dimatikan).
 
-Beberapa situs, seperti Kick, hanya berjalan dengan izin Anda: buka popup di situs tersebut lalu tekan “Aktifkan di situs ini”. Sebelum itu, ekstensi ini sama sekali tidak memiliki akses ke situs tersebut.
+Beberapa situs, seperti Kick, hanya berjalan dengan izin Anda: buka pengaturan lewat ikon ekstensi di situs tersebut lalu tekan “Aktifkan di situs ini”. Sebelum itu, ekstensi ini sama sekali tidak memiliki akses ke situs tersebut.
 
 ■ Yang bisa dan tidak bisa dilakukan
 
@@ -24,9 +24,11 @@ Browser memutar siaran sambil menyimpan sedikit cadangan (buffer) video dan audi
 
 Browser hanya bisa memutar apa yang sudah dikirim server. Jika tidak ada data yang datang (server atau jaringan sedang padat, atau ada kendala di pihak streamer), tidak ada ekstensi yang bisa membuat server mengirim lebih cepat. Permintaan situs baru selalu kami sambut, meski beberapa situs mungkin tidak dapat didukung.
 
-■ Tanpa aktivitas jaringan saat berjalan
+■ Tidak ada yang dikirim ke pengembang atau pihak ketiga
 
-Tanpa analitik, telemetri, pengenal, atau iklan, dan tanpa koneksi ke server eksternal saat Anda menonton. Hanya tiga izin: “storage” untuk pengaturan, “activeTab” untuk memeriksa apakah tab saat ini didukung, dan “scripting” untuk mulai bekerja di situs yang Anda izinkan. Pengaturan tetap di perangkat Anda. Satu-satunya pengecualian: saat dicopot, browser membuka formulir masukan opsional tanpa data apa pun yang dilampirkan.
+Tanpa analitik, telemetri, pengenal, atau iklan, dan tidak pernah terhubung ke server pengembang maupun pihak ketiga. Satu-satunya permintaan yang mungkin: di Twitch, saat "Tampilkan waktu siaran" diaktifkan (nonaktif secara default), ekstensi menanyakan waktu mulai siaran ke server Twitch sendiri, hanya dengan mengirim nama saluran atau nomor video. Hanya tiga izin: "storage" untuk pengaturan, "activeTab" untuk mengetahui situs yang didukung tempat Anda mengklik ikon, dan "scripting" untuk mulai berjalan di situs yang Anda izinkan. Pengaturan tetap di perangkat Anda. Satu-satunya pengecualian lain: saat dicopot, browser membuka formulir masukan opsional, tanpa data apa pun.
+
+Ekstensi ini juga dapat menampilkan di bilah kontrol kapan adegan di layar benar-benar disiarkan, beserta durasi saat siaran langsung, dengan format pilihan Anda, serta menjaga bilah kontrol situs selalu terlihat di bawah video (keduanya nonaktif secara default).
 
 Juga tersedia: lencana opsional di layar untuk kecepatan, keterlambatan, dan buffer, pengaturan dalam 19 bahasa, serta bantuan “?” di setiap pengaturan.
 

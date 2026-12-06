@@ -16,7 +16,7 @@ Video arrives in chunks, so the buffer rises and falls like a sawtooth; speeding
 
 Defaults are tuned per site and per browser. Streams that can't be sped up, such as TwitCasting's low-latency (WebRTC) streams, are skipped, and VODs, clips, and ads are never touched. YouTube premieres are left alone unless you turn them on. If Twitch's player stops with an error like "Error #3000," it presses Twitch's own reload button so only the video comes back. In Chrome on computers with 6 or more CPU cores, it has TikTok LIVE use its standard engine so speed changes work (you can turn this off).
 
-Some sites, including Kick, work only after you allow them: open the popup on that site and press "Enable on this site." Until then, the extension has no access to that site at all.
+Some sites, including Kick, work only after you allow them: click the toolbar icon on that site to open the settings and press "Enable on this site." Until then, the extension has no access to that site at all.
 
 ■ What it can and can't do
 
@@ -24,9 +24,11 @@ Your browser plays a live stream while holding a small reserve (the buffer) of t
 
 The browser can only play what the server has already sent. If nothing arrives (the server or network may be busy, or the streamer may be having trouble), no extension can make the server send it faster. Requests for new sites are always welcome, though some sites may not be possible to support.
 
-■ Zero network activity while it runs
+■ Nothing sent to the developer or anyone else
 
-No analytics, telemetry, identifiers, or ads, and no connections to external servers while you watch. Just three permissions: "storage" for your settings, "activeTab" to check whether the current tab is supported, and "scripting" to start on sites you've allowed. Settings stay on your device. The only exception: on uninstall, your browser opens an optional feedback form, with nothing attached.
+No analytics, telemetry, identifiers, or ads, and it never connects to a server of the developer or any third party. The one request it can make: on Twitch, when you turn on "Show broadcast time" (off by default), it asks Twitch's own server when the stream started, sending only the channel name or video number. Just three permissions: "storage" for your settings, "activeTab" to tell which supported site you were on when you clicked the icon, and "scripting" to start on sites you've allowed. Settings stay on your device. The only other exception: on uninstall, your browser opens an optional feedback form, with nothing attached.
+
+It can also show, in the player's control bar, when the scene on screen actually aired, plus the elapsed time during live streams, in a format you choose, and keep each site's control bar visible below the video (both off by default).
 
 Also included: optional on-screen badges for speed, delay, and buffer level, a settings screen in 19 languages, and "?" help on every setting.
 

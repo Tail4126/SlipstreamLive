@@ -2,7 +2,7 @@ Zisťuje oneskorenie na YouTube, Twitchi, TwitCastingu, TikToku, Kicku a ďalš�
 
 Každý živý prenos mešká o pár sekúnd a každý výpadok pripojenia pridá ďalšie. Dobiehať ručne na 1,25x znamená strážiť buffer sami — zabudnete spomaliť a obraz zamrzne.
 
-Slipstream Live to stráži za vás, približne 50-krát za sekundu. Funguje s YouTube Live, Twitchom, TwitCastingom, TikTok LIVE, DAZN, Kickom a ABEMA. Stačí nainštalovať.
+Slipstream Live to stráži za vás, približne 50-krát za sekundu. Funguje s YouTube Live, Twitchom, TwitCastingom, TikTok LIVE, DAZN, Kickom, ABEMA a Douyinom. Stačí nainštalovať.
 
 ■ Nezamŕza, nepreháňa
 
@@ -16,7 +16,7 @@ Video prichádza po kúskoch, takže buffer rastie a klesá ako píla; zrýchlen
 
 Predvolené hodnoty sú vyladené pre každý web a prehliadač. Prenosy, ktoré sa nedajú zrýchliť, napríklad prenosy TwitCastingu s nízkou latenciou (WebRTC), sa preskakujú a záznamov, klipov ani reklám sa nikdy nedotkne. Premiéry na YouTube necháva na pokoji, kým ich nezapnete. Keď sa prehrávač Twitchu zastaví s chybou ako „Error #3000“, stlačí vlastné tlačidlo Twitchu na opätovné načítanie, takže sa vráti len video.
 
-DAZN, Kick a ABEMA fungujú len s vaším povolením: na danom webe otvorte vyskakovacie okno a kliknite na „Zapnúť na tomto webe“. Dovtedy k nemu rozšírenie nemá žiadny prístup.
+DAZN, Kick, ABEMA a Douyin fungujú len s vaším povolením: na danom webe otvorte ikonou rozšírenia nastavenia a kliknite na „Zapnúť na tomto webe“. Dovtedy k nemu rozšírenie nemá žiadny prístup.
 
 ■ Čo dokáže a čo nie
 
@@ -24,9 +24,11 @@ Prehliadač prehráva prenos a pritom drží malú zásobu (buffer) obrazu a zvu
 
 Prehliadač dokáže prehrať len to, čo server už poslal. Ak nič neprichádza (preťažený server alebo sieť, problémy na strane streamera), žiadne rozšírenie nedokáže server prinútiť posielať rýchlejšie. Žiadosti o ďalšie weby sú vždy vítané, niektoré weby však žiaľ nebude možné podporovať.
 
-■ Žiadna sieťová aktivita počas behu
+■ Nič sa neposiela autorovi ani tretím stranám
 
-Žiadna analytika, telemetria, identifikátory ani reklamy a počas sledovania žiadne pripojenie k externým serverom. Len tri povolenia: „storage“ na nastavenia, „activeTab“ na zistenie, či je aktuálna karta podporovaná, a „scripting“ na spustenie na weboch, ktoré ste povolili. Nastavenia zostávajú vo vašom zariadení. Jediná výnimka: pri odinštalovaní prehliadač otvorí nepovinný formulár spätnej väzby, ku ktorému sa nič neprikladá.
+Žiadna analytika, telemetria, identifikátory ani reklamy a žiadne pripojenie k serverom autora ani tretích strán. Jediný možný dopyt: na Twitchi, keď zapnete „Zobrazovať čas vysielania“ (predvolene vypnuté), sa rozšírenie opýta vlastného servera Twitchu, kedy stream začal, a pošle len názov kanála alebo číslo videa. Len tri oprávnenia: „storage“ na nastavenia, „activeTab“ na zistenie, na ktorom podporovanom webe ste klikli na ikonu, a „scripting“ na spustenie na povolených weboch. Nastavenia zostávajú vo vašom zariadení. Jediná ďalšia výnimka: pri odinštalovaní prehliadač otvorí nepovinný formulár spätnej väzby, bez akýchkoľvek pripojených údajov.
+
+Vie tiež zobraziť na ovládacej lište, kedy bola scéna na obrazovke skutočne odvysielaná, pri živých prenosoch aj uplynutý čas, vo formáte podľa vás, a ponechať ovládaciu lištu webu trvalo pod videom (oboje predvolene vypnuté).
 
 Ďalej obsahuje: voliteľné odznaky na obrazovke s rýchlosťou, oneskorením a bufferom, nastavenia v 19 jazykoch a pomocníka „?“ pri každej voľbe.
 
