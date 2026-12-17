@@ -118,8 +118,8 @@
         // 受け取った inject.js は、次に呼ぶまでの間に値を読み終える前提です。
         /** @type {{ id: string|null, live: boolean, premiere: boolean }} */
         const current = { id: null, live: false, premiere: false };
-        /** @type {{ latency: number, atHead: boolean }} */
-        const stat    = { latency: NaN, atHead: true };
+        /** @type {{ latency: number, atHead: boolean, behind: number }} */
+        const stat    = { latency: NaN, atHead: true, behind: NaN };
 
         /**
          * YouTube プレーヤーの内部 API を安全に呼び出すショートカット。
@@ -265,13 +265,27 @@
              *   getProgressState() の ingestionTime は「今再生している場面が YouTube に届いた時刻」
              *   （1970 年からの秒数）なので、「今の時刻 − ingestionTime」が遅延になります。
              *   PC 版で統計情報の値（16.14 秒）と並べると、差は 0.03 秒以内でした。
-             * @returns {{ latency: number, atHead: boolean }}
+             *
+             * ■ 巻き戻したときの統計情報
+             *   統計情報の live_latency_secs は、最前線では実測値（1.57 秒など）ですが、最前線から少しでも遅れると
+             *   "0.00s" になりました（2026 年 12 月 18 日に確認。超低遅延の配信・通常遅延の配信のどちらも同じ）。
+             *   遅延が本当に 0 秒になることは無いので、0 以下は「値が無い」とみなし、ingestionTime から求めます
+             *   （超低遅延の配信で、最前線 4.6 秒・300 秒巻き戻して 305.2 秒と、巻き戻した分だけ増えました）。
+             *
+             * ■ behind（最前線からの遅れ）
+             *   getProgressState() の「巻き戻せる範囲の末尾（seekableEnd）− 再生位置（current）」です。
+             *   「DVR 中は加速しない」（inject.js の Dvr）が使います。統計情報の遅延や isAtLiveHead と違い、
+             *   巻き戻した分がそのまま表れます（超低遅延の配信で最前線 0〜2.5 秒・300 秒巻き戻して 302 秒、
+             *   通常遅延の配信で最前線 0 秒・120 秒巻き戻して 110〜118 秒。後者は遅延の 15〜19 秒を含みません）。
+             *   なお、超低遅延の配信では、開いた直後に最前線付近にいても isAtLiveHead が false のままでした。
+             * @returns {{ latency: number, atHead: boolean, behind: number }}
              */
             status() {
                 const progress = call('getProgressState');
 
                 let latency = toNum(call('getStatsForNerds')?.live_latency_secs);
-                if (Number.isNaN(latency)) {
+                if (!(latency > 0)) {
+                    latency = NaN;
                     const ingested = toNum(progress?.ingestionTime);
                     const elapsed  = Date.now() / 1000 - ingested;
                     if (ingested > 0 && elapsed > CLOCK_MIN && elapsed < CLOCK_MAX) latency = Math.max(elapsed, 0);
@@ -280,6 +294,10 @@
                 stat.latency = latency;
                 // isAtLiveHead が明示的に false のときだけ「巻き戻して視聴中」と判断します。
                 stat.atHead  = progress?.isAtLiveHead !== false;
+
+                const end    = toNum(progress?.seekableEnd);
+                const at     = toNum(progress?.current);
+                stat.behind  = end - at >= 0 ? end - at : NaN;
                 return stat;
             },
 
