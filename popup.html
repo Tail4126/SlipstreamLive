@@ -35,6 +35,7 @@
         data-not    … ここに挙げた設定が 1 つでも ON なら、その行を操作不可にする
         data-reset  … 押すとその範囲の設定を初期化するボタン（'site' / 'common'）
         data-site   … そのサイトのタブが選ばれているときだけ表示する要素
+        data-dvr    … 巻き戻し（DVR）のできるサイトのタブが選ばれているときだけ表示する要素
         data-preview … 指定した設定（表示形式）で整えた日時の表示先
 
     ■ 画面の構造
@@ -261,6 +262,26 @@
                         最低速度にする閾値が 2 秒など）ため、その理由をここで説明します。
                     -->
                     <p class="note" data-site="kick" data-msg="floorThresholdNote_kick"></p>
+                </div>
+
+                <!--
+                    DVR 中は加速しない（1.14.0 で追加）。巻き戻しのできるサイトだけに出します。
+                    data-dvr が付いた要素は、巻き戻しの無いサイト（shared/schema.js の SITES で dvr: false。
+                    TikTok・抖音）のタブでは、popup.js の render() が hidden 属性を付けて隠します。
+                -->
+                <div class="group" data-dvr>
+                    <label class="row head" data-needs="enabled">
+                        <span data-msg="dvrHold"></span>
+                        <button class="help-icon" type="button" data-help="dvrHoldDesc">?</button>
+                        <input class="switch" type="checkbox" data-key="dvrHold" />
+                    </label>
+
+                    <!-- 最前線から何秒以上遅れていたら見送るか。 -->
+                    <label class="row" data-needs="enabled dvrHold">
+                        <span><span data-msg="dvrHoldBehind"></span> <small class="hint" data-hint="dvrHoldBehind"></small></span>
+                        <button class="help-icon" type="button" data-help="dvrHoldBehindDesc">?</button>
+                        <input class="number" type="number" data-key="dvrHoldBehind" />
+                    </label>
                 </div>
 
                 <!--

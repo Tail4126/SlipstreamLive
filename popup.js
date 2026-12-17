@@ -27,6 +27,7 @@
  *     data-not    … ここに書いた設定が 1 つでも ON なら、その行を操作不可にする
  *     data-reset  … 押すとその範囲の設定を初期化するボタン
  *     data-site   … そのサイトのタブが選ばれているときだけ表示する要素
+ *     data-dvr    … 巻き戻し（DVR）のできるサイト（SITES で dvr が false でないもの）のタブでだけ表示する要素
  *     data-preview … 指定した設定（表示形式）で整えた日時を表示する要素
  *
  * ■ 全体が async の即時実行関数になっている理由
@@ -106,6 +107,9 @@
 
     /** サイトごとに表示を切り替える要素（選択中のサイトのものだけ表示する）。 */
     const scoped = [...document.querySelectorAll('#scopes [data-site]')];
+
+    /** 巻き戻し（DVR）のできるサイトのタブでだけ表示する要素（「DVR 中は加速しない」）。 */
+    const dvrOnly = [...document.querySelectorAll('#scopes [data-dvr]')];
 
     /** サイト別設定の「リセット」ボタン（文言に選択中のサイト名が入るため、描画のたびに書き換える）。 */
     const resetSite = document.getElementById('reset-site');
@@ -459,6 +463,7 @@
 
         // 選択中のサイト以外の要素を隠す。
         for (const node of scoped) node.hidden = node.dataset.site !== current;
+        for (const node of dvrOnly) node.hidden = SITES[current]?.dvr === false;
 
         // 各入力欄に現在値を流し込む。
         for (const input of inputs) {

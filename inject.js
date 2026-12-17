@@ -129,6 +129,12 @@
     const AMPLE_OVER = 10;
 
     /**
+     * 「DVR 中は加速しない」（dvrHold）を解くときに、設定の秒数から何秒下回る必要があるか。
+     * 遅れが設定の秒数の前後を行き来したとき、見送りと制御が細かく切り替わるのを防ぎます。
+     */
+    const DVR_KEEP   = 5;
+
+    /**
      * ヒステリシス（秒）。
      * 「入るときの基準」と「出るときの基準」にわざと差を付けるための値です。
      * これが無いと、しきい値ちょうどの付近で状態が高速に切り替わり（チャタリング）、
@@ -626,7 +632,7 @@
      */
     const GUARD_SWITCHES = [
         'enabled', 'showPlaybackRate', 'showLatency', 'showHealth',
-        'speedup', 'floor', 'duck', 'premiere', 'recover',
+        'speedup', 'floor', 'duck', 'premiere', 'recover', 'dvrHold',
     ];
 
     /**
@@ -649,6 +655,7 @@
         speedupAuto:      [0,    3,    2],
         floorThreshold:    [0,    10,   0.3],
         duckVolume:        [0,    100,  100],
+        dvrHoldBehind:     [10,   600,  60],
     };
 
     /**
@@ -1362,6 +1369,100 @@
     }
 
     /**
+     * 「DVR 中は加速しない」（設定 dvrHold / dvrHoldBehind）の判定。1.14.0 で追加。
+     *
+     * ■ 何をするもの？
+     *   巻き戻して（DVR で）見ているときに、加速で最前線へ引き戻されないようにします。
+     *   見送っている間は加速だけでなく下限モード（0.15 倍速）も使わず、等倍で再生します。
+     *
+     * ■ 判定の条件（両方そろったときに見送りを始めます）
+     *   1) アダプターが「最前線にいない」（atHead === false）と答えている
+     *   2) ふだんの遅延から、設定の秒数（dvrHoldBehind）以上よけいに遅れている
+     *
+     *   1) だけにしない理由：YouTube は数秒止めただけでも isAtLiveHead が false になるため、
+     *   一時停止のあとの「追いつき」まで止まってしまいます。
+     *   2) だけにしない理由：遅延の大きい配信（YouTube の通常遅延は 15〜30 秒）を、
+     *   巻き戻していないのに DVR と取り違えないためです。
+     *
+     * ■ ふだんの遅延（base）
+     *   最前線にいる（atHead === true）間に観測した遅延を覚えておき、「今の遅延 − base」を
+     *   よけいな遅れとします。遅延の絶対値で比べると、配信ごとの遅延の大きさに左右されるためです。
+     *   最前線にいた記録が無いまま巻き戻されていたとき（巻き戻した位置の URL から開いたときなど）は、
+     *   base を 0 として遅延そのものと比べます。
+     *   アダプターが behind（巻き戻せる範囲の末尾からの遅れ。今は YouTube だけ）を返すときは、
+     *   base を使わず behind をそのまま「よけいな遅れ」とします。YouTube では、統計情報の遅延が
+     *   最前線から遅れると 0 秒になり、超低遅延の配信では isAtLiveHead も最前線付近で false のままだったためです
+     *   （adapters/youtube.js の status() を参照）。
+     *
+     * ■ 見送りの解き方
+     *   いったん見送りを始めたら、atHead は見ずに「よけいな遅れが設定の秒数 − DVR_KEEP を下回ったか」
+     *   だけで解きます。Twitch・ツイキャス・Kick などは atHead を shared/util.js の tracker() で
+     *   推定しており、等倍で見続けると 10 分ほどで「最前線にいる」に戻ってしまうためです。
+     *   見送っている間は base も更新しません。
+     *   「ライブ」ボタンなどで最前線へ戻ると、遅延が base 付近へ戻るので見送りが解けます。
+     *
+     * 見送りが解けるときは、DVR 中に貯めた統計（巻き戻した位置では残量が大きく出ます）を捨てて、
+     * 最前線での判断に持ち込まないようにします。
+     */
+    const Dvr = (() => {
+        /** 最前線にいる間に観測した遅延（秒）。不明なら NaN */
+        let base = NaN;
+        /** 見送り中か */
+        let held = false;
+
+        return {
+            /** @returns {boolean} 加速・下限モードを見送っているか */
+            get held() { return held; },
+
+            /** 記録を捨てる。別の配信に切り替わったときに呼びます。 */
+            reset() {
+                base = NaN;
+                held = false;
+            },
+
+            /**
+             * 最新の遅延情報で判定し直す（遅延を問い合わせ直したときだけ呼びます）。
+             * @param {{ latency: number, atHead: boolean, behind?: number }} stat アダプターが返した遅延情報
+             * @returns {void}
+             */
+            update(stat) {
+                const { latency, atHead } = stat;
+                const edge = stat.behind ?? NaN;
+
+                if (!held && atHead !== false && Number.isFinite(latency)) base = latency;
+
+                // 設定がオフなら、見送り中でもすぐに解きます（base の記録だけは続けます）。
+                // 見送りが解けるときと同じく、DVR 中に貯めた統計は捨てます。
+                if (!settings.dvrHold) {
+                    if (held) {
+                        held = false;
+                        purge(false, 'dvr hold ended (setting disabled)');
+                        log('dvr hold off', { reason: 'setting disabled' });
+                    }
+                    return;
+                }
+
+                // behind も遅延も読めないときは、今の判定をそのまま保ちます。
+                let behind = edge;
+                if (!Number.isFinite(behind)) {
+                    if (!Number.isFinite(latency)) return;
+                    behind = latency - (Number.isFinite(base) ? base : 0);
+                }
+                const limit  = settings.dvrHoldBehind;
+
+                if (!held && atHead === false && behind >= limit) {
+                    held = true;
+                    log('dvr hold on', { latency, base, edge, behind, limit });
+                } else if (held && behind < limit - DVR_KEEP) {
+                    held = false;
+                    purge(false, 'dvr hold ended');
+                    log('dvr hold off', { latency, base, edge, behind, limit });
+                }
+            },
+        };
+    })();
+
+    /**
      * 「今どの状態であるべきか」を判断する、この拡張機能の頭脳にあたる関数。
      *
      * 判断は上から順に、優先度の高いものから確認していきます。
@@ -1372,6 +1473,9 @@
      * @returns {'normal'|'speedup'|'floor'} あるべき状態
      */
     function decide(health, tuned) {
+        // (0) 「DVR 中は加速しない」で見送っている間は、下限モードも含めて何もせず等倍にします（Dvr を参照）。
+        if (Dvr.held) return 'normal';
+
         // 残量が読めないときは、何もしないのが最も安全。
         if (!Number.isFinite(health)) return 'normal';
 
@@ -1435,6 +1539,7 @@
      */
     function restart(release = false, reason = 'unknown') {
         purge(release, reason);
+        Dvr.reset();
         state    = 'normal';
         stateAt  = -Infinity;
         statusAt = -Infinity;
@@ -1497,9 +1602,11 @@
         const { latency, atHead } = stat;
 
         // 巻き戻して視聴中なら、遅延秒数ではなく (DVR) と表示します。
-        // これは表示だけの区別で、制御は止めません。巻き戻した後の「追っかけ再生」でも、
+        // 既定ではこれは表示だけの区別で、制御は止めません。巻き戻した後の「追っかけ再生」でも、
         // バッファに余裕があれば加速して最前線へ戻るのが仕様です。
-        if (atHead === false) return DVR;
+        // 「DVR 中は加速しない」で見送っている間も (DVR) と表示します（atHead を推定しているサイトでは、
+        // 見送り中に atHead が true へ戻ることがあるため。Dvr を参照）。
+        if (atHead === false || Dvr.held) return DVR;
 
         // Math.max(0, ...) は、計測誤差でわずかにマイナスになった値を 0 に丸めるため。
         return Number.isFinite(latency) ? `${Math.max(0, latency).toFixed(2)}s` : '';
@@ -1751,6 +1858,7 @@
             statusAt = now + STATUS_MS;
             status   = adapter.status();
             Noise.update(status.latency, now);
+            Dvr.update(status);
         }
         const rate = Rate.actual(video);
 

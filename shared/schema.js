@@ -108,7 +108,11 @@
      *     - 許可制のサイト（DAZN・Kick・ABEMA）… background.js が、許可が付いたときに
      *       `<id>-clock` の ID で登録します。origins に含まれるアドレスだけを書くこと
      *   YouTube TV（extras）には読み込みません（再生バーの作りを確かめられていないため）。
-     * @type {Record<string, { label: string, host: RegExp, origins?: string[], clock: string[],
+     *
+     * ■ dvr（巻き戻し＝DVR ができるか）
+     *   巻き戻しの無いサイト（TikTok・抖音）にだけ false を書きます。省略したサイトは巻き戻しができるものとし、
+     *   設定画面は false のサイトのタブで「DVR 中は加速しない」の項目を隠します（popup.html の data-dvr）。
+     * @type {Record<string, { label: string, host: RegExp, origins?: string[], clock: string[], dvr?: boolean,
      *     extras?: { id: string, label: string, host: RegExp, origins: string[] }[] }>}
      */
     const SITES = {
@@ -122,7 +126,7 @@
         },
         twitch:      { label: 'Twitch',      host: /(^|\.)twitch\.tv$/, clock: ['https://www.twitch.tv/*'] },
         twitcasting: { label: 'TwitCasting', host: /(^|\.)twitcasting\.tv$/, clock: ['https://twitcasting.tv/*'] },
-        tiktok:      { label: 'TikTok',      host: /(^|\.)tiktok\.com$/, clock: ['https://www.tiktok.com/*'] },
+        tiktok:      { label: 'TikTok',      host: /(^|\.)tiktok\.com$/, clock: ['https://www.tiktok.com/*'], dvr: false },
         dazn:        {
             label: 'DAZN',
             host: /(^|\.)dazn\.com$/,
@@ -150,6 +154,7 @@
             host: /^live\.douyin\.com$/,
             origins: ['https://live.douyin.com/*'],
             clock: ['https://live.douyin.com/*'],
+            dvr: false,
         },
     };
 
@@ -218,6 +223,9 @@
      *   duck             … 下限モード中に音量を下げるか
      *   duckVolume       … 下げたときの音量（％）
      *   premiere         … YouTube のプレミア公開でも動作させるか
+     *   dvrHold          … 巻き戻して（DVR で）見ていて、最前線から dvrHoldBehind 秒以上遅れている間は、
+     *                      加速も下限モードも使わず等倍で再生するか（判定は inject.js の Dvr を参照）
+     *   dvrHoldBehind    … dvrHold の「最前線からの遅れ」の秒数。ふだんの遅延からよけいに遅れた秒数で比べます
      *   recover          … プレイヤーが止まったまま戻らないとき、自動で復帰させるか
      *                      （Twitch は「エラー #3000」などのエラー、Kick は読み込み中のまま止まった状態が対象）
      *   forceMse         … Chrome の TikTok で、速度を変えられる再生方式（MSE）を選ばせるか
@@ -292,6 +300,12 @@
         duck:             { def: all(true) },
         duckVolume:       { range: [0, 100, 5], def: all(30) },
         premiere:         { def: all(false) },
+
+        // DVR 中は加速しない（1.14.0 で追加。Firefox 版のレビューでの要望から）。
+        // 既存の利用者の動き（巻き戻した後も加速して最前線へ戻る）を変えないよう、既定はオフです。
+        // TikTok・抖音は巻き戻しが無いので、設定画面には出しません（SITES の dvr）。
+        dvrHold:          { def: all(false) },
+        dvrHoldBehind:    { range: [10, 600, 5], def: all(60) },
 
         // recover は Twitch と Kick のアダプターにしか実装が無いため、他サイトは既定 OFF のまま置きます。
         // （heal() を持たないサイトでは、ON にしても何も起きません。）

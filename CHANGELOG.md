@@ -8,6 +8,19 @@
 
 ## [未リリース]
 
+## [1.14.0] - 2026-12-18
+
+### 追加
+
+- **「DVR 中は加速しない」を追加した**（Firefox 版のレビューでの要望「DVR を使っているとき、またはライブから 1 分以上離れているときに加速を無効にするオプション」から）。巻き戻して見ている間は、加速も下限モード（0.15 倍速）も使わず等倍で再生する。
+  - **設定はサイトごとに 2 つ。** `dvrHold`（既定 OFF。既存の利用者の動きを変えないため）と `dvrHoldBehind`（10〜600 秒、5 秒刻み、既定 60 秒）。巻き戻しの無い TikTok・抖音のタブには出さない（`shared/schema.js` の `SITES` に `dvr: false` を足し、`popup.html` の `data-dvr` を `popup.js` の `render()` が隠す）。
+  - **判定は `inject.js` の新しい `Dvr`。** アダプターが `atHead === false` と答えていて、かつ「最前線にいた間の遅延（base）」から `dvrHoldBehind` 秒以上よけいに遅れているときに見送りを始める。`atHead` だけだと、YouTube では数秒の一時停止でも見送りになり追いつけなくなる。遅延の秒数だけだと、遅延の大きい配信を DVR と取り違える。base が無いとき（巻き戻した位置から開いたとき）は遅延そのものと比べる。
+  - **見送りは「よけいな遅れが `dvrHoldBehind − DVR_KEEP`（5 秒）を下回ったか」だけで解く。** Twitch・ツイキャス・Kick などは `atHead` を `tracker()` で推定しており、等倍で見続けると 10 分ほどで `true` に戻るため、見送り中は `atHead` も base も見ない。解けたときは DVR 中の統計を捨てる（`purge()`）。
+  - `decide()` の先頭で見送り中なら `'normal'` を返す（下限モードより前）。遅延バッジは見送り中も `(DVR)` を表示する。`GUARD_SWITCHES` に `dvrHold`、`GUARD_NUMBERS` に `dvrHoldBehind`（異常時は 60）を足した。
+  - **YouTube はアダプターが返す `behind`（`getProgressState()` の `seekableEnd − current`）で判定する。** 統計情報の `live_latency_secs` は最前線から少しでも遅れると `"0.00s"` になり（最前線では 1.57 秒などの実測値。超低遅延・通常遅延の配信のどちらも同じ）、超低遅延の配信では`isAtLiveHead` も開いた直後は最前線付近でも `false` だった。`toNum("0.00s")` は 0 になるため、遅延が 0 → よけいな遅れも 0 と判断され、DVR 中でも 1.25 倍速になっていた（開発中に見つけた不具合）。`behind` は超低遅延の配信で最前線 0〜2.5 秒・300 秒巻き戻して 302 秒・20 秒の一時停止で 19 秒、通常遅延の配信で最前線 0 秒・120 秒巻き戻して 110〜118 秒だった（遅延の 15〜19 秒を含まない）。`behind` を返さないサイトは、これまでどおり「遅延 − base」で判定する。
+- **YouTube の遅延が 0 以下のときは、統計情報の値を使わず `ingestionTime` から求めるようにした。** 上の配信で巻き戻したとき、遅延バッジの元になる値が 0 秒になっていた（実際は 305 秒）。
+- `_locales/*/messages.json`（19 言語）にキー `dvrHold`・`dvrHoldDesc`・`dvrHoldBehind`・`dvrHoldBehindDesc` を足した。
+
 ## [1.13.0] - 2026-12-06
 
 ### 追加
@@ -919,7 +932,9 @@
 
 </details>
 
-[未リリース]: https://github.com/Tail4126/SlipstreamLive/compare/v1.12.0...HEAD
+[未リリース]: https://github.com/Tail4126/SlipstreamLive/compare/v1.14.0...HEAD
+[1.14.0]: https://github.com/Tail4126/SlipstreamLive/compare/v1.13.0...v1.14.0
+[1.13.0]: https://github.com/Tail4126/SlipstreamLive/compare/v1.12.0...v1.13.0
 [1.12.0]: https://github.com/Tail4126/SlipstreamLive/compare/v1.11.0...v1.12.0
 [1.11.0]: https://github.com/Tail4126/SlipstreamLive/compare/v1.10.0...v1.11.0
 [1.10.0]: https://github.com/Tail4126/SlipstreamLive/compare/v1.9.0...v1.10.0
