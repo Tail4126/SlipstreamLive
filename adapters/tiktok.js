@@ -55,7 +55,7 @@
     const util = globalThis.__slipstreamliveUtil;
     if (!util) return;
 
-    const { registerSite, steerCores, ENDLESS, BADGE_STYLE_PLAIN } = util;
+    const { registerSite, steerCores, bufferedLatency, visibleArea, largest, ENDLESS, BADGE_STYLE_PLAIN } = util;
 
     /** このアダプターを使うホスト名。 */
     const HOST = /(^|\.)tiktok\.com$/;
@@ -134,18 +134,6 @@
         const stat    = { latency: NaN, atHead: true };
 
         /**
-         * 要素のうち、画面内に見えている部分の面積を求める。
-         * @param {Element} node 対象の要素
-         * @returns {number} 見えている面積（ピクセル²）。見えていなければ 0
-         */
-        function area(node) {
-            const rect   = node.getBoundingClientRect();
-            const width  = Math.min(rect.right, innerWidth) - Math.max(rect.left, 0);
-            const height = Math.min(rect.bottom, innerHeight) - Math.max(rect.top, 0);
-            return width > 0 && height > 0 ? width * height : 0;
-        }
-
-        /**
          * いちばん大きく映っているライブの video を探す。毎フレーム呼ばれます。
          *
          * 探すのは LIVE のページにいるときだけです。LIVE 以外のページでは null を返し、
@@ -168,13 +156,8 @@
             let nodes = document.querySelectorAll(`${PLAYER} video`);
             if (!nodes.length) nodes = document.querySelectorAll('video');
 
-            let best = null;
-            let size = 0;
-            for (const node of nodes) {
-                // 再生中のものを優先するため、止まっているものは面積を半分に見積もります。
-                const value = area(node) * (node.paused ? 0.5 : 1);
-                if (value > size) { best = node; size = value; }
-            }
+            // 再生中のものを優先するため、止まっているものは面積を半分に見積もります。
+            const best = largest(nodes, (node) => visibleArea(node) * (node.paused ? 0.5 : 1));
 
             // 画面内に見えるものが無ければ、つかんでいる video を（まだページにあれば）使い続けます。
             video = best ?? (video?.isConnected ? video : null);
@@ -259,14 +242,7 @@
              * @returns {{ latency: number, atHead: boolean }}
              */
             status() {
-                let latency = NaN;
-                try {
-                    const ranges = video?.buffered;
-                    if (ranges?.length) latency = ranges.end(ranges.length - 1) - video.currentTime;
-                } catch {
-                    latency = NaN;
-                }
-                stat.latency = latency;
+                stat.latency = bufferedLatency(video);
                 stat.atHead  = true;
                 return stat;
             },

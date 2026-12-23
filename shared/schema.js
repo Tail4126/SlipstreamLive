@@ -197,6 +197,8 @@
      *   range : [最小値, 最大値, 刻み幅]。これがある項目は数値。
      *   text  : 最大の文字数。これがある項目は文字列。
      *           range も text も無い項目は ON/OFF（真偽値）です。
+     *   page  : false なら、ページ側（inject.js が動く MAIN world）へ渡さない設定。省略時は渡します。
+     *           ページのスクリプトからも読める場所に書くので、inject.js が使わない項目には付けてください（content.js を参照）。
      *   ff    : Firefox のときだけ def を上書きする値。
      *   cap   : 別の設定キーの名前。この項目の値は、そのキーの値を超えないように抑えます
      *           （例: 加速を終了する残量は、加速を開始する残量より大きくできない）。
@@ -236,9 +238,8 @@
      *   pinControls      … 各サイト標準の再生バーを、動画に重ねずに常に表示するか
      *
      * clock・clockFormat・clockElapsed・pinControls は速度の制御とは別の機能なので、
-     * 「再生速度を変更する」（enabled）がオフでも動きます。inject.js は使いません
-     * （inject.js の sanitize() は知らないキーを捨てるので、ページへ渡しても影響しません）。
-     * @type {Record<string, { scope?: string, def: unknown, range?: number[], text?: number, ff?: Record<string, number>, cap?: string }>}
+     * 「再生速度を変更する」（enabled）がオフでも動きます。inject.js は使わないので、ページへは渡しません（page: false）。
+     * @type {Record<string, { scope?: string, def: unknown, range?: number[], text?: number, page?: boolean, ff?: Record<string, number>, cap?: string }>}
      */
     const KEYS = {
         // --- 全サイト共通の設定（scope: 'common'）------------------------------
@@ -249,10 +250,10 @@
 
         // 配信当時の時刻（1.13.0 で OnAir Clock から移植）。既存の利用者の見た目を変えないよう、
         // 時刻の表示も再生バーの常時表示も既定はオフです。表示形式と経過時間の既定は OnAir Clock と同じです。
-        clock:            { scope: 'common', def: false },
-        clockFormat:      { scope: 'common', def: '[YYYY/MM/DD hh:mm:ss]', text: 100 },
-        clockElapsed:     { scope: 'common', def: true },
-        pinControls:      { scope: 'common', def: false },
+        clock:            { scope: 'common', def: false, page: false },
+        clockFormat:      { scope: 'common', def: '[YYYY/MM/DD hh:mm:ss]', text: 100, page: false },
+        clockElapsed:     { scope: 'common', def: true, page: false },
+        pinControls:      { scope: 'common', def: false, page: false },
 
         // --- サイトごとに個別に保存される設定 ----------------------------------
         //

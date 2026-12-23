@@ -25,6 +25,8 @@
     動画はコントロールバーの高さだけ縮め、空いた下端にコントロールバーを置きます。
     対象は live.douyin.com の直播間で映っているプレーヤー（LivePlayer_LivingPlayer）だけです。トップページの大きなプレビュー
     （LivePlayer_LiveBigCardPlayer）も .douyin-player なので、これで除きます。
+    3 画面モード（三屏模式）の映像は <video> ではなく .douyin-player-triple-video の中の canvas に描かれるので、
+    そちらも同じだけ縮めます（canvas の大きさは入れ物に合わせて変わります。2026 年 12 月 23 日に確認）。
 */
 html[data-slpstrm-clock-pin] .douyin-player.LivePlayer_LivingPlayer:not(:fullscreen, :fullscreen *)
 {
@@ -33,7 +35,8 @@ html[data-slpstrm-clock-pin] .douyin-player.LivePlayer_LivingPlayer:not(:fullscr
         bottom: 0 !important;
     }
 
-    video
+    video,
+    .douyin-player-triple-video
     {
         height: calc(100% - 48px) !important;
     }

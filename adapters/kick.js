@@ -95,7 +95,8 @@
     const util = globalThis.__slipstreamliveUtil;
     if (!util) return;
 
-    const { tracker, toNum, safeCall, registerSite, ENDLESS, BADGE_STYLE_PLAIN } = util;
+    const { tracker, toNum, safeCall, registerSite, bufferedLatency, visibleArea, largest,
+        ENDLESS, WALL_MIN, WALL_MAX, BADGE_STYLE_PLAIN } = util;
 
     /** このアダプターを使うホスト名（kick.com と player.kick.com）。 */
     const HOST = /(^|\.)kick\.com$/;
@@ -183,13 +184,6 @@
      */
     const QUANTUM = 1;
     const RESYNC  = QUANTUM + 0.5;
-
-    /**
-     * 映像の時刻から求めた遅延を信じる範囲（秒）。DAZN と同じ考え方で、端末の時計のわずかなずれによる
-     * マイナスは 0 に丸め、大きくずれているとき（範囲の外）は IVS の getLiveLatency() に切り替えます。
-     */
-    const WALL_MIN = -5;
-    const WALL_MAX = 86400;
 
     /**
      * IVS プレーヤーの実体が、すでに破棄されているかどうか。
@@ -290,18 +284,6 @@
             if (fiber.child) stack.push(fiber.child);     // 子ノード
         }
         return null;
-    }
-
-    /**
-     * 要素のうち、画面内に見えている部分の面積を求める（adapters/tiktok.js と同じ考え方）。
-     * @param {Element} node 対象の要素
-     * @returns {number} 見えている面積（ピクセル²）。見えていなければ 0
-     */
-    function area(node) {
-        const rect   = node.getBoundingClientRect();
-        const width  = Math.min(rect.right, innerWidth) - Math.max(rect.left, 0);
-        const height = Math.min(rect.bottom, innerHeight) - Math.max(rect.top, 0);
-        return width > 0 && height > 0 ? width * height : 0;
     }
 
     /**
@@ -558,13 +540,8 @@
 
             let next = document.getElementById(MAIN_ID);
             if (!(next instanceof HTMLVideoElement)) {
-                next = null;
-                let size = 0;
-                for (const node of document.querySelectorAll('video')) {
-                    if (node.matches(AD_VIDEO)) continue;
-                    const value = area(node) * (node.paused ? 0.5 : 1);
-                    if (value > size) { next = node; size = value; }
-                }
+                next = largest(document.querySelectorAll('video'),
+                    (node) => (node.matches(AD_VIDEO) ? 0 : visibleArea(node) * (node.paused ? 0.5 : 1)));
                 // 画面内に見えるものが無ければ、つかんでいる video を（まだページにあれば）使い続けます。
                 next ??= video?.isConnected ? video : null;
             }
@@ -662,14 +639,7 @@
                 return latency.read(value);
             }
 
-            let edge = NaN;
-            try {
-                const ranges = video?.buffered;
-                if (ranges?.length) edge = Math.max(0, ranges.end(ranges.length - 1) - video.currentTime);
-            } catch {
-                edge = NaN;
-            }
-            stat.latency = edge;
+            stat.latency = Math.max(0, bufferedLatency(video)); // 求められなければ NaN のまま
             stat.atHead  = true;
             return stat;
         }

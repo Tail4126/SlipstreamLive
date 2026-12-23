@@ -1,6 +1,6 @@
 # Privacy Policy / プライバシーポリシー
 
-**Last updated / 最終更新:** 2026-12-06
+**Last updated / 最終更新:** 2026-12-23
 
 > **Note on Language / 言語に関する注記**
 > このポリシーは英語で書いたものが正式版で、日本語訳は参考用です。両者の内容にズレがあった場合は英語版を優先します。
@@ -102,7 +102,7 @@ One more thing happens on TikTok and Douyin, in Chromium-based browsers only: th
 
 ### 3. External communication and tracking
 
-* **One request, to Twitch itself, only when you ask for it** — when **Show broadcast time** is on (it's off by default) and you open a live stream or an archive on Twitch, the Extension asks Twitch's own server (`https://gql.twitch.tv/gql`, the same public API Twitch's website uses, with Twitch's own public client ID) when that stream started. It sends only the channel name or video number taken from the page's address, without cookies or any other credentials, at most once per page (and again after 30 seconds if the stream hasn't started or the request failed). The answer (the start time) is kept in memory only. Twitch's own privacy policy applies to that request, as it does to the rest of the page you're on.
+* **One request, to Twitch itself, only when you ask for it** — when **Show broadcast time** is on (it's off by default) and you open a live stream or an archive on Twitch, the Extension asks Twitch's own server (`https://gql.twitch.tv/gql`, the same public API Twitch's website uses, with Twitch's own public client ID) when that stream started. It sends only the channel name or video number taken from the page's address, without cookies or any other credentials, and doesn't ask again on the same page once it has an answer. If the stream hasn't started or the request failed, it asks again every 30 seconds until it gets one. The answer (the start time) is kept in memory only. Twitch's own privacy policy applies to that request, as it does to the rest of the page you're on.
 * **No other network requests** — not to a developer server, an analytics provider, an ad network, a CDN, anything. On every other site, the broadcast time uses only what's already in the page.
 * **No remote code** — everything that runs ships inside the package. Nothing gets downloaded or evaluated at runtime.
 * **No tracking** — no analytics, no telemetry, no unique IDs, no fingerprinting, no tracking cookies, no ads.
@@ -238,7 +238,7 @@ TikTok と抖音では、Chromium 系ブラウザの場合に限り、もう 1 �
 
 ### 3. 外部通信・トラッキング
 
-* **Twitch 自身への問い合わせ 1 種類だけ（オンにしたときだけ）** — **「配信当時の時刻を表示する」**（既定はオフ）がオンのときに Twitch のライブかアーカイブを開くと、その配信が始まった時刻を Twitch 自身のサーバー（`https://gql.twitch.tv/gql`。Twitch の Web サイトが使っているのと同じ公開の API で、Twitch 自身の公開の Client-ID を使います）に問い合わせます。送るのはページのアドレスにあるチャンネル名か動画の番号だけで、Cookie などの認証情報は付けません。問い合わせはページごとに 1 回までです（配信がまだ始まっていない・失敗したときは 30 秒後にもう 1 回）。答え（開始時刻）はメモリ上にだけ置きます。この問い合わせには、開いているページと同じく Twitch のプライバシーポリシーが適用されます。
+* **Twitch 自身への問い合わせ 1 種類だけ（オンにしたときだけ）** — **「配信当時の時刻を表示する」**（既定はオフ）がオンのときに Twitch のライブかアーカイブを開くと、その配信が始まった時刻を Twitch 自身のサーバー（`https://gql.twitch.tv/gql`。Twitch の Web サイトが使っているのと同じ公開の API で、Twitch 自身の公開の Client-ID を使います）に問い合わせます。送るのはページのアドレスにあるチャンネル名か動画の番号だけで、Cookie などの認証情報は付けません。答えが得られたら、同じページではもう問い合わせません。配信がまだ始まっていないときや失敗したときは、答えが得られるまで 30 秒おきに問い合わせ直します。答え（開始時刻）はメモリ上にだけ置きます。この問い合わせには、開いているページと同じく Twitch のプライバシーポリシーが適用されます。
 * **それ以外の通信なし** — 開発者のサーバーにも、解析サービスにも、広告ネットワークにも、CDNにも、どこにも接続しません。ほかのサイトの配信当時の時刻は、ページの中にある情報だけを使います。
 * **外部コードなし** — 動くコードは全部パッケージ内にあります。実行時に何かをダウンロードしたり評価したりはしません。
 * **トラッキングなし** — 解析、テレメトリ、識別子、フィンガープリンティング、トラッキングCookie、広告、どれも使いません。

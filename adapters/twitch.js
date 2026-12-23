@@ -461,9 +461,19 @@
              * 現在の遅延と、ライブ最前線にいるかを返す。
              * Twitch は atHead を教えてくれないので、tracker で自前に推定します
              * （tracker も結果の入れ物を使い回します）。
+             *
+             * ■ 0 以下を「不明」にする理由
+             *   getLiveLatency() は、まだ測れていない間（ページを開いた直後や、配信の前に流れる広告の間）0 を返します
+             *   （2026 年 12 月 23 日、プレーヤー 1.60.0-rc.2 で確認。広告の間は約 30 秒続きました）。
+             *   それを「観測した最小の遅延」として覚えると、本当の遅延（3〜5 秒）が届いたときに
+             *   「巻き戻して見ている」と取り違え、10 秒前後 (DVR) と表示していました。
+             *   配信の遅延が本当に 0 秒になることは無いので、0 以下は値が無いものとして扱います（YouTube・Kick と同じ）。
              * @returns {{ latency: number, atHead: boolean }}
              */
-            status: () => latency.read(toNum(ask('getLiveLatency', NaN))),
+            status() {
+                const value = toNum(ask('getLiveLatency', NaN));
+                return latency.read(value > 0 ? value : NaN);
+            },
 
             /**
              * このサイトが必要とするバッファの目安（秒）を返す。

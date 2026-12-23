@@ -24,6 +24,12 @@
  *   短い動画の再生にも影響するためです。本体の直播の URL（www.douyin.com/root/live/<数字>）は
  *   live.douyin.com/<数字> へ転送されるので、そちらで動きます。
  *
+ * ■ 3 画面モード（三屏模式。2026 年 12 月 23 日に確認）
+ *   縦長の直播を横に 3 つ並べて見せる機能です。映像は canvas（.douyin-player-triple-video の中）に描かれ、
+ *   もとの <video> は display:none（大きさ 0）のまま再生を続けます。速度を変えれば canvas の映像もそのとおりに進みます。
+ *   <video> の大きさではどれが映っているか分からないので、find() はプレーヤーの外枠の面積で選びます。
+ *   このモードは覚えられていて、次に開いた直播間でも最初から 3 画面になります。
+ *
  * ■ ライブ判定と遅延について
  *   - 同じページのまま次の直播へ切り替わることに備え、TikTok と同じく <video> の再生ソースが
  *     入れ替わったことを「別の配信になった」合図にします。
@@ -41,7 +47,7 @@
     const util = globalThis.__slipstreamliveUtil;
     if (!util) return;
 
-    const { registerSite, steerCores, ENDLESS, BADGE_STYLE_PLAIN } = util;
+    const { registerSite, steerCores, bufferedLatency, visibleArea, ENDLESS, BADGE_STYLE_PLAIN } = util;
 
     /** このアダプターを使うホスト名。 */
     const HOST = /^live\.douyin\.com$/;
@@ -96,23 +102,14 @@
         const stat    = { latency: NaN, atHead: true };
 
         /**
-         * 要素のうち、画面内に見えている部分の面積を求める。
-         * @param {Element} node 対象の要素
-         * @returns {number} 見えている面積（ピクセル²）。見えていなければ 0
-         */
-        function area(node) {
-            const rect   = node.getBoundingClientRect();
-            const width  = Math.min(rect.right, innerWidth) - Math.max(rect.left, 0);
-            const height = Math.min(rect.bottom, innerHeight) - Math.max(rect.top, 0);
-            return width > 0 && height > 0 ? width * height : 0;
-        }
-
-        /**
          * いちばん大きく映っている直播の video を探す。毎フレーム呼ばれます。
          *
          * 直播間には、映っているプレーヤー（LivePlayer_LivingPlayer）のほかに、次の直播のために
          * 先に作っておく大きさ 0 のプレーヤー（LivePlayer_PreCreatePlayer）があります。
          * 見えている面積で選ぶので、後者は選ばれません。
+         * 面積は <video> ではなくプレーヤーの外枠で測ります。3 画面モードでは <video> の大きさが 0 になるためです
+         * （このファイルの冒頭を参照）。同じプレーヤーの中に <video> が 2 つ以上あって並んだときは、
+         * <video> 自身の見えている面積が大きいほうを選びます（隠れている古い <video> を選ばないため）。
          * @returns {HTMLVideoElement|null} 見つかった video 要素
          */
         function find() {
@@ -131,9 +128,11 @@
 
             let best = null;
             let size = 0;
+            let own  = 0;
             for (const node of nodes) {
-                const value = area(node) * (node.paused ? 0.5 : 1);
-                if (value > size) { best = node; size = value; }
+                const value = visibleArea(node.closest(PLAYER) ?? node) * (node.paused ? 0.5 : 1);
+                const shown = visibleArea(node);
+                if (value > size || (value > 0 && value === size && shown > own)) { best = node; size = value; own = shown; }
             }
             video = best ?? (video?.isConnected ? video : null);
             return video;
@@ -206,14 +205,7 @@
              * @returns {{ latency: number, atHead: boolean }}
              */
             status() {
-                let latency = NaN;
-                try {
-                    const ranges = video?.buffered;
-                    if (ranges?.length) latency = ranges.end(ranges.length - 1) - video.currentTime;
-                } catch {
-                    latency = NaN;
-                }
-                stat.latency = latency;
+                stat.latency = bufferedLatency(video);
                 stat.atHead  = true;
                 return stat;
             },

@@ -449,6 +449,193 @@
     }
 
     /**
+     * <video> の受信済みデータ（buffered）から遅延（秒）を推定する。
+     * 「受信済みの末尾から、どれだけ遅れて再生しているか」で、配信元からの総遅延が分からないサイト
+     * （TikTok・抖音など）で使います。巻き戻しとは関係なく増減する値です。
+     * @param {HTMLVideoElement|null|undefined} video 対象の video 要素
+     * @returns {number} 推定した遅延（秒）。求められなければ NaN
+     */
+    function bufferedLatency(video) {
+        try {
+            const ranges = video?.buffered;
+            return ranges?.length ? ranges.end(ranges.length - 1) - video.currentTime : NaN;
+        } catch {
+            return NaN;
+        }
+    }
+
+    /**
+     * 要素のうち、画面内に見えている部分の面積を求める。
+     * @param {Element} node 対象の要素
+     * @returns {number} 見えている面積（ピクセル²）。見えていなければ 0
+     */
+    function visibleArea(node) {
+        const rect   = node.getBoundingClientRect();
+        const width  = Math.min(rect.right, innerWidth) - Math.max(rect.left, 0);
+        const height = Math.min(rect.bottom, innerHeight) - Math.max(rect.top, 0);
+        return width > 0 && height > 0 ? width * height : 0;
+    }
+
+    /**
+     * 点数がいちばん高い要素を選ぶ（同点なら先にあるほう）。
+     * ページに複数ある <video> から、見ているものを選ぶのに使います。
+     * @template {Element} T
+     * @param {Iterable<T>} nodes 候補の要素
+     * @param {(node: T) => number} score 点数を返す関数。0 以下なら選びません
+     * @returns {T|null} 選んだ要素。無ければ null
+     */
+    function largest(nodes, score) {
+        let best = null;
+        let top  = 0;
+        for (const node of nodes) {
+            const value = score(node);
+            if (value > top) { best = node; top = value; }
+        }
+        return best;
+    }
+
+    /**
+     * 再生位置が「1970 年からの経過秒数」（世界の時計）にそろっているとみなす下限（秒）。
+     * DAZN と ABEMA のライブは、再生位置がそのまま現在時刻（例: 1793385642 秒 ＝ 2026 年 10 月）になっています。
+     * 10 億秒は 2001 年 9 月で、ふつうの番組の長さとは桁が違うため、取り違えません。
+     */
+    const EPOCH_MIN = 1e9;
+
+    /**
+     * 求めた遅延を信じる範囲（秒）。
+     * 端末の時計は少しずれていることがあるため、わずかなマイナスまでは許して 0 に丸めます。
+     * 範囲の外になるときは、別の求め方に切り替えます。
+     */
+    const WALL_MIN = -5;
+    const WALL_MAX = 86400;
+
+    /**
+     * dash.js のライブ（DAZN・ABEMA）の遅延と、最前線にいるかを求める道具。
+     *
+     * 3 つの求め方を、使えるものから順に試します。
+     *   1) 世界の時計 … 「今の時刻 − 再生位置」。再生位置が 1970 年からの経過秒数にそろっている配信では
+     *      （MPD の availabilityStartTime が 1970 年）、この差がそのまま「現実の時刻から何秒遅れて見ているか」
+     *      になります（dash.js の getCurrentLiveLatency() と同じ考え方です）。
+     *   2) シーク可能範囲 … 「範囲の末尾 − 再生位置」。差が WALL_MIN〜WALL_MAX に収まり、
+     *      範囲の末尾が endMax より小さい（本当の範囲らしい）ときだけ使います。
+     *   3) バッファ … 「受信済みの末尾 − 再生位置」。最後の手段です。
+     *      再生が始まる前は、再生位置がまだ 0 なのに、バッファだけが 1970 年基準の位置に入ることがあります。
+     *      差がそのまま「1798000920 秒」のような値になるので（2026 年 12 月に DAZN で確認）、
+     *      WALL_MAX を超えたら不明とします。
+     *
+     * 1) と 2) は配信の最新地点からの遅れなので、tracker() で巻き戻し視聴（DVR）を見分けます。
+     * 3) はバッファが溜まるだけで伸びる値で、巻き戻しとは関係なく増減するため、比べずに常に「最前線にいる」として
+     * 返します（そうしないと、読み込み始めに溜まっていくバッファを巻き戻しと取り違え、(DVR) と表示してしまいます）。
+     * @param {number} [endMax=Infinity] シーク可能範囲の末尾が、この値（秒）以上なら使わない
+     * @returns {{ read: (video: HTMLVideoElement|null) => { latency: number, atHead: boolean }, restart: () => void, reset: () => void }}
+     *     read()    … 遅延を求める（結果の入れ物は使い回します）
+     *     restart() … 巻き戻しの判定に使う記録だけをやり直す（再生が詰まったときに呼びます）
+     *     reset()   … 覚えていることをすべて捨てる（配信が切り替わったときに呼びます）
+     */
+    function dashLag(endMax = Infinity) {
+        const latency = tracker();
+        const stat    = { latency: NaN, atHead: true };
+
+        /**
+         * @type {string} 直前に遅延を求めた方法（'wall' / 'seekable' / 'buffer'。まだ無ければ ''）。
+         * 方法が変わったら、tracker が覚えている最小値は比べ物にならないので捨てます。
+         */
+        let method = '';
+
+        return {
+            read(video) {
+                let how   = '';
+                let value = NaN;
+                try {
+                    const at = video?.currentTime ?? NaN;
+
+                    if (at > EPOCH_MIN) {
+                        const wall = Date.now() / 1000 - at;
+                        if (wall >= WALL_MIN && wall <= WALL_MAX) { how = 'wall'; value = Math.max(0, wall); }
+                    }
+                    if (!how && video) {
+                        const ahead = seekableLatency(video);
+                        if (ahead >= WALL_MIN && ahead <= WALL_MAX && at + ahead < endMax) { how = 'seekable'; value = Math.max(0, ahead); }
+                    }
+                    if (!how && video) {
+                        const ahead = bufferedLatency(video);
+                        how   = 'buffer';
+                        value = ahead <= WALL_MAX ? Math.max(0, ahead) : NaN; // 再生位置が、まだバッファの位置へ移っていなければ不明
+                    }
+                } catch {
+                    how   = '';
+                    value = NaN;
+                }
+
+                if (how !== method) {
+                    method = how;
+                    latency.reset();
+                }
+
+                if (how === 'wall' || how === 'seekable') return latency.read(value);
+                stat.latency = value;
+                stat.atHead  = true;
+                return stat;
+            },
+
+            restart: () => latency.reset(),
+
+            reset() {
+                method = '';
+                latency.reset();
+            },
+        };
+    }
+
+    /**
+     * セグメント 1 個の長さを、バッファの末尾の伸び方から測る道具（DAZN・ABEMA）。
+     *
+     * dash.js はセグメントを 1 個ずつ追加するので、バッファの末尾は「セグメント 1 個の長さ」ずつ
+     * 階段状に伸びます。その段差を直近 STEP_KEEP 回ぶん覚えておきます。
+     * 小さすぎる伸びは音声と映像の届く時刻のずれ、大きすぎる伸びはシークや一時停止の後の読み込みなので数えません。
+     * @param {number} most 「セグメント 1 個ぶん」として数える伸びの上限（秒）
+     * @returns {{ measure: (video: HTMLVideoElement|null) => void, summary: (reduce: (steps: number[]) => number, guess: number) => number, reset: () => void }}
+     *     measure() … 今のバッファの末尾を見て、伸びていれば記録する
+     *     summary() … 記録を reduce で 1 つの値にまとめる。記録が STEP_MIN_N 個に満たなければ guess
+     *     reset()   … 記録を捨てる
+     */
+    function segmentMeter(most) {
+        const STEP_MIN   = 0.2; // 数える伸びの下限（秒）
+        const STEP_KEEP  = 9;   // 何回ぶん覚えておくか
+        const STEP_MIN_N = 3;   // 使い始めるのに必要な記録の数
+
+        /** @type {number} 前回見たバッファの末尾（秒） */
+        let edge    = NaN;
+        /** @type {number[]} 直近の伸び幅（秒） */
+        const steps = [];
+
+        return {
+            measure(video) {
+                let end = NaN;
+                try {
+                    const ranges = video?.buffered;
+                    if (ranges?.length) end = ranges.end(ranges.length - 1);
+                } catch {
+                    end = NaN;
+                }
+                const grew = end - edge;
+                if (grew >= STEP_MIN && grew <= most) {
+                    steps.push(grew);
+                    if (steps.length > STEP_KEEP) steps.shift();
+                }
+                edge = end;
+            },
+
+            summary: (reduce, guess) => (steps.length >= STEP_MIN_N ? reduce(steps) : guess),
+
+            reset() {
+                edge = NaN;
+                steps.length = 0;
+            },
+        };
+    }
+
+    /**
      * ページ内の <video> 要素を探し続け、入れ替わりを検知する「見張り役」を作る。
      *
      * ■ なぜ必要？
@@ -722,6 +909,7 @@
     // inject.js がこれを受け取った直後、変数ごと削除します。
     globalThis.__slipstreamliveUtil ??= {
         clamp, toNum, pick, series, tracker,
-        ENDLESS, BADGE_STYLE_PLAIN, safeCall, seekableLatency, videoWatcher, registerSite, steerCores,
+        ENDLESS, WALL_MIN, WALL_MAX, BADGE_STYLE_PLAIN, safeCall, seekableLatency, bufferedLatency,
+        visibleArea, largest, dashLag, segmentMeter, videoWatcher, registerSite, steerCores,
     };
 })();
