@@ -18,10 +18,101 @@
 }
 
 /*
+    時計とバッジを足しても、Kick 自身のボタンを再生バーの外へ押し出さないようにします。
+
+    2026 年 12 月の Kick の再生バーは「左の組・右の組」の 2 列の grid（1fr auto）です。1fr の列は中身より狭くならないので、
+    左の組に時計とバッジを足すと列ごと広がり、右の組の「全画面」「設定」とシークバーの右端がプレイヤーの外へはみ出しました
+    （右の組にミニプレイヤー・字幕のボタンが増えたため、幅 764px のプレイヤーで 890px 必要でした）。
+
+      - 左の組の最小幅を 0 にし、右の組をいつも残します。
+      - 収まらない幅では、時計を折り返し、バッジの余白を詰めます（既定の表示形式なら 2 行で、幅 764px ですべて収まります）。
+        境目の幅は、時計があるときは 900px、バッジだけのときは 730px です（どちらも必要な幅の実測に少し余裕を足した値）。
+      - それでも入らないものは、折り返して 2 段目へ送り、1 段目の高さで切り取って隠します（数字を途中で切らないため）。
+        隠す順は、時計、残量、遅延、再生速度です。時計を先に回すのは、clock/kick.js の yieldToBadges() が付ける目印です。
+    対象は時計かバッジが入っているときだけで、どちらも出していなければ Kick の見た目は変わりません。
+*/
+#injected-embedded-channel-player-video .z-controls.bottom-0:has(> div > :is(.slpstrm-clock, ._slipstreamlive_playbackrate))
+{
+    container: slpstrm-kick-bar / inline-size;
+
+    > div:has(> :is(.slpstrm-clock, ._slipstreamlive_playbackrate))
+    {
+        min-width: 0;
+    }
+}
+
+@container slpstrm-kick-bar (max-width: 900px)
+{
+    #injected-embedded-channel-player-video .z-controls.bottom-0 > div:has(> .slpstrm-clock)
+    {
+        flex-wrap: wrap;
+        align-content: start;
+        height: 48px;
+        overflow: clip;
+
+        > *
+        {
+            flex-shrink: 0;
+        }
+
+        > .slpstrm-clock
+        {
+            /*
+                1 段の高さ（48px）に入るのは 3 行までです。空白の多い形式（DDD, MMM D, YYYY hh:mm:ss など）を min-content まで
+                縮めると 4 行以上になって下が切れるので、1 行で書いたときの長さの 42% を幅にします（折り返しの無駄を見込んで 1/3 より広く）。
+                calc-size() の無いブラウザー（Firefox）では 70px です。
+            */
+            width: 70px;
+            width: calc-size(max-content, max(70px, size * 0.42));
+            min-width: min-content;
+            margin-inline: 2px;
+            font-size: 11px;
+            line-height: 1.2;
+            text-align: center;
+            white-space: normal;
+            word-break: keep-all;
+
+            &[data-slpstrm-crowded]
+            {
+                order: 1;
+            }
+        }
+
+        /* バッジの余白は要素の style 属性で指定しているので、!important が要ります。 */
+        > :is(._slipstreamlive_playbackrate, ._slipstreamlive_latency, ._slipstreamlive_health)
+        {
+            padding-inline: 3px !important;
+        }
+    }
+}
+
+@container slpstrm-kick-bar (max-width: 730px)
+{
+    #injected-embedded-channel-player-video .z-controls.bottom-0 > div:has(> ._slipstreamlive_playbackrate)
+    {
+        flex-wrap: wrap;
+        align-content: start;
+        height: 48px;
+        overflow: clip;
+
+        > *
+        {
+            flex-shrink: 0;
+        }
+
+        > :is(._slipstreamlive_playbackrate, ._slipstreamlive_latency, ._slipstreamlive_health)
+        {
+            padding-inline: 3px !important;
+        }
+    }
+}
+
+/*
     再生バーを動画に重ねずに常に表示します（再生バーを出し続ける処理は clock/kick.js）。
-    動画を再生バーとシークバーの高さだけ縮めて、空いた下端に再生バーを置きます。全画面表示では Kick 標準のまま。
+    動画を再生バーとシークバーの高さ（2026 年 12 月の時点で合わせて 84px）だけ縮めて、空いた下端に再生バーを置きます。
+    全画面表示では Kick 標準のまま。
 */
 html[data-slpstrm-clock-pin] #injected-embedded-channel-player-video video:not(:fullscreen, :fullscreen *)
 {
-    height: calc(100% - 76px);
+    height: calc(100% - 84px);
 }

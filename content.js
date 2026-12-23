@@ -26,7 +26,7 @@
  *     <html data-slpstrm='{"enabled":true,"speedupRate":1.25, ...}'>
  *
  * ■ 処理の流れ
- *   保存領域から設定を読む → サイト用に整える → JSON 化 → data 属性へ書き込む
+ *   保存領域から設定を読む → サイト用に整える → ページへ渡さない項目を除く → JSON 化 → data 属性へ書き込む
  *   （設定が変更されたら、その都度書き直す）
  *   拡張機能の無効化・削除・更新で本体との接続が切れたら、「無効」を書き込んで制御を止めさせる
  */
@@ -36,8 +36,8 @@
     // common.js が用意した道具箱から、必要なものだけ取り出します。
     // `?? {}` を付けているのは、万一 common.js が読み込まれていなくても
     // ここでエラーにならず、次行の判定で静かに終了させるためです。
-    const { api, store, log, alive, siteOf, settingsOf } = globalThis.SLPSTRM ?? {};
-    if (!siteOf || !settingsOf) return;
+    const { api, store, log, alive, KEYS, siteOf, settingsOf } = globalThis.SLPSTRM ?? {};
+    if (!KEYS || !siteOf || !settingsOf) return;
 
     /**
      * 本体との接続が切れているかを確かめる間隔（ミリ秒）。
@@ -112,11 +112,14 @@
 
     /**
      * 保存データを受け取り、このサイト用に整えてから書き込む。
+     * data 属性はページのスクリプトからも読めるので、inject.js が使わない項目（KEYS の page: false。
+     * 自由に入力できる「表示形式」など）は除きます。
      * @param {Record<string, unknown>} data storage から読んだ生の設定データ
      * @returns {void}
      */
     function apply(data) {
-        json = JSON.stringify(settingsOf(data, site));
+        const settings = Object.entries(settingsOf(data, site)).filter(([key]) => KEYS[key].page !== false);
+        json = JSON.stringify(Object.fromEntries(settings));
         log.say('settings', site, json);
         write();
     }

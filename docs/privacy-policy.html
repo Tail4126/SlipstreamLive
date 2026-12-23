@@ -32,7 +32,7 @@
     <div class="page-head">
         <h1>プライバシーポリシー</h1>
         <div class="page-meta">
-            <span>最終更新: 2026-12-06</span>
+            <span>最終更新: 2026-12-23</span>
         </div>
         <div class="lang-note">
             <strong>言語について。</strong>
@@ -118,7 +118,7 @@ https://tv.youtube.com/*           (only after you allow it)</div>
         <div class="policy-section">
             <h2><span class="num">3</span> External communication and tracking</h2>
             <ul>
-                <li><strong style="color:var(--ink)">One request, to Twitch itself, only when you ask for it</strong> — when <strong>Show broadcast time</strong> is on (it's off by default) and you open a live stream or an archive on Twitch, the Extension asks Twitch's own server (<code>https://gql.twitch.tv/gql</code>, the same public API Twitch's website uses, with Twitch's own public client ID) when that stream started. It sends only the channel name or video number taken from the page's address, without cookies or any other credentials, at most once per page (and again after 30 seconds if the stream hasn't started or the request failed). The answer (the start time) is kept in memory only. Twitch's own privacy policy applies to that request, as it does to the rest of the page you're on.</li>
+                <li><strong style="color:var(--ink)">One request, to Twitch itself, only when you ask for it</strong> — when <strong>Show broadcast time</strong> is on (it's off by default) and you open a live stream or an archive on Twitch, the Extension asks Twitch's own server (<code>https://gql.twitch.tv/gql</code>, the same public API Twitch's website uses, with Twitch's own public client ID) when that stream started. It sends only the channel name or video number taken from the page's address, without cookies or any other credentials, and doesn't ask again on the same page once it has an answer. If the stream hasn't started or the request failed, it asks again every 30 seconds until it gets one. The answer (the start time) is kept in memory only. Twitch's own privacy policy applies to that request, as it does to the rest of the page you're on.</li>
                 <li><strong style="color:var(--ink)">No other network requests</strong> — not to a developer server, an analytics provider, an ad network, a CDN, anything. On every other site, the broadcast time uses only what's already in the page.</li>
                 <li><strong style="color:var(--ink)">No remote code</strong> — everything that runs ships inside the package. Nothing gets downloaded or evaluated at runtime.</li>
                 <li><strong style="color:var(--ink)">No tracking</strong> — no analytics, no telemetry, no unique IDs, no fingerprinting, no tracking cookies, no ads.</li>
@@ -227,7 +227,7 @@ https://tv.youtube.com/*           （許可した場合のみ）</div>
         <div class="policy-section">
             <h2><span class="num">3</span> 外部通信・トラッキング</h2>
             <ul>
-                <li><strong style="color:var(--ink)">Twitch 自身への問い合わせ 1 種類だけ（オンにしたときだけ）</strong> — <strong>「配信当時の時刻を表示する」</strong>（既定はオフ）がオンのときに Twitch のライブかアーカイブを開くと、その配信が始まった時刻を Twitch 自身のサーバー（<code>https://gql.twitch.tv/gql</code>。Twitch の Web サイトが使っているのと同じ公開の API で、Twitch 自身の公開の Client-ID を使います）に問い合わせます。送るのはページのアドレスにあるチャンネル名か動画の番号だけで、Cookie などの認証情報は付けません。問い合わせはページごとに 1 回までです（配信がまだ始まっていない・失敗したときは 30 秒後にもう 1 回）。答え（開始時刻）はメモリ上にだけ置きます。この問い合わせには、開いているページと同じく Twitch のプライバシーポリシーが適用されます。</li>
+                <li><strong style="color:var(--ink)">Twitch 自身への問い合わせ 1 種類だけ（オンにしたときだけ）</strong> — <strong>「配信当時の時刻を表示する」</strong>（既定はオフ）がオンのときに Twitch のライブかアーカイブを開くと、その配信が始まった時刻を Twitch 自身のサーバー（<code>https://gql.twitch.tv/gql</code>。Twitch の Web サイトが使っているのと同じ公開の API で、Twitch 自身の公開の Client-ID を使います）に問い合わせます。送るのはページのアドレスにあるチャンネル名か動画の番号だけで、Cookie などの認証情報は付けません。答えが得られたら、同じページではもう問い合わせません。配信がまだ始まっていないときや失敗したときは、答えが得られるまで 30 秒おきに問い合わせ直します。答え（開始時刻）はメモリ上にだけ置きます。この問い合わせには、開いているページと同じく Twitch のプライバシーポリシーが適用されます。</li>
                 <li><strong style="color:var(--ink)">それ以外の通信なし</strong> — 開発者のサーバーにも、解析サービスにも、広告ネットワークにも、CDNにも、どこにも接続しません。ほかのサイトの配信当時の時刻は、ページの中にある情報だけを使います。</li>
                 <li><strong style="color:var(--ink)">外部コードなし</strong> — 動くコードは全部パッケージ内にあります。実行時に何かをダウンロードしたり評価したりはしません。</li>
                 <li><strong style="color:var(--ink)">トラッキングなし</strong> — 解析、テレメトリ、識別子、フィンガープリンティング、トラッキングCookie、広告、どれも使いません。</li>

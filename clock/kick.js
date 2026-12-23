@@ -67,6 +67,37 @@
         video.parentElement?.dispatchEvent(new MouseEvent('mousemove', { bubbles: true }));
     }
 
+    /** 時計まで並べる幅が無いことを示す、時計に付ける目印（clock/kick.css が見ます）。 */
+    const CROWDED = 'data-slpstrm-crowded';
+
+    /**
+     * 再生バーの左側に全部は入らないとき、時計から先に隠す（バッジを優先する）。
+     *
+     * 狭い幅では、clock/kick.css が入りきらないものを 2 段目へ折り返して隠します。折り返すのは並びの後ろからなので、
+     * バッジの左にある時計を残してバッジを隠してしまいます。そこで、時計の分の幅が足りないときは目印を付け、
+     * CSS の order で時計を最後に回して、時計を 2 段目へ送ります。2 段目にあっても幅は測れるので、
+     * 広くなれば目印を外して元の位置（バッジの左）に戻せます。
+     * @param {HTMLElement} clock 時計の要素
+     * @param {Element} left 再生バーの左側の箱
+     * @returns {void}
+     */
+    function yieldToBadges(clock, left) {
+        const style = getComputedStyle(left);
+        let crowded = false;
+        if (style.flexWrap === 'wrap') { // 折り返すのは、clock/kick.css が狭い幅と判断したときだけ
+            const { marginLeft, marginRight } = getComputedStyle(clock);
+            const space = left.clientWidth - Number.parseFloat(style.paddingLeft) - Number.parseFloat(style.paddingRight);
+            const gap   = Number.parseFloat(style.columnGap) || 0;
+            let need = Number.parseFloat(marginLeft) + Number.parseFloat(marginRight) - gap;
+            for (const node of left.children) {
+                const { width } = node.getBoundingClientRect();
+                if (width > 0) need += width + gap; // 表示していないバッジ（display: none）は数えない
+            }
+            crowded = need > space;
+        }
+        if (clock.hasAttribute(CROWDED) !== crowded) clock.toggleAttribute(CROWDED, crowded);
+    }
+
     core.start({
         // ページ内のほかの動画（おすすめのプレビューなど）は除きます。
         video: '#injected-embedded-channel-player-video video',
@@ -88,6 +119,7 @@
             const left = video.closest('#injected-embedded-channel-player-video')?.querySelector('.z-controls.bottom-0 > div');
             if (!left) return false; // 再生バーが隠れているとき（Kick は要素ごと消す）
             core.dock(clock, left); // SlipstreamLive のバッジがあれば、その左
+            yieldToBadges(clock, left);
             return true;
         },
     });

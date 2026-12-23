@@ -46,13 +46,48 @@
         <h1>Changelog</h1>
         <p class="lede">Only the changes that matter when you use it, version by version. The detailed developer log is in <a href="https://github.com/Tail4126/SlipstreamLive/blob/main/CHANGELOG.md" target="_blank" rel="noopener">CHANGELOG.md on GitHub</a> (Japanese).</p>
         <div class="page-meta">
-            <span>Latest version 1.13.0</span>
+            <span>Latest version 1.14.3</span>
         </div>
         <div class="note">
             <p><strong>After an update, reload any stream page you have open.</strong> Right after an update, control stops in tabs that were already open. Reloading starts the new version.</p>
         </div>
     </div>
 
+
+    <section class="doc-section" id="v1-14-3">
+        <h2>1.14.3 <span class="num">2026-12-23</span></h2>
+        <ul>
+            <li>Kick: when the player is too narrow, the broadcast time is now hidden first, so the speed, delay, and buffer badges stay visible.</li>
+            <li>Twitch: if a stream ends and starts again while you're watching, the elapsed time now follows the new stream.</li>
+        </ul>
+    </section>
+
+    <section class="doc-section" id="v1-14-2">
+        <h2>1.14.2 <span class="num">2026-12-23</span></h2>
+        <ul>
+            <li>Twitch: with the broadcast time turned on, opening a highlight or an upload no longer keeps asking for the start time over and over. The privacy policy now describes these requests more precisely.</li>
+            <li>Kick: the broadcast time is no longer cut off at the bottom with some display formats.</li>
+            <li>Settings such as the time format are no longer written where the site's own scripts can read them.</li>
+        </ul>
+    </section>
+
+    <section class="doc-section" id="v1-14-1">
+        <h2>1.14.1 <span class="num">2026-12-23</span></h2>
+        <ul>
+            <li><strong>Brought up to date with recent changes on the supported sites.</strong></li>
+            <li>Twitch: the delay badge no longer shows <code>(DVR)</code> right after opening a stream or after an ad when you haven't rewound.</li>
+            <li>Kick: showing the broadcast time or the badges no longer pushes the fullscreen and settings buttons out of the player. When space is tight, the time wraps onto two lines, and anything that still doesn't fit is hidden.</li>
+            <li>Douyin: now works in the "three-screen" mode (三屏模式), which shows the video three times side by side.</li>
+            <li>DAZN: fixed an absurdly large delay shown before playback starts, and the position of the badges.</li>
+        </ul>
+    </section>
+
+    <section class="doc-section" id="v1-14-0">
+        <h2>1.14.0 <span class="num">2026-12-18</span></h2>
+        <ul>
+            <li><strong>Added an option not to speed up while you're watching behind live (DVR)</strong> (off by default). While you're rewound, playback stays at normal speed, with neither catch-up nor the minimum speed. You can also choose how many seconds behind counts as rewound.</li>
+        </ul>
+    </section>
 
     <section class="doc-section" id="v1-13-0">
         <h2>1.13.0 <span class="num">2026-12-06</span></h2>

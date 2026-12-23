@@ -46,13 +46,48 @@
         <h1>変更履歴</h1>
         <p class="lede">使う人に関係のある変更だけを、バージョンごとに短くまとめています。開発者向けの細かい記録は <a href="https://github.com/Tail4126/SlipstreamLive/blob/main/CHANGELOG.md" target="_blank" rel="noopener">GitHub の CHANGELOG.md</a> にあります。</p>
         <div class="page-meta">
-            <span>最新バージョン 1.13.0</span>
+            <span>最新バージョン 1.14.3</span>
         </div>
         <div class="note">
             <p><strong>更新したら、開いている配信のページを再読み込みしてください。</strong>更新の直後は、すでに開いていたタブでの制御が止まります。再読み込みすると、新しいバージョンで動き始めます。</p>
         </div>
     </div>
 
+
+    <section class="doc-section" id="v1-14-3">
+        <h2>1.14.3 <span class="num">2026-12-23</span></h2>
+        <ul>
+            <li>Kick：プレイヤーの幅が足りないときは、時刻から先に隠し、速度・遅延・残量のバッジを残すようにしました。</li>
+            <li>Twitch：見ている間に配信が始まり直したとき、配信経過時間が前の配信のままになっていたのを直しました。</li>
+        </ul>
+    </section>
+
+    <section class="doc-section" id="v1-14-2">
+        <h2>1.14.2 <span class="num">2026-12-23</span></h2>
+        <ul>
+            <li>Twitch：配信当時の時刻を表示する設定でハイライトなどを開いたとき、開始時刻を何度も問い合わせ続けていたのを直しました。プライバシーポリシーの説明も、実際の動作に合わせて詳しくしました。</li>
+            <li>Kick：時刻の表示形式によって、時刻の下が切れることがあったのを直しました。</li>
+            <li>時刻の表示形式などの設定を、サイト側から読める場所に書かないようにしました。</li>
+        </ul>
+    </section>
+
+    <section class="doc-section" id="v1-14-1">
+        <h2>1.14.1 <span class="num">2026-12-23</span></h2>
+        <ul>
+            <li><strong>対応サイトの最新の作りに合わせました。</strong></li>
+            <li>Twitch：開いた直後や広告が明けた後に、巻き戻していないのに <code>(DVR)</code> と表示されることがあったのを直しました。</li>
+            <li>Kick：時刻やバッジを表示すると「全画面」「設定」のボタンがプレイヤーからはみ出していたのを直しました。幅が足りないときは時刻を 2 行にし、それでも入らない表示は隠します。</li>
+            <li>抖音：映像を 3 つ並べる「三屏模式」でも動くようにしました。</li>
+            <li>DAZN：再生が始まる前に遅延が桁違いの値になる不具合と、バッジの位置を直しました。</li>
+        </ul>
+    </section>
+
+    <section class="doc-section" id="v1-14-0">
+        <h2>1.14.0 <span class="num">2026-12-18</span></h2>
+        <ul>
+            <li><strong>「DVR 中は加速しない」を加えました</strong>（既定はオフ）。巻き戻して見ている間は、加速も最低速度も使わず等倍で再生します。最前線から何秒以上遅れたら見送るかも選べます。</li>
+        </ul>
+    </section>
 
     <section class="doc-section" id="v1-13-0">
         <h2>1.13.0 <span class="num">2026-12-06</span></h2>
