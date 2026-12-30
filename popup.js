@@ -87,7 +87,7 @@
         ['clockSymbolSecond',  ['ss', 's']],
     ];
 
-    /** 対応サイト ID の配列（['youtube', 'twitch', 'twitcasting', 'tiktok', 'dazn', 'kick', 'abema', 'douyin']）。 */
+    /** 対応サイト ID の配列（['youtube', 'twitch', 'twitcasting', 'tiktok', 'dazn', 'kick', 'abema', 'douyin', 'facebook', 'instagram', 'niconico']）。 */
     const sites  = Object.keys(SITES);
 
     /**
@@ -122,6 +122,11 @@
     const grantText   = document.getElementById('grant-text');
     const grantButton = document.getElementById('grant-button');
 
+    /** 許可制のサイトをまとめて許可する案内と、その中の文言・ボタン（renderGrantAll() が決めます）。 */
+    const grantAll       = document.getElementById('grant-all');
+    const grantAllText   = document.getElementById('grant-all-text');
+    const grantAllButton = document.getElementById('grant-all-button');
+
     /**
      * 許可を得てから動かすもの（shared/schema.js の GRANTS）ごとの、許可の状態
      * （許可の単位の ID → 許可済みなら true。ID は DAZN なら 'dazn'、YouTube TV なら 'youtubetv'）。
@@ -137,6 +142,14 @@
      * @type {Set<string>}
      */
     const enabledNow = new Set();
+
+    /**
+     * 「まとめて有効にする」を押したかどうか（断られたら false に戻します）。
+     * 全部許可されたあと、案内をすぐ消さずに「有効にしました」と出すために覚えておきます。
+     * 結果を待たず、押した時点で立てます。permissions.onAdded のほうが先に届いて描き直すことがあり、
+     * 結果を待つと、案内が一瞬消えてから出直すためです。
+     */
+    let askedAll = false;
 
     /**
      * 画面上のすべての入力欄。
@@ -384,9 +397,44 @@
         // サイトそのものが許可制のものはサイトの表示名を、追加のアドレス（YouTube TV）はその名前を使います。
         const label = target.required ? siteLabel(target.site) : target.label;
         const here  = activeId === current && (target.required || target.host?.test(activeHost) === true);
-        grantText.textContent   = done ? t('grantDone') : t('grantDesc', label);
+        // 配信当時の時刻に対応していないもの（Facebook・Instagram・YouTube TV）では、時刻に触れない文言を使います。
+        const desc  = target.clock?.length ? 'grantDesc' : 'grantDescSpeed';
+        grantText.textContent   = done ? t('grantDone') : t(desc, label);
         grantButton.hidden      = done;
         grantButton.textContent = here ? t('grantHere') : t('grantSite', label);
+    }
+
+    /**
+     * 許可制のサイトのうち、まだ許可されていないもの。
+     * 追加のアドレス（YouTube TV）は、米国外の人には関係が無いので含めません。
+     * ボタンのクリックの処理から何も待たずに呼ぶため、同期の関数にしてあります。
+     * @returns {{ id: string, site: string, origins: string[] }[]} 許可の単位（GRANTS の項目）の配列
+     */
+    const missingGrants = () => GRANTS.filter((grant) => grant.required && granted.get(grant.id) !== true);
+
+    /**
+     * 「まとめて有効にする」の案内を出し分ける。
+     *
+     *   許可していないサイトがある   … その名前を並べ、ボタンを出す
+     *   このボタンで全部許可した直後 … ボタンを消し、「有効にしました」を出す
+     *   前から全部許可されている     … 出さない
+     *
+     * 残りが 1 サイトだけのとき（更新で 1 つ増えたときなど）は、「まとめて」では大げさなので、
+     * ボタンの文言を「DAZN で有効にする」のようなサイト名入りにします。
+     * @returns {void}
+     */
+    function renderGrantAll() {
+        const labels = missingGrants().map((grant) => siteLabel(grant.site));
+        const done   = labels.length === 0;
+
+        grantAll.hidden = done && !askedAll;
+        if (grantAll.hidden) return;
+
+        grantAllText.textContent = done
+            ? t('grantDone')
+            : t('grantAllDesc', new Intl.ListFormat(locale).format(labels));
+        grantAllButton.hidden      = done;
+        grantAllButton.textContent = labels.length === 1 ? t('grantSite', labels[0]) : t('grantAll');
     }
 
     /**
@@ -395,20 +443,37 @@
      * 許可されたあとのスクリプトの登録は、background.js が permissions.onAdded で行います。
      * Firefox では許可ダイアログが出るとこの画面が閉じることがあり、ここより後ろが動かない
      * 場合があるためです（この関数は「画面が残っていれば表示を更新する」だけの役目です）。
-     * @param {string} id 許可を求めた許可の単位の ID
+     * @param {string[]} ids 許可を求めた許可の単位の ID
      * @param {Promise<boolean>} asking permissions.request() が返した Promise
-     * @returns {Promise<void>}
+     * @returns {Promise<boolean>} 許可されたら true
      */
-    async function settleGrant(id, asking) {
+    async function settleGrant(ids, asking) {
         let ok = false;
         try {
             ok = (await asking) === true;
         } catch (error) {
-            log.warn('permissions.request', id, error);
+            log.warn('permissions.request', ids, error);
         }
-        if (ok) enabledNow.add(id);
+        if (ok) for (const id of ids) enabledNow.add(id);
         await loadGrants();
         render();
+        return ok;
+    }
+
+    /**
+     * ブラウザに許可を求める。permissions.request() の決まりは onGrantClick() の説明を参照。
+     * @param {{ id: string, origins: string[] }[]} targets 許可を求める許可の単位
+     * @returns {Promise<boolean>} 許可されたら true
+     */
+    function askGrants(targets) {
+        const ids = targets.map((grant) => grant.id);
+        let asking;
+        try {
+            asking = api.permissions.request({ origins: targets.flatMap((grant) => grant.origins) });
+        } catch (error) {
+            asking = Promise.reject(error);
+        }
+        return settleGrant(ids, asking);
     }
 
     /**
@@ -422,16 +487,20 @@
      */
     function onGrantClick() {
         const target = grantOf(current);
-        if (!target) return;
+        if (target) void askGrants([target]);
+    }
 
-        let asking;
-        try {
-            asking = api.permissions.request({ origins: target.origins });
-        } catch (error) {
-            log.warn('permissions.request', target.id, error);
-            return;
-        }
-        void settleGrant(target.id, asking);
+    /**
+     * 「まとめて有効にする」ボタンが押されたとき。まだ許可していないサイトだけを、1 回の確認でまとめて求めます。
+     * @returns {Promise<void>}
+     */
+    async function onGrantAllClick() {
+        const targets = missingGrants();
+        if (!targets.length) return;
+        askedAll = true;
+        if (await askGrants(targets)) return;
+        askedAll = false;
+        render();
     }
 
     /**
@@ -448,6 +517,7 @@
 
         // 許可が必要なサイトなら「このサイトで有効にする」の案内を出します。
         renderGrant();
+        renderGrantAll();
 
         // タブの選択状態を更新（aria-selected はスクリーンリーダー向けの情報でもあり、
         // CSS もこの属性を見て選択中のタブを塗り分けます）。
@@ -812,6 +882,10 @@
      */
     function buildTabs() {
         const bar = document.getElementById('tabs');
+
+        // タブは 2 段に並べます。1 段に並べる数をここで決め、popup.css の #tabs が列の数に使います。
+        bar.style.setProperty('--tab-columns', String(Math.ceil(sites.length / 2)));
+
         for (const site of sites) {
             const tab = document.createElement('button');
             tab.type        = 'button';
@@ -1059,6 +1133,7 @@
 
     // 「このサイトで有効にする」ボタンに動作を割り当て
     grantButton.addEventListener('click', onGrantClick);
+    grantAllButton.addEventListener('click', onGrantAllClick);
 
     buildTabs();                                     // サイト切り替えタブを生成
     buildHelp();                                     // 「?」の吹き出しを生成

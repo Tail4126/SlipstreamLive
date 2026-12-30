@@ -3,7 +3,7 @@
 
     "name": "__MSG_appName__",
     "short_name": "__MSG_appShortName__",
-    "version": "1.14.3",
+    "version": "1.15.0",
     "description": "__MSG_appDesc__",
 
     "default_locale": "en",
@@ -194,6 +194,9 @@
         "https://player.kick.com/*",
         "https://abema.tv/*",
         "https://tv.youtube.com/*",
-        "https://live.douyin.com/*"
+        "https://live.douyin.com/*",
+        "https://www.facebook.com/*",
+        "https://www.instagram.com/*",
+        "https://live.nicovideo.jp/*"
     ]
 }

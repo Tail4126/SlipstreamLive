@@ -26,6 +26,8 @@
 
       - 左の組の最小幅を 0 にし、右の組をいつも残します。
       - 収まらない幅では、時計を折り返し、バッジの余白を詰めます（既定の表示形式なら 2 行で、幅 764px ですべて収まります）。
+        24 時間を超えた配信では Kick の経過時間が「01:13:12:57」と 3 文字ぶん長くなり、時計を 11px の文字・幅 70px で
+        出していたときは幅 764px で 11px 足りず、時計が隠れていました（2026 年 12 月 30 日に確認）。
         境目の幅は、時計があるときは 900px、バッジだけのときは 730px です（どちらも必要な幅の実測に少し余裕を足した値）。
       - それでも入らないものは、折り返して 2 段目へ送り、1 段目の高さで切り取って隠します（数字を途中で切らないため）。
         隠す順は、時計、残量、遅延、再生速度です。時計を先に回すのは、clock/kick.js の yieldToBadges() が付ける目印です。
@@ -60,13 +62,13 @@
             /*
                 1 段の高さ（48px）に入るのは 3 行までです。空白の多い形式（DDD, MMM D, YYYY hh:mm:ss など）を min-content まで
                 縮めると 4 行以上になって下が切れるので、1 行で書いたときの長さの 42% を幅にします（折り返しの無駄を見込んで 1/3 より広く）。
-                calc-size() の無いブラウザー（Firefox）では 70px です。
+                calc-size() の無いブラウザー（Firefox）では 56px です。
             */
-            width: 70px;
-            width: calc-size(max-content, max(70px, size * 0.42));
+            width: 56px;
+            width: calc-size(max-content, max(56px, size * 0.42));
             min-width: min-content;
-            margin-inline: 2px;
-            font-size: 11px;
+            margin-inline: 1px;
+            font-size: 10px;
             line-height: 1.2;
             text-align: center;
             white-space: normal;
@@ -81,7 +83,7 @@
         /* バッジの余白は要素の style 属性で指定しているので、!important が要ります。 */
         > :is(._slipstreamlive_playbackrate, ._slipstreamlive_latency, ._slipstreamlive_health)
         {
-            padding-inline: 3px !important;
+            padding-inline: 2px !important;
         }
     }
 }

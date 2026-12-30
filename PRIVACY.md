@@ -1,6 +1,6 @@
 # Privacy Policy / プライバシーポリシー
 
-**Last updated / 最終更新:** 2026-12-23
+**Last updated / 最終更新:** 2026-12-30
 
 > **Note on Language / 言語に関する注記**
 > このポリシーは英語で書いたものが正式版で、日本語訳は参考用です。両者の内容にズレがあった場合は英語版を優先します。
@@ -41,12 +41,12 @@ The Extension runs on your device. It doesn't collect, store remotely, or sell a
 
 | Item | Example | Why |
 | :--- | :--- | :--- |
-| Per-site settings | Playback rate, buffer thresholds, feature toggles for YouTube / Twitch / TwitCasting / TikTok / DAZN / Kick / ABEMA / Douyin | So your preferences apply on each site |
+| Per-site settings | Playback rate, buffer thresholds, feature toggles for YouTube / Twitch / TwitCasting / TikTok / DAZN / Kick / ABEMA / Douyin / Facebook / Instagram / Niconico | So your preferences apply on each site |
 | Global settings | Master switch, badge display, broadcast time on/off and its display format (e.g. `[YYYY/MM/DD hh:mm:ss]`), elapsed time on/off, always-visible control bar on/off | So your preferences apply everywhere |
 | Settings tab state | `youtube`, `twitch`, `twitcasting`, `tiktok`, `dazn`, `kick`, `abema`, or `douyin` | So the settings open on the tab you last selected when you're not on a supported site |
 | Settings format version | `2` | So settings saved by an older version are converted to the current format once, after an update |
 
-The "settings tab state" is just a short label for which of the eight site tabs you last had selected in the settings. No URLs, titles, channel names, video IDs, timestamps — nothing like that. And for any site outside the supported eight, nothing is recorded at all.
+The "settings tab state" is just a short label for which of the eleven site tabs you last had selected in the settings. No URLs, titles, channel names, video IDs, timestamps — nothing like that. And for any site outside the supported eight, nothing is recorded at all.
 
 #### 1.2 Only ever in memory (never saved)
 
@@ -70,11 +70,14 @@ Three permissions, plus optional site permissions that you grant yourself, per s
 | :--- | :--- |
 | **`storage`** | To save and load your settings via `chrome.storage.local` / `browser.storage.local`. Local rather than synced, on purpose — so your settings stay on your device. |
 | **`activeTab`** | Used only when you click the toolbar icon, to read the host name of the tab you clicked it on and open the settings on the right site tab. Only the host name is passed on, in session memory (§1.2); only the site label (§1.1) might get saved. |
-| **`scripting`** | Used only for DAZN, Kick, ABEMA, Douyin, and YouTube TV, and only after you allow the site: to register the same scripts the other sites get from the manifest, and to start them on that site's pages that are already open. Nothing is registered for a site you haven't allowed. |
-| **`https://www.dazn.com/*`** (optional) | Not granted at install. Requested only when you press **Enable on this site** (or **Enable on DAZN**) in the settings, and only granted if you accept your browser's prompt. You can withdraw it at any time in your browser's extension settings. |
+| **`scripting`** | Used only for DAZN, Kick, ABEMA, Douyin, Facebook, Instagram, Niconico, and YouTube TV, and only after you allow the site: to register the same scripts the other sites get from the manifest, and to start them on that site's pages that are already open. Nothing is registered for a site you haven't allowed. |
+| **`https://www.dazn.com/*`** (optional) | Not granted at install. Requested only when you press **Enable on this site** (or **Enable on DAZN**) in the settings, and only granted if you accept your browser's prompt. You can withdraw it at any time in your browser's extension settings. **Enable all** in the **All sites** panel asks for every opt-in site below that you haven't allowed yet (except YouTube TV) in one prompt. |
 | **`https://kick.com/*`** and **`https://player.kick.com/*`** (optional) | The same as DAZN, for Kick: requested together only when you press **Enable on this site** (or **Enable on Kick**). `player.kick.com` is Kick's player that other websites embed. |
 | **`https://abema.tv/*`** (optional) | The same as DAZN, for ABEMA: requested only when you press **Enable on this site** (or **Enable on ABEMA**). |
 | **`https://live.douyin.com/*`** (optional) | The same as DAZN, for Douyin's live site: requested only when you press **Enable on this site** (or **Enable on Douyin**). |
+| **`https://www.facebook.com/*`** (optional) | The same as DAZN, for Facebook Live: requested only when you press **Enable on this site** (or **Enable on Facebook**). Facebook has no separate address for live video, so this covers the whole site; what the Extension does there is described below. |
+| **`https://www.instagram.com/*`** (optional) | The same as DAZN, for Instagram Live: requested only when you press **Enable on this site** (or **Enable on Instagram**). Instagram has no separate address for live video, so this covers the whole site; what the Extension does there is described below. |
+| **`https://live.nicovideo.jp/*`** (optional) | The same as DAZN, for Niconico Live (ニコニコ生放送): requested only when you press **Enable on this site** (or **Enable on Niconico**). When the broadcast time display is on, the Extension also reads the program's start time and the elapsed time that the page itself holds. Niconico Video (`www.nicovideo.jp`) isn't included. |
 | **`https://tv.youtube.com/*`** (optional) | The same as DAZN, for YouTube TV (a U.S.-only service): requested only when you press **Enable on this site** in the YouTube tab while a YouTube TV page is open. It shares the YouTube tab's settings. |
 
 Content scripts only run on these sites — nowhere else:
@@ -89,12 +92,17 @@ https://www.dazn.com/*             (only after you allow it)
 https://kick.com/*                 https://player.kick.com/*   (only after you allow it)
 https://abema.tv/*                 (only after you allow it)
 https://live.douyin.com/*          (only after you allow it)
+https://www.facebook.com/*         (only after you allow it)
+https://www.instagram.com/*        (only after you allow it)
+https://live.nicovideo.jp/*        (only after you allow it)
 https://tv.youtube.com/*           (only after you allow it)
 ```
 
 Live-chat frames are excluded on purpose. On these pages, the Extension only looks at the video player's buffer state and adjusts speed/volume. It doesn't touch page content, form inputs, cookies, credentials, or account info.
 
 When you turn on the broadcast time or the always-visible control bar (both off by default), the Extension also, on the top-level page of each site only: reads the stream's start time from the page (its structured data for search engines, the player, or the broadcast date printed on the page), inserts a small time display into the player's control bar, and changes the layout so the control bar stays visible. What it reads is used only to compute the time shown, and nothing from the page is saved or sent anywhere (the Twitch request in §3 sends only the channel name or video number from the address).
+
+On Facebook and Instagram, the Extension also asks the page's own video player whether the video being shown is live, so that it can leave recorded videos and reels alone. It doesn't read posts, messages, comments, or who you are.
 
 One more thing happens on TikTok and Douyin, in Chromium-based browsers only: the Extension caps the CPU core count that their pages can read (`navigator.hardwareConcurrency`) at 4. Both sites use that number to choose how they play live video, and with fewer than 6 cores they pick the standard method whose speed can be changed. This only changes what those sites' own pages see; nothing is read from them or sent anywhere because of it. It can be switched off with **Allow speed changes in Chrome** on the **TikTok** and **Douyin** tabs.
 
@@ -125,7 +133,7 @@ Opening it is an ordinary navigation, exactly as if you had typed the address in
 
 There's nothing to share, sell, or hand over, because nothing is collected in the first place — including in a business transfer scenario. The only thing ever transmitted is the Twitch request in §3, and it goes to Twitch itself, not to the developer or anyone else.
 
-The Extension also isn't acting as a data processor for YouTube, Twitch, TwitCasting, TikTok, DAZN, Kick, ABEMA, or Douyin. Using those sites is still governed by their own privacy policies.
+The Extension also isn't acting as a data processor for YouTube, Twitch, TwitCasting, TikTok, DAZN, Kick, ABEMA, Douyin, Facebook, Instagram, or Niconico. Using those sites is still governed by their own privacy policies.
 
 ---
 
@@ -177,12 +185,12 @@ For how the Extension actually works, see the [user manual](https://tail4126.git
 
 | 内容 | 例 | 理由 |
 | :--- | :--- | :--- |
-| サイト別設定 | YouTube / Twitch / ツイキャス / TikTok / DAZN / Kick / ABEMA / 抖音 ごとの再生速度、しきい値、機能のオン・オフ | 各サイトで設定を反映させるため |
+| サイト別設定 | YouTube / Twitch / ツイキャス / TikTok / DAZN / Kick / ABEMA / 抖音 / Facebook / Instagram / ニコニコ生放送 ごとの再生速度、しきい値、機能のオン・オフ | 各サイトで設定を反映させるため |
 | 全体設定 | マスタースイッチ、バッジ表示、配信当時の時刻のオン・オフと表示形式（例: `[YYYY/MM/DD hh:mm:ss]`）、経過時間のオン・オフ、再生バーの常時表示のオン・オフ | どのサイトでも設定を反映させるため |
 | 設定画面のタブ状態 | `youtube` / `twitch` / `twitcasting` / `tiktok` / `dazn` / `kick` / `abema` / `douyin` | 対応サイト以外を開いているときに、最後に選択していたタブで設定画面を開くため |
 | 設定の形式の版 | `2` | 古い版で保存された設定を、更新後に 1 度だけ今の形式へ書き換えるため |
 
-「設定画面のタブ状態」は、設定画面で対応8サイトのうちどのタブを最後に選択していたかを示す短いラベルにすぎません。URL、タイトル、チャンネル名、動画ID、日時などは一切記録しません。対応サイト以外については何も記録しません。
+「設定画面のタブ状態」は、設定画面で対応11サイトのうちどのタブを最後に選択していたかを示す短いラベルにすぎません。URL、タイトル、チャンネル名、動画ID、日時などは一切記録しません。対応サイト以外については何も記録しません。
 
 #### 1.2 メモリ上だけで扱うもの（保存しない）
 
@@ -206,11 +214,14 @@ For how the Extension actually works, see the [user manual](https://tail4126.git
 | :--- | :--- |
 | **`storage`** | 設定を `chrome.storage.local` / `browser.storage.local` に保存・読み込みするため。設定を端末外に出さないよう、あえて同期ストレージではなくローカルストレージを使っています。 |
 | **`activeTab`** | ツールバーのアイコンを押した瞬間だけ使い、押したときのタブのホスト名を読んで、設定画面を該当するサイトのタブで開きます。渡すのはホスト名だけで、置き場所はセッション用のメモリ上の領域です（§1.2）。保存されうるのはサイトラベル（§1.1参照）だけです。 |
-| **`scripting`** | DAZN・Kick・ABEMA・抖音・YouTube TV のためだけに、そのサイトが許可された後でだけ使います。ほかのサイトでマニフェストから読み込んでいるのと同じスクリプトを登録し、すでに開いているそのサイトのページでも動かし始めるためです。許可していないサイトには何も登録しません。 |
-| **`https://www.dazn.com/*`**（任意） | インストール時には付与されません。設定画面の **「このサイトで有効にする」**（または「DAZN で有効にする」）を押したときだけ要求し、ブラウザの確認で許可したときだけ付与されます。ブラウザの拡張機能の管理画面からいつでも取り消せます。 |
+| **`scripting`** | DAZN・Kick・ABEMA・抖音・Facebook・Instagram・ニコニコ生放送・YouTube TV のためだけに、そのサイトが許可された後でだけ使います。ほかのサイトでマニフェストから読み込んでいるのと同じスクリプトを登録し、すでに開いているそのサイトのページでも動かし始めるためです。許可していないサイトには何も登録しません。 |
+| **`https://www.dazn.com/*`**（任意） | インストール時には付与されません。設定画面の **「このサイトで有効にする」**（または「DAZN で有効にする」）を押したときだけ要求し、ブラウザの確認で許可したときだけ付与されます。ブラウザの拡張機能の管理画面からいつでも取り消せます。**「全サイト共通」**パネルの**「まとめて有効にする」**を押したときは、下のサイトのうちまだ許可していないもの（YouTube TV を除く）を、1 回の確認でまとめて要求します。 |
 | **`https://kick.com/*`** と **`https://player.kick.com/*`**（任意） | Kick について DAZN と同じ扱いです。**「このサイトで有効にする」**（または「Kick で有効にする」）を押したときだけ、2 つをまとめて要求します。`player.kick.com` は、他のサイトに埋め込まれる Kick のプレーヤーです。 |
 | **`https://abema.tv/*`**（任意） | ABEMA について DAZN と同じ扱いです。**「このサイトで有効にする」**（または「ABEMA で有効にする」）を押したときだけ要求します。 |
 | **`https://live.douyin.com/*`**（任意） | 抖音の直播のサイトについて DAZN と同じ扱いです。**「このサイトで有効にする」**（または「Douyin で有効にする」）を押したときだけ要求します。 |
+| **`https://www.facebook.com/*`**（任意） | Facebook Live について DAZN と同じ扱いです。**「このサイトで有効にする」**（または「Facebook で有効にする」）を押したときだけ要求します。Facebook にはライブ専用のアドレスが無いため、サイト全体が対象になります。そこで何をするかは、この下に書いています。 |
+| **`https://www.instagram.com/*`**（任意） | Instagram Live について DAZN と同じ扱いです。**「このサイトで有効にする」**（または「Instagram で有効にする」）を押したときだけ要求します。Instagram にはライブ専用のアドレスが無いため、サイト全体が対象になります。そこで何をするかは、この下に書いています。 |
+| **`https://live.nicovideo.jp/*`**（任意） | ニコニコ生放送について DAZN と同じ扱いです。**「このサイトで有効にする」**（または「Niconico で有効にする」）を押したときだけ要求します。配信当時の時刻の表示がオンのときは、番組の開始時刻と経過時間も、ページ自身が持っている情報から読み取ります。ニコニコ動画（`www.nicovideo.jp`）は含みません。 |
 | **`https://tv.youtube.com/*`**（任意） | YouTube TV（米国内向けのサービス）について DAZN と同じ扱いです。YouTube TV のページを開いた状態で、YouTube タブの**「このサイトで有効にする」**を押したときだけ要求します。設定は YouTube タブと共通です。 |
 
 コンテンツスクリプトが動くのは以下のサイトだけです。
@@ -225,12 +236,17 @@ https://www.dazn.com/*             （許可した場合のみ）
 https://kick.com/*                 https://player.kick.com/*   （許可した場合のみ）
 https://abema.tv/*                 （許可した場合のみ）
 https://live.douyin.com/*          （許可した場合のみ）
+https://www.facebook.com/*         （許可した場合のみ）
+https://www.instagram.com/*        （許可した場合のみ）
+https://live.nicovideo.jp/*        （許可した場合のみ）
 https://tv.youtube.com/*           （許可した場合のみ）
 ```
 
 ライブチャットのフレームはあえて対象外にしています。これらのページで行うのは、プレイヤーのバッファ状態を見て速度・音量を調整することだけです。ページ内容やフォーム入力、Cookie、認証情報、アカウント情報には触れません。
 
 配信当時の時刻か、再生バーの常時表示をオンにしたとき（どちらも既定はオフ）は、各サイトのいちばん外側のページでだけ、次のことも行います。配信開始時刻をページから読む（検索エンジン向けの構造化データ、プレイヤー、ページに書かれた放送日時）、プレイヤーの再生バーに小さな時刻の表示を入れる、再生バーが隠れないようにレイアウトを変える。読んだ内容は表示する時刻の計算にだけ使い、ページから読んだものを保存したり送ったりはしません（§3 の Twitch への問い合わせで送るのは、アドレスにあるチャンネル名か動画の番号だけです）。
+
+Facebook と Instagram では、録画やリールに触らないために、表示中の動画がライブかどうかをページ自身の動画プレイヤーに尋ねます。投稿・メッセージ・コメントや、あなたが誰であるかは読みません。
 
 TikTok と抖音では、Chromium 系ブラウザの場合に限り、もう 1 つだけ行うことがあります。それぞれのページから読める CPU のコア数（`navigator.hardwareConcurrency`）を最大 4 にすることです。どちらのサイトもこの数でライブの再生方式を選んでおり、6 コア未満なら速度を変えられる標準の方式を選びます。変わるのはそのサイトのページから見える値だけで、これによってページから何かを読み取ったり、どこかへ送ったりすることはありません。**TikTok** タブと **Douyin** タブの **「Chrome での速度変更を有効にする」** でオフにできます。
 
@@ -261,7 +277,7 @@ TikTok と抖音では、Chromium 系ブラウザの場合に限り、もう 1 �
 
 そもそも何も収集していないので、渡せるものがありません。事業譲渡があった場合も同じです。送信するのは §3 の Twitch への問い合わせだけで、送り先は Twitch 自身です。開発者や他の誰かには送りません。
 
-また本拡張機能はYouTube・Twitch・ツイキャス・TikTok・DAZN・Kick・ABEMA・抖音の処理者として動くものでもありません。これらのサービスの利用には、それぞれのプライバシーポリシーが適用されます。
+また本拡張機能はYouTube・Twitch・ツイキャス・TikTok・DAZN・Kick・ABEMA・抖音・Facebook・Instagram・ニコニコ生放送の処理者として動くものでもありません。これらのサービスの利用には、それぞれのプライバシーポリシーが適用されます。
 
 ---
 

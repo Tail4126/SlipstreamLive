@@ -105,14 +105,15 @@
      *   いちばん外側のフレームだけにします（埋め込みプレーヤーやモバイル版は、再生バーの作りが違うため）。
      *     - 静的に動かすサイト（YouTube・Twitch・ツイキャス・TikTok）… manifest の content_scripts に
      *       同じ値を書きます（clock/core.js・clock/<サイト ID>.js・clock/<サイト ID>.css）
-     *     - 許可制のサイト（DAZN・Kick・ABEMA）… background.js が、許可が付いたときに
+     *     - 許可制のサイト（DAZN・Kick・ABEMA・抖音・ニコニコ生放送）… background.js が、許可が付いたときに
      *       `<id>-clock` の ID で登録します。origins に含まれるアドレスだけを書くこと
      *   YouTube TV（extras）には読み込みません（再生バーの作りを確かめられていないため）。
+     *   Facebook・Instagram は対応していないので、clock を書きません（省略すると background.js は登録しません）。
      *
      * ■ dvr（巻き戻し＝DVR ができるか）
-     *   巻き戻しの無いサイト（TikTok・抖音）にだけ false を書きます。省略したサイトは巻き戻しができるものとし、
+     *   巻き戻しの無いサイト（TikTok・抖音・Facebook・Instagram）と、巻き戻し中は制御しないサイト（ニコニコ生放送）にだけ false を書きます。省略したサイトは巻き戻しができるものとし、
      *   設定画面は false のサイトのタブで「DVR 中は加速しない」の項目を隠します（popup.html の data-dvr）。
-     * @type {Record<string, { label: string, host: RegExp, origins?: string[], clock: string[], dvr?: boolean,
+     * @type {Record<string, { label: string, host: RegExp, origins?: string[], clock?: string[], dvr?: boolean,
      *     extras?: { id: string, label: string, host: RegExp, origins: string[] }[] }>}
      */
     const SITES = {
@@ -156,9 +157,39 @@
             clock: ['https://live.douyin.com/*'],
             dvr: false,
         },
+        // Facebook Live と Instagram Live。どちらも Meta 製の同じ系統のプレーヤーです（shared/util.js の metaLive() などを参照）。
+        // どちらのサイトもライブ専用のアドレスを持たないため、許可はサイト全体（www）に対して求め、
+        // ライブかどうかはアダプターが見分けます。録画・リール・ストーリーズの再生には触りません。
+        // 配信当時の時刻（clock）には対応していません。Instagram のライブには再生バーがなく、
+        // Facebook の再生バーはクラス名がすべて自動生成で、常時表示の CSS を安定して書けないためです。
+        // dvr: false の理由 … Facebook のシークバーは操作できますが、2026 年 12 月 30 日に試した配信では、
+        // 戻しても数秒で最前線へ引き戻され、巻き戻して見続けることはできませんでした。
+        facebook:    {
+            label: 'Facebook',
+            host: /(^|\.)facebook\.com$/,
+            origins: ['https://www.facebook.com/*'],
+            dvr: false,
+        },
+        instagram:   {
+            label: 'Instagram',
+            host: /(^|\.)instagram\.com$/,
+            origins: ['https://www.instagram.com/*'],
+            dvr: false,
+        },
+        // ニコニコ生放送。対象は生放送のサイト（live.nicovideo.jp）だけです。ニコニコ動画（www.nicovideo.jp）は録画なので対象外です。
+        // dvr: false の理由 … 巻き戻し（追っかけ再生。プレミアム会員だけの機能）はありますが、その間はユーザーが
+        // 自分で速度を選べるので、アダプターが制御をやめます（adapters/niconico.js の冒頭を参照）。
+        // 「DVR 中は加速しない」を選ぶ意味がないため、設定画面には出しません。
+        niconico:    {
+            label: 'Niconico',
+            host: /^live\.nicovideo\.jp$/,
+            origins: ['https://live.nicovideo.jp/*'],
+            clock: ['https://live.nicovideo.jp/*'],
+            dvr: false,
+        },
     };
 
-    /** 対応サイト ID の一覧（['youtube', 'twitch', 'twitcasting', 'tiktok', 'dazn', 'kick', 'abema', 'douyin']）。何度も使うので 1 度だけ作ります。 */
+    /** 対応サイト ID の一覧（['youtube', 'twitch', 'twitcasting', 'tiktok', 'dazn', 'kick', 'abema', 'douyin', 'facebook', 'instagram', 'niconico']）。何度も使うので 1 度だけ作ります。 */
     const SITE_IDS = Object.keys(SITES);
 
     /**
@@ -292,9 +323,13 @@
         // その長さぶん波打ちます（2026 年 11 月の実測で、ABEMA NEWS は等倍で約 6〜18 秒）。波の底でもたいてい
         // 数秒の余裕があるため、YouTube・DAZN と同じ 0.8 にしています。
         // 抖音（Douyin）は TikTok と同じ HTTP-FLV で、0.02〜0.15 秒刻みに途切れなく届く（2026 年 12 月の実測）ため、TikTok と同じ 0.5 です。
+        // Facebook と Instagram は、1〜2 秒のセグメントが、間を空けてまとまって届きます（2026 年 12 月 30 日の実測で、
+        // Facebook は 1〜2 秒ごと、Instagram は約 10 秒ごと）。YouTube と同じセグメント型なので、同じ 0.8 にしています。
+        // ニコニコ生放送は、プレーヤー自身が最新地点の 1〜3 秒手前で再生し続けるため、ふだんから残量の底が 0.6〜1.5 秒しか
+        // ありません（2026 年 12 月 30 日の実測）。正常なときに減速しないよう、ツイキャスと同じ 0.3 にしています。
         floorThreshold: {
             range: [0, 10, 0.1],
-            def: { youtube: 0.8, twitch: 2.0, twitcasting: 0.3, tiktok: 0.5, dazn: 0.8, kick: 2.0, abema: 0.8, douyin: 0.5 },
+            def: { youtube: 0.8, twitch: 2.0, twitcasting: 0.3, tiktok: 0.5, dazn: 0.8, kick: 2.0, abema: 0.8, douyin: 0.5, facebook: 0.8, instagram: 0.8, niconico: 0.3 },
             ff:  { twitch: 0.5 },
         },
 
@@ -304,7 +339,7 @@
 
         // DVR 中は加速しない（1.14.0 で追加。Firefox 版のレビューでの要望から）。
         // 既存の利用者の動き（巻き戻した後も加速して最前線へ戻る）を変えないよう、既定はオフです。
-        // TikTok・抖音は巻き戻しが無いので、設定画面には出しません（SITES の dvr）。
+        // TikTok・抖音・Facebook・Instagram は巻き戻しが無いので、設定画面には出しません（SITES の dvr）。
         dvrHold:          { def: all(false) },
         dvrHoldBehind:    { range: [10, 600, 5], def: all(60) },
 
@@ -313,14 +348,20 @@
         // 中身はサイトごとに違います。Twitch は「エラー #3000」などで止まったプレーヤーを、
         // Kick は読み込み中のくるくる表示のまま進まなくなったプレーヤーを、ページを読み込み直さずに戻します。
         recover:          {
-            def: { youtube: false, twitch: true, twitcasting: false, tiktok: false, dazn: false, kick: true, abema: false, douyin: false },
+            def: {
+                youtube: false, twitch: true, twitcasting: false, tiktok: false, dazn: false,
+                kick: true, abema: false, douyin: false, facebook: false, instagram: false, niconico: false,
+            },
         },
 
         // forceMse は TikTok と抖音（Douyin）のアダプターにしか実装が無いため（どちらも shared/util.js の steerCores()）、
         // 他サイトは既定 OFF のまま置きます。TikTok と抖音では既定 ON です。OFF のままだと、
         // Chrome（6 コア以上）では速度をまったく変えられないためです。
         forceMse:         {
-            def: { youtube: false, twitch: false, twitcasting: false, tiktok: true, dazn: false, kick: false, abema: false, douyin: true },
+            def: {
+                youtube: false, twitch: false, twitcasting: false, tiktok: true, dazn: false,
+                kick: false, abema: false, douyin: true, facebook: false, instagram: false, niconico: false,
+            },
         },
     };
 

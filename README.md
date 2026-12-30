@@ -8,7 +8,7 @@
 
 > **Live streams always run a few seconds behind. Slipstream Live quietly closes that gap for you.**
 
-**Slipstream Live** is a browser extension for **YouTube Live**, **Twitch**, **TwitCasting**, **TikTok LIVE**, **DAZN**, **Kick**, **ABEMA**, and **Douyin** (抖音, China's TikTok).
+**Slipstream Live** is a browser extension for **YouTube Live**, **Twitch**, **TwitCasting**, **TikTok LIVE**, **DAZN**, **Kick**, **ABEMA**, **Douyin** (抖音, China's TikTok), **Facebook Live**, **Instagram Live**, and **Niconico Live** (ニコニコ生放送).
 
 It watches how much video your browser has buffered and nudges the playback speed up or down to
 keep you close to the live edge — **without** the video stopping to buffer.
@@ -40,8 +40,8 @@ Slipstream Live does that watching for you, about 50 times per second.
 
 ## ✨ Features
 
-* 🌐 **Eight platforms** — YouTube, Twitch, TwitCasting, TikTok LIVE, DAZN, Kick, ABEMA, and Douyin, each with its own tuned defaults.
-* 🔑 **DAZN, Kick, ABEMA, and Douyin only run once you allow them** — nothing is loaded into their pages until you press **Enable on this site** in the settings and grant access to the site.
+* 🌐 **Eleven platforms** — YouTube, Twitch, TwitCasting, TikTok LIVE, DAZN, Kick, ABEMA, Douyin, Facebook, Instagram, and Niconico, each with its own tuned defaults.
+* 🔑 **DAZN, Kick, ABEMA, Douyin, Facebook, Instagram, and Niconico only run once you allow them** — nothing is loaded into their pages until you press **Enable on this site** in the settings and grant access to the site.
 * 🚀 **Automatic catch-up** — speeds up only when it's actually safe to do so.
 * 🧠 **Learns each stream** — figures out the right safety margin by itself, so you don't have to guess a number.
 * 🛡️ **Freeze avoidance** — a last-resort 0.15x mode that keeps the picture moving while the buffer refills.
@@ -103,9 +103,9 @@ Firefox for Android and tap **Add to Firefox**.
 ### ✅ Check that it works
 
 Open a **live** stream on [YouTube](https://www.youtube.com/), [Twitch](https://www.twitch.tv/),
-[TwitCasting](https://twitcasting.tv/), [TikTok LIVE](https://www.tiktok.com/live), [DAZN](https://www.dazn.com/), [Kick](https://kick.com/), [ABEMA](https://abema.tv/), or [Douyin](https://live.douyin.com/), click the Slipstream Live icon, and in the settings tab that opens, turn on
+[TwitCasting](https://twitcasting.tv/), [TikTok LIVE](https://www.tiktok.com/live), [DAZN](https://www.dazn.com/), [Kick](https://kick.com/), [ABEMA](https://abema.tv/), [Douyin](https://live.douyin.com/), [Facebook](https://www.facebook.com/watch/live/), [Instagram](https://www.instagram.com/), or [Niconico](https://live.nicovideo.jp/), click the Slipstream Live icon, and in the settings tab that opens, turn on
 **Show playback rate**. A small `1.00x` should appear in the player's control bar, changing
-colour as Slipstream Live works. On DAZN, Kick, ABEMA, and Douyin, press **Enable on this site** first (see *Using DAZN, Kick, ABEMA, and Douyin* below).
+colour as Slipstream Live works. On DAZN, Kick, ABEMA, Douyin, Facebook, Instagram, and Niconico, press **Enable on this site** first (see *Using DAZN, Kick, ABEMA, Douyin, Facebook, Instagram, and Niconico* below).
 
 ---
 
@@ -113,7 +113,7 @@ colour as Slipstream Live works. On DAZN, Kick, ABEMA, and Douyin, press **Enabl
 
 Click the toolbar icon to open the settings **in a new tab** (since 1.13.0; if the settings are already open, that tab is brought to the front). It has two panels:
 
-* **Site settings** — tabs for YouTube / Twitch / TwitCasting / TikTok / DAZN / Kick / ABEMA / Douyin. Each site remembers its own values,
+* **Site settings** — tabs for YouTube / Twitch / TwitCasting / TikTok / DAZN / Kick / ABEMA / Douyin / Facebook / Instagram / Niconico. Each site remembers its own values,
   and the settings automatically open on the tab for the site you were on when you clicked the icon. From any other site, they
   open on the tab you last had selected.
 * **All sites** — the playback-speed master switch, the on-screen badges, the broadcast time, and the always-visible control bar.
@@ -125,14 +125,19 @@ the [getting-started guide](https://tail4126.github.io/SlipstreamLive/README.htm
 [changelog](https://tail4126.github.io/SlipstreamLive/CHANGELOG.html). If your browser is set to
 Japanese, the Japanese versions open instead.
 
-### Using DAZN, Kick, ABEMA, and Douyin
+### Using DAZN, Kick, ABEMA, Douyin, Facebook, Instagram, and Niconico
 
-DAZN, Kick, ABEMA, and Douyin are the sites that don't work straight after installing. Open a page on one of them,
-click the icon, and press **Enable on this site** at the top of that site's tab (**DAZN**, **Kick**, **ABEMA**, or **Douyin**). Your
+DAZN, Kick, ABEMA, Douyin, Facebook, Instagram, and Niconico are the sites that don't work straight after installing. Open a page on one of them,
+click the icon, and press **Enable on this site** at the top of that site's tab (**DAZN**, **Kick**, **ABEMA**, **Douyin**, **Facebook**, **Instagram**, or **Niconico**). Your
 browser asks for access to `www.dazn.com` — for Kick, to `kick.com` and `player.kick.com` (the player
-other sites embed); for ABEMA, to `abema.tv`; for Douyin, to `live.douyin.com` — and once you allow it, Slipstream Live starts working right away, including on
+other sites embed); for ABEMA, to `abema.tv`; for Douyin, to `live.douyin.com`; for Facebook, to `www.facebook.com`; for Instagram, to `www.instagram.com`; for Niconico, to `live.nicovideo.jp` — and once you allow it, Slipstream Live starts working right away, including on
 pages that are already open (reload the page if it doesn't). Opened on any other page, the button
-reads **Enable on DAZN**, **Enable on Kick**, **Enable on ABEMA**, or **Enable on Douyin** instead.
+reads **Enable on DAZN**, **Enable on Kick**, **Enable on ABEMA**, **Enable on Douyin**, **Enable on Facebook**, **Enable on Instagram**, or **Enable on Niconico** instead.
+
+**To allow several sites in one go, use "Enable all" at the bottom of the *All sites* panel.** It lists the supported sites you haven't enabled yet, and the button allows them all with a single browser prompt (YouTube TV isn't included). Once everything is enabled the box disappears, and it comes back when an update adds a new site.
+
+Facebook and Instagram have no separate address for live video, so the access covers the whole site. On anything
+that isn't live, Slipstream Live only checks whether it is and leaves playback alone.
 
 You can withdraw the access at any time from your browser's extension settings; Slipstream Live then
 stops running on that site from the next page load. (These sites work this way so that adding a site never
@@ -153,7 +158,7 @@ While watching an archive you can tell what time a moment went out, and during a
 
 | Site | Live | Archive | Time shown | Where |
 | :--- | :---: | :---: | :--- | :--- |
-| YouTube | ✓ | ✓ | Stream start + playback position (rewinding a live stream shows when that moment aired) | Right of the time display |
+| YouTube | ✓ | ✓ | Live: when the scene on screen reached YouTube (also after rewinding) / Archive: stream start + playback position | Right of the time display |
 | Twitch | ✓ | ✓ | Live: current time / Archive: stream start + playback position | Right of the play and volume buttons |
 | TwitCasting | ✓ | ✓ | Live: current time / Archive: stream start + playback position | Live: right of volume / Archive: right of the time display |
 | TikTok LIVE | ✓ | — | Current time | Right of the play and reload buttons |
@@ -161,15 +166,16 @@ While watching an archive you can tell what time a moment went out, and during a
 | ABEMA | ✓ | ✓ (catch-up) | Live channels: the broadcast time the player reports / Catch-up: broadcast start + playback position | Live: left end of the bottom controls / Catch-up: right of the time display |
 | Douyin | ✓ | — | Current time | Right of the play and reload buttons |
 | DAZN | ✓ | — | The broadcast time the player reports (live TV and similar) | Right of *Live* / *Go to live* |
+| Niconico Live | ✓ | — (timeshift not tested) | Program start + the elapsed time the site shows | Right of the site's elapsed time |
 
 * **Display format** uses symbols (default `[YYYY/MM/DD hh:mm:ss]`): year `YYYY` `YY`, month `MM` `M` `MMM` (Mar) `MMMM` (March), day `DD` `D`, weekday `DDD` (Thu) `DDDD` (Thursday) `AAA` (木) `AAAA` (木曜日), hour `hh` `h`, minute `mm` `m`, second `ss` `s`. Symbols are case-sensitive; anything else is shown as typed. Clicking a symbol in the settings inserts it. Times use the browser's time zone.
-* **Also show elapsed time when live** (on by default) puts the elapsed time, like `1:23:45`, in front. On ABEMA's live channels and DAZN's live TV, it counts from the start of the current program. TikTok LIVE only shows its own elapsed time right after you move the mouse, so it's shown here instead and TikTok's is hidden. On Douyin it counts from the time built into the room's ID, so it can run about a minute long. Kick already shows it itself, so nothing is added there.
-* Where the time sits in the same spot as the SlipstreamLive badges (Twitch, TwitCasting live, TikTok, Kick, Douyin), it reads from left to right: elapsed time and time, then playback speed, delay, and buffer. YouTube follows the same order. On ABEMA's live channels (time at the left end, badges on the right) and DAZN (time in the row above the seek bar), the time sits apart from the badges.
+* **Also show elapsed time when live** (on by default) puts the elapsed time, like `1:23:45`, in front. On ABEMA's live channels and DAZN's live TV, it counts from the start of the current program. TikTok LIVE only shows its own elapsed time right after you move the mouse, so it's shown here instead and TikTok's is hidden. On Douyin it counts from the time built into the room's ID, so it can run about a minute long. Kick and Niconico already show it themselves, so nothing is added there.
+* Where the time sits in the same spot as the SlipstreamLive badges (Twitch, TwitCasting live, TikTok, Kick, Douyin), it reads from left to right: elapsed time and time, then playback speed, delay, and buffer. YouTube follows the same order. On ABEMA's live channels (time at the left end, badges on the right), DAZN (time in the row above the seek bar), and Niconico (time in the center, badges next to the volume), the time sits apart from the badges.
 * On Kick, the time wraps onto two or three lines when the player is too narrow. If it still doesn't fit, the time is hidden first, then buffer, delay, and speed, so Kick's own buttons always stay in view.
-* **Always show the control bar below the video** (off by default) keeps each site's own control bar visible instead of overlaying the video; the video gets slightly smaller to make room. Full screen is left alone. It works independently of the time display.
+* **Always show the control bar below the video** (off by default) keeps each site's own control bar visible instead of overlaying the video; the video gets slightly smaller to make room. Full screen is left alone. Niconico's control bar already stays below the video, so nothing changes there. It works independently of the time display.
 * **On Twitch only, the start time is requested from Twitch's own server** (the same public API Twitch's website uses). It's the only network request the extension makes: sent only when *Show broadcast time* is on and you open a Twitch stream, containing just the channel name or video number. Once it has an answer, it doesn't ask again on the same page (channel or video); if the stream hasn't started or the request failed, it asks again every 30 seconds. All other sites use only what's already in the page.
-* The time is computed from the start time and playback position the service records, so it can be off by a few seconds to a dozen or so. Live streams on Twitch, TwitCasting, TikTok, Kick, and Douyin show the current time, so they don't account for stream delay. ABEMA catch-up programs with the ads cut out drift earlier toward the end.
-* On DAZN, Kick, ABEMA, and Douyin it runs only once you've allowed the site, just like speed control. It isn't shown on YouTube TV, embedded players, or mobile YouTube (`m.youtube.com`).
+* The time is computed from the start time and playback position the service records, so it can be off by a few seconds to a dozen or so. YouTube live streams use the time YouTube records for each scene, so they stay accurate even on streams that run for days (archives can drift by however long the broadcast was interrupted). Live streams on Twitch, TwitCasting, TikTok, Kick, and Douyin show the current time, so they don't account for stream delay. ABEMA catch-up programs with the ads cut out drift earlier toward the end.
+* On DAZN, Kick, ABEMA, Douyin, and Niconico it runs only once you've allowed the site, just like speed control. It isn't available on Facebook and Instagram, and isn't shown on YouTube TV, embedded players, or mobile YouTube (`m.youtube.com`).
 * If you also have OnAir Clock installed, you'll see two clocks — remove one of them.
 
 ### The badges (off by default)
@@ -181,7 +187,7 @@ While watching an archive you can tell what time a moment went out, and during a
 | Buffer health | `2.50s` | Seconds of video loaded ahead of you. A `+3s` suffix means there's more video loaded past a gap. |
 
 TikTok doesn't report how far behind the broadcaster you are, so on TikTok the latency badge shows how
-far playback trails the newest video received — usually the same number as buffer health. Douyin works the same way.
+far playback trails the newest video received — usually the same number as buffer health. Douyin and Facebook work the same way. On Instagram and Niconico it's how far playback trails the newest point the player knows of.
 On DAZN it usually shows how far playback trails real time, since most DAZN live streams time-stamp their video with the
 wall-clock time; on channels that don't, it falls back to the same measure as TikTok.
 On Kick it shows how far playback trails real time, using the time stamp Kick's player attaches to every
@@ -271,6 +277,8 @@ entirely. Those streams are already close to real time, so there's nothing to ca
 (TwitCasting streams with that switch off are controlled as usual.) On
 TikTok, only LIVE pages (`/live` and `/@name/live`) are watched; videos in the feed are never touched.
 On Douyin, only live rooms on `live.douyin.com` (`live.douyin.com/<number>`) are watched; the previews on its home page and everything on `www.douyin.com` (short videos, and live streams in its feed) are never touched.
+On Facebook, any live video on `www.facebook.com` is controlled, wherever it plays (the Live page, a page's own video page, the feed); recorded videos, reels, and replays of finished broadcasts are left alone. On Instagram, only live pages (`instagram.com/<user name>/live/`) are watched; the feed, reels, and stories are never touched. Once a broadcast ends, replaying what's left of it runs at normal speed on both.
+On Niconico, live programs on Niconico Live (`live.nicovideo.jp`) are controlled while you watch the live edge. Timeshift playback, and rewinding a live program (a premium-member feature with its own speed menu), are left alone, as is the video site Niconico Video (`www.nicovideo.jp`).
 On Kick, VODs (including the VOD of a stream that's still live) and clips are left alone, and so are the ad
 breaks Kick inserts into a live stream — the player announces them, and control resumes when they end.
 On ABEMA, on-demand videos are left alone, and so are the commercial breaks inserted into a TV channel;
@@ -278,12 +286,13 @@ control resumes once the programme is back.
 
 **On YouTube and ABEMA**, if *you* pick a speed other than 1.00x in the player menu,
 Slipstream Live hands control back to you and stops adjusting. (On ABEMA, the speed setting lives in the
-on-demand style player used for chase play; the TV-channel player has none.) (Twitch, TwitCasting, TikTok LIVE, DAZN, Kick, and Douyin have no such
+on-demand style player used for chase play; the TV-channel player has none.) (Twitch, TwitCasting, TikTok LIVE, DAZN, Kick, Douyin, Facebook, Instagram, and Niconico have no such
 menu on live streams, so Slipstream Live stays in charge there — and on Twitch and Kick, whose players come from the
 same family, also stops the player's own built-in catch-up from fighting with it. When TwitCasting's player
 tries to catch up by itself at 1.02x, Slipstream Live's decisions take precedence too. On DAZN's low-latency
 streams, where the player (dash.js) tries to speed up and slow down by itself, Slipstream Live's
-decisions take precedence in the same way.)
+decisions take precedence in the same way. So do they on Facebook, whose player switches between 1x and 1.1x by itself
+to catch up on some streams.)
 
 ---
 
@@ -291,21 +300,21 @@ decisions take precedence in the same way.)
 
 ### Site settings (per platform)
 
-| Setting | Range | YouTube | Twitch | TwitCasting | TikTok | DAZN | Kick | ABEMA | Douyin | What it does |
-| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :--- |
-| **Speed up when delayed** | ON / OFF | ON | ON | ON | ON | ON | ON | ON | ON | Master switch for catching up. |
-| **Speed-up playback rate** | 1.05x–4.00x | 1.25x | 1.25x | 1.25x | 1.25x | 1.25x | 1.25x | 1.25x | 1.25x | How fast to catch up (0.05 steps). Higher = faster, but eats buffer. |
-| **Auto-adjust buffer threshold** | Off / Stable / Standard / Aggressive | Standard | Standard | Standard | Standard | Standard | **Off** | Standard | Standard | Let Slipstream Live decide when it's safe to speed up. **Recommended.** (Kick alone defaults to Off — see *Why are Kick's defaults different?* below.) |
-| **Speed-up start buffer threshold** | 0.1–100.0s | 10.0s | 10.0s | 10.0s | 10.0s | 10.0s | 5.5s | 10.0s | 10.0s | Only used when auto-adjust is **Off**: start speeding up once this much video is loaded. With maximum slowdown on, speed-up won't start until buffer health is more than 0.4 s above the maximum slowdown threshold. |
-| **Speed-up stop buffer threshold** | 0.1–100.0s | 9.0s | 9.0s | 9.0s | 9.0s | 9.0s | 5.0s | 9.0s | 9.0s | Only used when auto-adjust is **Off**: while speeding up, return to normal speed once buffer health drops below this. Setting it above the start threshold raises the start threshold to match. |
-| **Maximum slowdown on buffer depletion** | ON / OFF | ON | ON | ON | ON | ON | ON | ON | ON | Master switch for the 0.15x emergency brake. |
-| **Maximum slowdown threshold** | 0.0–10.0s | 0.80s | 2.00s *(FF 0.50s)* | 0.30s | 0.50s | 0.80s | 2.00s | 0.80s | 0.50s | Drop to 0.15x while buffer health is below this. |
-| **Lower volume during maximum slowdown** | ON / OFF | ON | ON | ON | ON | ON | ON | ON | ON | Ducks the audio while at 0.15x. |
-| **Volume during maximum slowdown** | 0–100% | 30% | 30% | 30% | 30% | 30% | 30% | 30% | 30% | Percentage of *your* current volume (5% steps). 100 = no change, 0 = mute. |
-| **Control premieres** | ON / OFF | OFF | — | — | — | — | — | — | — | Whether premieres count as live streams. Off = they're left alone entirely. YouTube only, so the row appears on that tab alone. |
-| **Recover from player errors** | ON / OFF | — | ON | — | — | — | — | — | — | Presses Twitch's own reload button when the player stops with a numbered error such as #3000, so playback returns without a page reload. Twitch only, so the row appears on that tab alone. |
-| **Recover from endless loading** | ON / OFF | — | — | — | — | — | ON | — | — | When the position hasn't moved for about 6 seconds on the loading spinner, has Kick's player reload the stream, so playback returns without a page reload (see *Recovering from Kick's endless spinner* above). Kick only, so the row appears on that tab alone. |
-| **Allow speed changes in Chrome** | ON / OFF | — | — | — | ON | — | — | — | ON | Has TikTok pages see at most 4 CPU cores, so Chrome plays TikTok LIVE through the standard pipeline whose speed can be changed (see *TikTok LIVE on Chrome* above). Takes effect after a page reload, and does nothing on Firefox. TikTok only, so the row appears on that tab alone. |
+| Setting | Range | YouTube | Twitch | TwitCasting | TikTok | DAZN | Kick | ABEMA | Douyin | Facebook | Instagram | Niconico | What it does |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :--- |
+| **Speed up when delayed** | ON / OFF | ON | ON | ON | ON | ON | ON | ON | ON | ON | ON | ON | Master switch for catching up. |
+| **Speed-up playback rate** | 1.05x–4.00x | 1.25x | 1.25x | 1.25x | 1.25x | 1.25x | 1.25x | 1.25x | 1.25x | 1.25x | 1.25x | 1.25x | How fast to catch up (0.05 steps). Higher = faster, but eats buffer. |
+| **Auto-adjust buffer threshold** | Off / Stable / Standard / Aggressive | Standard | Standard | Standard | Standard | Standard | **Off** | Standard | Standard | Standard | Standard | Standard | Let Slipstream Live decide when it's safe to speed up. **Recommended.** (Kick alone defaults to Off — see *Why are Kick's defaults different?* below.) |
+| **Speed-up start buffer threshold** | 0.1–100.0s | 10.0s | 10.0s | 10.0s | 10.0s | 10.0s | 5.5s | 10.0s | 10.0s | 10.0s | 10.0s | 10.0s | Only used when auto-adjust is **Off**: start speeding up once this much video is loaded. With maximum slowdown on, speed-up won't start until buffer health is more than 0.4 s above the maximum slowdown threshold. |
+| **Speed-up stop buffer threshold** | 0.1–100.0s | 9.0s | 9.0s | 9.0s | 9.0s | 9.0s | 5.0s | 9.0s | 9.0s | 9.0s | 9.0s | 9.0s | Only used when auto-adjust is **Off**: while speeding up, return to normal speed once buffer health drops below this. Setting it above the start threshold raises the start threshold to match. |
+| **Maximum slowdown on buffer depletion** | ON / OFF | ON | ON | ON | ON | ON | ON | ON | ON | ON | ON | ON | Master switch for the 0.15x emergency brake. |
+| **Maximum slowdown threshold** | 0.0–10.0s | 0.80s | 2.00s *(FF 0.50s)* | 0.30s | 0.50s | 0.80s | 2.00s | 0.80s | 0.50s | 0.80s | 0.80s | 0.30s | Drop to 0.15x while buffer health is below this. |
+| **Lower volume during maximum slowdown** | ON / OFF | ON | ON | ON | ON | ON | ON | ON | ON | ON | ON | ON | Ducks the audio while at 0.15x. |
+| **Volume during maximum slowdown** | 0–100% | 30% | 30% | 30% | 30% | 30% | 30% | 30% | 30% | 30% | 30% | 30% | Percentage of *your* current volume (5% steps). 100 = no change, 0 = mute. |
+| **Control premieres** | ON / OFF | OFF | — | — | — | — | — | — | — | — | — | — | Whether premieres count as live streams. Off = they're left alone entirely. YouTube only, so the row appears on that tab alone. |
+| **Recover from player errors** | ON / OFF | — | ON | — | — | — | — | — | — | — | — | — | Presses Twitch's own reload button when the player stops with a numbered error such as #3000, so playback returns without a page reload. Twitch only, so the row appears on that tab alone. |
+| **Recover from endless loading** | ON / OFF | — | — | — | — | — | ON | — | — | — | — | — | When the position hasn't moved for about 6 seconds on the loading spinner, has Kick's player reload the stream, so playback returns without a page reload (see *Recovering from Kick's endless spinner* above). Kick only, so the row appears on that tab alone. |
+| **Allow speed changes in Chrome** | ON / OFF | — | — | — | ON | — | — | — | ON | — | — | — | Has TikTok pages see at most 4 CPU cores, so Chrome plays TikTok LIVE through the standard pipeline whose speed can be changed (see *TikTok LIVE on Chrome* above). Takes effect after a page reload, and does nothing on Firefox. TikTok only, so the row appears on that tab alone. |
 
 *FF = the default used on Firefox, which reports buffer levels differently. Twitch is the only
 site where it differs.*
@@ -326,6 +335,10 @@ site where it differs.*
 > **And ABEMA's?** ABEMA also plays MPEG-DASH (dash.js); its TV channels arrive in chunks from a few seconds up to
 > about 10 seconds long. The buffer saw-tooths by that much, but even at the bottom of each tooth a few seconds are
 > usually left, so it shares YouTube's and DAZN's 0.80s.
+
+> **And Facebook's and Instagram's?** Facebook and Instagram stream MPEG-DASH in 1–2 second segments, like YouTube, so they share its 0.80s. How often the segments arrive differs: on the streams measured on December 30, 2026, Facebook delivered 1–2 seconds of video every 1–2 seconds, while Instagram delivered about 10 seconds' worth every 10 seconds. Slipstream Live measures that interval and sizes its read-ahead target to it.
+
+> **And Niconico's 0.30s?** Niconico's own player stays only 1–3 seconds behind the live edge, and jumps ahead when it falls further. On the programs measured on December 30, 2026, buffer health bottomed out at 0.6–1.5 seconds even when all was well, so it uses TwitCasting's 0.30s to avoid slowing down for no reason.
 
 > **Why are Kick's defaults different?** Kick often stops delivering video for around 10 seconds, and
 > once the loading spinner appears, playback frequently never resumes. Each gap throws off the statistics
@@ -642,6 +655,19 @@ press it and allow access, then reload the page if needed. Only live rooms on `l
 reload the page. If the debug log shows a line starting with `douyin: the WebCodecs player is in use`, that page is
 still playing through the pipeline whose speed can't be changed.
 
+**Nothing happens on Facebook.**
+Same as DAZN: if **Enable on this site** (or **Enable on Facebook**) is showing at the top of the **Facebook** tab,
+press it and allow access, then reload the page if needed. Only live videos are controlled. The badges sit to the left
+of the settings button and, like Facebook's own controls, only show while you move the mouse over the player.
+
+**Nothing happens on Instagram.**
+Same as DAZN: if **Enable on this site** (or **Enable on Instagram**) is showing at the top of the **Instagram** tab,
+press it and allow access, then reload the page if needed. Only live pages (`instagram.com/<user name>/live/`) are
+controlled. Instagram's live screen has no control bar, so the badges appear in a small dark strip at the top left of the video.
+
+**Nothing happens on Niconico.**
+Same as DAZN: if **Enable on this site** (or **Enable on Niconico**) is showing at the top of the **Niconico** tab, press it and allow access, then reload the page if needed. Only live programs on `live.nicovideo.jp` are controlled, and only at the live edge. The badges sit to the right of the volume slider.
+
 **Kick stays on the loading spinner.**
 Check that **Recover from endless loading** is on in the **Kick** tab. When it is, the stream is reloaded
 once the position hasn't moved for about 6 seconds. If a few attempts don't bring it back, the stream
@@ -700,9 +726,9 @@ The **only network request Slipstream Live ever makes is asking Twitch's own ser
 
 * `storage` — to save your settings locally on your device.
 * `activeTab` — to see which supported site you were on when you clicked the toolbar icon, so the settings open on the right tab (only the host name is kept, briefly, in memory that's cleared when the browser closes).
-* `scripting` — to register DAZN's, Kick's, ABEMA's, Douyin's, or YouTube TV's scripts once you allow that site (nothing is registered for sites you haven't allowed).
+* `scripting` — to register DAZN's, Kick's, ABEMA's, Douyin's, Facebook's, Instagram's, Niconico's, or YouTube TV's scripts once you allow that site (nothing is registered for sites you haven't allowed).
 
-Access to DAZN (`https://www.dazn.com/*`), Kick (`https://kick.com/*` and `https://player.kick.com/*`), ABEMA (`https://abema.tv/*`), Douyin (`https://live.douyin.com/*`), and YouTube TV (`https://tv.youtube.com/*`) is an
+Access to DAZN (`https://www.dazn.com/*`), Kick (`https://kick.com/*` and `https://player.kick.com/*`), ABEMA (`https://abema.tv/*`), Douyin (`https://live.douyin.com/*`), Facebook (`https://www.facebook.com/*`), Instagram (`https://www.instagram.com/*`), Niconico (`https://live.nicovideo.jp/*`), and YouTube TV (`https://tv.youtube.com/*`) is an
 **optional permission**, granted only when you press **Enable on this site** in the settings.
 
 The one exception is uninstalling: your browser then opens a short, optional feedback survey in a new
@@ -722,12 +748,12 @@ manifest.json          Extension manifest (MV3), shared by Chrome and Firefox �
 manifest-chrome.json   Same manifest trimmed for the Chrome Web Store package
 manifest-firefox.json  Same manifest trimmed for the addons.mozilla.org package
 background.js          Service worker (Chrome) / event page (Firefox): registers the uninstall survey URL and,
-                       for sites the user has allowed (DAZN, Kick, ABEMA, Douyin, YouTube TV), their scripts (scripting.registerContentScripts)
+                       for sites the user has allowed (DAZN, Kick, ABEMA, Douyin, Facebook, Instagram, Niconico, YouTube TV), their scripts (scripting.registerContentScripts)
 popup.html/.css/.js    Settings UI (opens in a tab since 1.13.0; also serves as the options page)
 common.js              Wrapper around the storage API, plus log helpers
 content.js             ISOLATED world: pushes settings into <html data-slpstrm="...">
 inject.js              MAIN world: the control loop (buffer → mode → speed/volume)
-adapters/              Per-site glue: youtube.js, twitch.js, twitcasting.js, tiktok.js, dazn.js, kick.js, abema.js, douyin.js (each site loads only its own)
+adapters/              Per-site glue: youtube.js, twitch.js, twitcasting.js, tiktok.js, dazn.js, kick.js, abema.js, douyin.js, facebook.js, instagram.js, niconico.js (each site loads only its own)
 clock/                 ISOLATED world: the broadcast time and the always-visible control bar (ported from OnAir Clock).
                        core.js is the shared engine; <site id>.js / .css read the times and place the clock for each site
 shared/schema.js       Single source of truth for settings (types, ranges, defaults)
@@ -753,7 +779,7 @@ doesn't need to change, and neither does most of `KEYS` — defaults written wit
 new site up automatically, leaving `floorThreshold` to fill in by hand, plus a `false` for the new site in
 `recover` and `forceMse`, which list every site by name.
 
-**New sites, however, should not go into the manifests' `content_scripts`; make them opt-in like DAZN, Kick, ABEMA, and Douyin.**
+**New sites, however, should not go into the manifests' `content_scripts`; make them opt-in like DAZN, Kick, ABEMA, Douyin, Facebook, Instagram, and Niconico.**
 Adding a host to the static `matches` makes Chrome ask every user to approve the new permission on
 update and disable the extension until they do, and Firefox (MV3) never grants host permissions
 that an update adds, so the new site simply wouldn't work there. An opt-in site needs only three

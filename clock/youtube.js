@@ -15,6 +15,13 @@
  * ■ 再生位置の取り方
  *   再生時間の表示（"1:23"、"1:02:03"、"1:02:03:04"＝日:時:分:秒）から読みます。
  *   残り時間の表示（"-9:39"）なら、動画の長さから逆算します。
+ *
+ * ■ ライブでは「場面が YouTube に届いた時刻」を使う
+ *   「配信開始時刻 ＋ 再生位置」は、配信が途切れたり再生位置の進み方が実際の時間とずれたりすると、長い配信ほど狂います
+ *   （2026 年 12 月 30 日の実測。2 日続いている配信で 38 秒早く、56 日続いている配信では 32 秒遅く＝現在より先の時刻になりました）。
+ *   プレーヤーの getProgressState().ingestionTime は、いま映っている場面が YouTube に届いた時刻そのものなので、
+ *   あればこちらを使います。プレーヤーの API はメインワールドからしか呼べないため、adapters/youtube.js に
+ *   イベントで尋ねます（返事は dispatchEvent() の中で届きます）。返事が無ければ（アーカイブなど）、開始時刻と再生位置から求めます。
  */
 (() => {
     'use strict';
@@ -56,6 +63,30 @@
             broadcast = { videoId, start: Date.parse(event?.startDate) || null };
         }
         return broadcast.start;
+    }
+
+    /** adapters/youtube.js とのやり取りに使うイベント名。変えるときは両方のファイルをそろえてください。 */
+    const SCENE_ASK  = 'slipstreamlive:scene-ask';
+    const SCENE_TELL = 'slipstreamlive:scene-tell';
+
+    /** 配信開始時刻より前・現在より後の時刻を、どこまで許すか（ミリ秒）。配信者側やパソコンの時計のずれのための余裕です。 */
+    const SCENE_SLACK_MS = 60 * 1000;
+
+    /** @type {number} 直近の返事（ミリ秒）。返事が無ければ NaN */
+    let scene = NaN;
+
+    document.addEventListener(SCENE_TELL, (event) => { scene = Number(event.detail) * 1000; });
+
+    /**
+     * いま映っている場面が YouTube に届いた時刻を、プレーヤーに尋ねる（ライブのときだけ分かります）。
+     * イベントはページ側からも送れるので、配信開始から現在までの範囲にある値だけを使います。
+     * @param {number} start 配信開始時刻（ミリ秒）
+     * @returns {number|null} 時刻（ミリ秒）。分からなければ null
+     */
+    function readScene(start) {
+        scene = NaN;
+        document.dispatchEvent(new Event(SCENE_ASK));
+        return scene >= start - SCENE_SLACK_MS && scene <= Date.now() + SCENE_SLACK_MS ? scene : null;
     }
 
     /**
@@ -156,8 +187,11 @@
         read(video) {
             const player = video.closest('#movie_player');
             if (player.classList.contains('ad-showing')) return null; // 広告の再生中
-            const start    = readBroadcastStart();
-            const position = start === null ? null : readPosition(player);
+            const start = readBroadcastStart();
+            if (start === null) return null;
+            const scene = readScene(start);
+            if (scene !== null) return { time: new Date(scene) };
+            const position = readPosition(player);
             return position === null ? null : { time: new Date(start + position * 1000) };
         },
 

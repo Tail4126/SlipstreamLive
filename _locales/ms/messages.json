@@ -50,7 +50,7 @@
     "showHealth": { "message": "Tunjukkan baki penimbal" },
     "showHealthDesc": { "message": "Memaparkan baki masa penimbal yang dapat mengekalkan main balik tanpa terhenti." },
     "clock": { "message": "Tunjukkan waktu siaran" },
-    "clockDesc": { "message": "Menunjukkan pada bar kawalan tarikh dan masa adegan di skrin benar-benar disiarkan. Rakaman (VOD): masa mula siaran ditambah kedudukan main balik. Siaran langsung: masa semasa (pada saluran langsung ABEMA dan TV langsung DAZN, masa siaran yang dilaporkan oleh pemain, jadi kelewatan dan putar balik diambil kira). Di Twitch, masa mula diminta daripada pelayan Twitch sendiri, hanya semasa tetapan ini dihidupkan." },
+    "clockDesc": { "message": "Menunjukkan pada bar kawalan tarikh dan masa adegan di skrin benar-benar disiarkan. Rakaman (VOD): masa mula siaran ditambah kedudukan main balik. Siaran langsung: masa semasa (pada YouTube, saluran langsung ABEMA dan TV langsung DAZN, masa siaran yang dilaporkan oleh pemain, jadi kelewatan dan putar balik diambil kira). Di Twitch, masa mula diminta daripada pelayan Twitch sendiri, hanya semasa tetapan ini dihidupkan." },
     "clockFormat": { "message": "Format paparan" },
     "clockFormatDesc": { "message": "Simbol digantikan dengan tarikh dan masa; aksara lain dipaparkan seperti yang ditaip. Huruf besar dan kecil dibezakan (M ialah bulan, m ialah minit). Masa mengikut zon waktu pelayar." },
     "clockPreview": { "message": "Pratonton" },
@@ -77,7 +77,10 @@
     "scopeCommon": { "message": "Semua tapak" },
     "scopeCommonDesc": { "message": "Tetapan ini digunakan pada semua tapak yang disokong." },
     "grantDesc": { "message": "Untuk melaraskan kelajuan main balik atau menunjukkan waktu siaran di $SITE$, akses ke tapak perlu dibenarkan.", "placeholders": { "site": { "content": "$1", "example": "DAZN" } } },
+    "grantDescSpeed": { "message": "Untuk melaraskan kelajuan main balik di $SITE$, akses ke tapak perlu dibenarkan.", "placeholders": { "site": { "content": "$1", "example": "Facebook" } } },
     "grantHere": { "message": "Dayakan di tapak ini" },
     "grantSite": { "message": "Dayakan di $SITE$", "placeholders": { "site": { "content": "$1", "example": "DAZN" } } },
+    "grantAllDesc": { "message": "Tapak disokong yang belum didayakan: $SITES$", "placeholders": { "sites": { "content": "$1", "example": "DAZN, Kick" } } },
+    "grantAll": { "message": "Dayakan semua" },
     "grantDone": { "message": "Telah didayakan. Jika tiada perubahan, muat semula halaman." }
 }

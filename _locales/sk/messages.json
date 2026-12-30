@@ -50,7 +50,7 @@
     "showHealth": { "message": "Zobrazovať rezervu bufferu" },
     "showHealthDesc": { "message": "Zobrazuje, na koľko sekúnd prehrávania bez prerušenia buffer ešte vystačí." },
     "clock": { "message": "Zobrazovať čas vysielania" },
-    "clockDesc": { "message": "Zobrazuje na ovládacej lište dátum a čas, kedy bola scéna na obrazovke skutočne odvysielaná. Záznamy (VOD): čas začiatku streamu plus pozícia prehrávania. Živé prenosy: aktuálny čas (pri živých kanáloch ABEMA a živej TV DAZN čas vysielania hlásený prehrávačom, takže sa započíta oneskorenie aj pretáčanie späť). Na Twitchi sa čas začiatku zisťuje dopytom na vlastný server Twitchu, a to len vtedy, keď je toto nastavenie zapnuté." },
+    "clockDesc": { "message": "Zobrazuje na ovládacej lište dátum a čas, kedy bola scéna na obrazovke skutočne odvysielaná. Záznamy (VOD): čas začiatku streamu plus pozícia prehrávania. Živé prenosy: aktuálny čas (na YouTube, pri živých kanáloch ABEMA a živej TV DAZN čas vysielania hlásený prehrávačom, takže sa započíta oneskorenie aj pretáčanie späť). Na Twitchi sa čas začiatku zisťuje dopytom na vlastný server Twitchu, a to len vtedy, keď je toto nastavenie zapnuté." },
     "clockFormat": { "message": "Formát zobrazenia" },
     "clockFormatDesc": { "message": "Symboly sa nahradia dátumom a časom, ostatné znaky sa zobrazia bez zmeny. Rozlišujú sa veľké a malé písmená (M je mesiac, m minúta). Čas sa zobrazuje v časovom pásme prehliadača." },
     "clockPreview": { "message": "Ukážka" },
@@ -77,7 +77,10 @@
     "scopeCommon": { "message": "Všetky weby" },
     "scopeCommonDesc": { "message": "Toto nastavenie platí pre všetky podporované weby." },
     "grantDesc": { "message": "Aby bolo možné na $SITE$ upravovať rýchlosť prehrávania alebo zobrazovať čas vysielania, treba povoliť prístup k webu.", "placeholders": { "site": { "content": "$1", "example": "DAZN" } } },
+    "grantDescSpeed": { "message": "Aby bolo možné na $SITE$ upravovať rýchlosť prehrávania, treba povoliť prístup k webu.", "placeholders": { "site": { "content": "$1", "example": "Facebook" } } },
     "grantHere": { "message": "Zapnúť na tomto webe" },
     "grantSite": { "message": "Zapnúť na $SITE$", "placeholders": { "site": { "content": "$1", "example": "DAZN" } } },
+    "grantAllDesc": { "message": "Podporované weby, ktoré ešte nie sú zapnuté: $SITES$", "placeholders": { "sites": { "content": "$1", "example": "DAZN, Kick" } } },
+    "grantAll": { "message": "Zapnúť všetky" },
     "grantDone": { "message": "Zapnuté. Ak sa nič nezmení, načítajte stránku znova." }
 }

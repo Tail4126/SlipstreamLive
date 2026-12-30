@@ -50,7 +50,7 @@
     "showHealth": { "message": "Puffer-Gesundheit anzeigen" },
     "showHealthDesc": { "message": "Zeigt die verbleibende Pufferzeit an, die die Wiedergabe ohne Unterbrechung aufrechterhalten kann." },
     "clock": { "message": "Sendezeit anzeigen" },
-    "clockDesc": { "message": "Zeigt in der Steuerleiste an, wann die gerade sichtbare Szene tatsächlich gesendet wurde. Aufzeichnungen (VODs): Startzeit des Streams plus Wiedergabeposition. Livestreams: die aktuelle Uhrzeit (bei den Live-Kanälen von ABEMA und beim Live-TV von DAZN die vom Player gemeldete Sendezeit, sodass Verzögerung und Zurückspulen berücksichtigt werden). Auf Twitch wird die Startzeit beim eigenen Server von Twitch abgefragt – nur solange diese Einstellung aktiv ist." },
+    "clockDesc": { "message": "Zeigt in der Steuerleiste an, wann die gerade sichtbare Szene tatsächlich gesendet wurde. Aufzeichnungen (VODs): Startzeit des Streams plus Wiedergabeposition. Livestreams: die aktuelle Uhrzeit (auf YouTube, bei den Live-Kanälen von ABEMA und beim Live-TV von DAZN die vom Player gemeldete Sendezeit, sodass Verzögerung und Zurückspulen berücksichtigt werden). Auf Twitch wird die Startzeit beim eigenen Server von Twitch abgefragt – nur solange diese Einstellung aktiv ist." },
     "clockFormat": { "message": "Anzeigeformat" },
     "clockFormatDesc": { "message": "Symbole werden durch Datum und Uhrzeit ersetzt, alle anderen Zeichen werden unverändert angezeigt. Groß- und Kleinschreibung wird unterschieden (M ist der Monat, m die Minute). Die Uhrzeit folgt der Zeitzone des Browsers." },
     "clockPreview": { "message": "Vorschau" },
@@ -77,7 +77,10 @@
     "scopeCommon": { "message": "Alle Websites" },
     "scopeCommonDesc": { "message": "Diese Einstellung gilt für alle unterstützten Websites." },
     "grantDesc": { "message": "Um auf $SITE$ die Wiedergabegeschwindigkeit anzupassen oder die Sendezeit anzuzeigen, ist der Zugriff auf die Website nötig.", "placeholders": { "site": { "content": "$1", "example": "DAZN" } } },
+    "grantDescSpeed": { "message": "Um auf $SITE$ die Wiedergabegeschwindigkeit anzupassen, ist der Zugriff auf die Website nötig.", "placeholders": { "site": { "content": "$1", "example": "Facebook" } } },
     "grantHere": { "message": "Auf dieser Website aktivieren" },
     "grantSite": { "message": "Auf $SITE$ aktivieren", "placeholders": { "site": { "content": "$1", "example": "DAZN" } } },
+    "grantAllDesc": { "message": "Unterstützte Websites, die noch nicht aktiviert sind: $SITES$", "placeholders": { "sites": { "content": "$1", "example": "DAZN, Kick" } } },
+    "grantAll": { "message": "Alle aktivieren" },
     "grantDone": { "message": "Aktiviert. Falls sich nichts ändert, die Seite neu laden." }
 }

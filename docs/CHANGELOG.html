@@ -11,7 +11,7 @@
 <meta property="og:type" content="article">
 <meta property="og:title" content="Changelog — Slipstream Live">
 <meta property="og:description" content="Slipstream Live changelog: the changes that matter when you use it, version by version.">
-<meta property="og:image" content="https://tail4126.github.io/SlipstreamLive/images/slipstreamlive.jpg">
+<meta property="og:image" content="https://tail4126.github.io/SlipstreamLive/images/slipstreamlive.png">
 <meta property="og:url" content="https://tail4126.github.io/SlipstreamLive/CHANGELOG.html">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:,">
@@ -46,13 +46,26 @@
         <h1>Changelog</h1>
         <p class="lede">Only the changes that matter when you use it, version by version. The detailed developer log is in <a href="https://github.com/Tail4126/SlipstreamLive/blob/main/CHANGELOG.md" target="_blank" rel="noopener">CHANGELOG.md on GitHub</a> (Japanese).</p>
         <div class="page-meta">
-            <span>Latest version 1.14.3</span>
+            <span>Latest version 1.15.0</span>
         </div>
         <div class="note">
             <p><strong>After an update, reload any stream page you have open.</strong> Right after an update, control stops in tabs that were already open. Reloading starts the new version.</p>
         </div>
     </div>
 
+
+    <section class="doc-section" id="v1-15-0">
+        <h2>1.15.0 <span class="num">2026-12-30</span></h2>
+        <ul>
+            <li><strong>Added Facebook Live, Instagram Live, and Niconico Live (ニコニコ生放送).</strong> Open the settings from a page on that site and press <span class="ui">Enable on this site</span> to start. Until then, the extension has no access to the site at all.</li>
+            <li><strong>Added an <span class="ui">Enable all</span> button that allows every opt-in site in one go.</strong> It sits at the bottom of <span class="ui">All sites</span> in the settings, next to a list of the sites you haven't enabled yet.</li>
+            <li>Niconico can also show the broadcast time. Playback speed is left alone while you rewind a live program or watch a timeshift. The broadcast time isn't available on Facebook and Instagram.</li>
+            <li>The site tabs in the settings are now in two rows.</li>
+            <li>YouTube: the broadcast time no longer drifts by tens of seconds on streams that have been running for a long time.</li>
+            <li>Kick: on streams running longer than 24 hours, the broadcast time is no longer hidden at some player widths.</li>
+            <li>TwitCasting: the <code>1.00x</code> badge no longer appears on the pages of channels that aren't live.</li>
+        </ul>
+    </section>
 
     <section class="doc-section" id="v1-14-3">
         <h2>1.14.3 <span class="num">2026-12-23</span></h2>

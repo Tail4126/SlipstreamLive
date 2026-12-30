@@ -166,16 +166,19 @@
             /**
              * 現在再生中のメディアの情報を返す。
              *
-             * ライブ判定の条件は 3 つすべてを満たすこと：
-             *   1) WebRTC 配信ではない
-             *   2) URL が録画ページ（/movie/数字）ではない
-             *   3) 動画の長さが伸び続けている
+             * ライブ判定の条件は 4 つすべてを満たすこと：
+             *   1) 再生ソースがある。配信していないチャンネルのページにも空の <video> が置かれていて、長さは不明（NaN）の
+             *      ままです（2026 年 12 月 30 日に確認）。これを見ないと「読み込み中」とみなし続けます
+             *   2) WebRTC 配信ではない
+             *   3) URL が録画ページ（/movie/数字）ではない
+             *   4) 動画の長さが伸び続けている
              * @returns {{ id: string, live: boolean }}
              */
             media() {
+                const node   = watcher.video;
                 const path   = location.pathname;
                 current.id   = path.toLowerCase();
-                current.live = !webrtc() && !MOVIE.test(path) && endless();
+                current.live = Boolean(node?.srcObject ?? node?.currentSrc) && !webrtc() && !MOVIE.test(path) && endless();
                 return current;
             },
 

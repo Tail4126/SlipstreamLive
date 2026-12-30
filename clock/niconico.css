@@ -1,0 +1,37 @@
+/* SPDX-License-Identifier: Apache-2.0 OR MIT */
+/*
+    clock/niconico.css — ニコニコ生放送の時計の見た目（仕組みは clock/niconico.js を参照）
+
+    コントロールバーは映像の下にあって隠れないので、再生バーの常時表示（data-slpstrm-clock-pin）の指定はありません。
+*/
+
+.slpstrm-clock
+{
+    flex: none;
+    align-self: center;
+    margin-inline: 6px;
+    color: #fff;
+    font-size: 12px;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+
+    /* バーが狭いとき（印は clock/niconico.js が付けます）は、日付と時刻の 2 行に畳みます。 */
+    &[data-slpstrm-compact]
+    {
+        width: min-content;
+        font-size: 10px;
+        line-height: 1.2;
+        text-align: center;
+        white-space: normal;
+        word-break: keep-all;
+    }
+}
+
+/*
+    中央のボタンと経過時間の箱。サイトは幅を 268px に固定していて、時計を入れると中のボタンが詰まるので、
+    時計があるときだけ中身に合わせて広げます。左右の margin が auto なので、中央のままです。
+*/
+[class*="___time-controller___"]:has(> .slpstrm-clock)
+{
+    width: auto;
+}
