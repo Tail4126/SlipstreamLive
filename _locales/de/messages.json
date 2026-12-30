@@ -74,6 +74,7 @@
     "guideUrl": { "message": "https://tail4126.github.io/SlipstreamLive/README.html" },
     "changelog": { "message": "Änderungen" },
     "changelogUrl": { "message": "https://tail4126.github.io/SlipstreamLive/CHANGELOG.html" },
+    "support": { "message": "Entwicklung auf Ko-fi unterstützen" },
     "scopeCommon": { "message": "Alle Websites" },
     "scopeCommonDesc": { "message": "Diese Einstellung gilt für alle unterstützten Websites." },
     "grantDesc": { "message": "Um auf $SITE$ die Wiedergabegeschwindigkeit anzupassen oder die Sendezeit anzuzeigen, ist der Zugriff auf die Website nötig.", "placeholders": { "site": { "content": "$1", "example": "DAZN" } } },

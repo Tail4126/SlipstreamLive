@@ -123,7 +123,9 @@ Every row has a **?** button with a plain-language explanation, and each section
 open the [user manual](https://tail4126.github.io/SlipstreamLive/manual.html) (which walks through the same screen with figures),
 the [getting-started guide](https://tail4126.github.io/SlipstreamLive/README.html), and the
 [changelog](https://tail4126.github.io/SlipstreamLive/CHANGELOG.html). If your browser is set to
-Japanese, the Japanese versions open instead.
+Japanese, the Japanese versions open instead. The link in the bottom-left corner opens
+[Ko-fi](https://ko-fi.com/capsudio), where you can support development. It's entirely optional and
+doesn't change what the extension can do.
 
 ### Using DAZN, Kick, ABEMA, Douyin, Facebook, Instagram, and Niconico
 

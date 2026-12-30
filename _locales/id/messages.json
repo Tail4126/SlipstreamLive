@@ -74,6 +74,7 @@
     "guideUrl": { "message": "https://tail4126.github.io/SlipstreamLive/README.html" },
     "changelog": { "message": "Log perubahan" },
     "changelogUrl": { "message": "https://tail4126.github.io/SlipstreamLive/CHANGELOG.html" },
+    "support": { "message": "Dukung pengembangan di Ko-fi" },
     "scopeCommon": { "message": "Semua situs" },
     "scopeCommonDesc": { "message": "Setelan ini berlaku untuk semua situs yang didukung." },
     "grantDesc": { "message": "Untuk mengatur kecepatan pemutaran atau menampilkan waktu siaran di $SITE$, akses ke situs perlu diizinkan.", "placeholders": { "site": { "content": "$1", "example": "DAZN" } } },

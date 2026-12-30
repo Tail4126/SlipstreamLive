@@ -46,7 +46,7 @@
             │           YouTube タブでも、YouTube TV（tv.youtube.com）のページで開いたときだけ同じ案内が出る
             └ #common … 全サイト共通設定（画面上のバッジ表示・配信当時の時刻・再生バーの常時表示）
                         まだ許可していないサイトがあれば、末尾に「まとめて有効にする」の案内（#grant-all）が出る
-        フッター（はじめにガイド・取扱説明書・変更履歴へのリンク）
+        フッター（始まり側に開発の応援、終わり側にはじめにガイド・取扱説明書・変更履歴へのリンク）
 -->
 <html>
 <head>
@@ -473,7 +473,7 @@
     </div>
 
     <!-- ===================================================================
-            フッター：取扱説明書・はじめにガイド・変更履歴へのリンク
+            フッター：開発の応援（Ko-fi）と、取扱説明書・はじめにガイド・変更履歴へのリンク
             data-href を使うのは、言語ごとにリンク先の URL が違うためです
             （日本語なら manual.ja.html / README.ja.html / CHANGELOG.ja.html、
             それ以外の言語では英語版の manual.html / README.html / CHANGELOG.html）。
@@ -481,6 +481,11 @@
             <nav> にしているのは、スクリーンリーダーに「関連ページへのリンクの並び」だと伝えるためです。
             =================================================================== -->
     <nav id="page-footer">
+        <!--
+            開発を応援するページ（Ko-fi）へのリンク。リンク先はどの言語でも同じなので、data-href ではなく href に直接書いています。
+            ただのリンクで、押すまでは何も通信しません（Ko-fi が配布するボタンのスクリプトや画像は使いません）。
+        -->
+        <a class="support-link" data-msg="support" href="https://ko-fi.com/capsudio" target="_blank" rel="noopener"></a>
         <a class="doc-link" data-msg="guide" data-href="guideUrl" target="_blank" rel="noopener"></a>
         <a class="doc-link" data-msg="manual" data-href="manualUrl" target="_blank" rel="noopener"></a>
         <a class="doc-link" data-msg="changelog" data-href="changelogUrl" target="_blank" rel="noopener"></a>

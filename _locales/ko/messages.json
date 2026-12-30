@@ -74,6 +74,7 @@
     "guideUrl": { "message": "https://tail4126.github.io/SlipstreamLive/README.html" },
     "changelog": { "message": "변경 내역" },
     "changelogUrl": { "message": "https://tail4126.github.io/SlipstreamLive/CHANGELOG.html" },
+    "support": { "message": "Ko-fi에서 개발 응원하기" },
     "scopeCommon": { "message": "모든 사이트" },
     "scopeCommonDesc": { "message": "이 설정은 지원되는 모든 사이트에 적용됩니다." },
     "grantDesc": { "message": "$SITE$에서 재생 속도를 조절하거나 방송 당시 시각을 표시하려면 사이트 접근을 허용해야 합니다.", "placeholders": { "site": { "content": "$1", "example": "DAZN" } } },

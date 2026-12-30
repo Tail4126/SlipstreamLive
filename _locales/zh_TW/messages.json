@@ -74,6 +74,7 @@
     "guideUrl": { "message": "https://tail4126.github.io/SlipstreamLive/README.html" },
     "changelog": { "message": "更新紀錄" },
     "changelogUrl": { "message": "https://tail4126.github.io/SlipstreamLive/CHANGELOG.html" },
+    "support": { "message": "在 Ko-fi 上支持開發" },
     "scopeCommon": { "message": "所有網站" },
     "scopeCommonDesc": { "message": "此設定套用於所有受支援的網站。" },
     "grantDesc": { "message": "要在 $SITE$ 上調整播放速度或顯示直播當時的時間，需要允許存取該網站。", "placeholders": { "site": { "content": "$1", "example": "DAZN" } } },

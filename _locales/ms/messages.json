@@ -74,6 +74,7 @@
     "guideUrl": { "message": "https://tail4126.github.io/SlipstreamLive/README.html" },
     "changelog": { "message": "Log perubahan" },
     "changelogUrl": { "message": "https://tail4126.github.io/SlipstreamLive/CHANGELOG.html" },
+    "support": { "message": "Sokong pembangunan di Ko-fi" },
     "scopeCommon": { "message": "Semua tapak" },
     "scopeCommonDesc": { "message": "Tetapan ini digunakan pada semua tapak yang disokong." },
     "grantDesc": { "message": "Untuk melaraskan kelajuan main balik atau menunjukkan waktu siaran di $SITE$, akses ke tapak perlu dibenarkan.", "placeholders": { "site": { "content": "$1", "example": "DAZN" } } },

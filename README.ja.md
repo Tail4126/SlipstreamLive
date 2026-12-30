@@ -130,7 +130,7 @@ Facebook と Instagram にはライブ専用のアドレスが無いため、許
 YouTube TV は通常の YouTube と同じプレイヤーを使っているため、YouTube と同じ処理で動かしています。ただし米国外からは視聴できず、開発者はまだ実際の番組で動作を確かめられていません。うまく動かないときは [GitHub Discussions](https://github.com/Tail4126/SlipstreamLive/discussions) で教えてください。
 
 セクションごとに **リセット** ボタンもあり、そのセクションだけを既定値に戻せます。
-右下のリンクからは[取扱説明書](https://tail4126.github.io/SlipstreamLive/manual.ja.html)・[はじめにガイド](https://tail4126.github.io/SlipstreamLive/README.ja.html)・[変更履歴](https://tail4126.github.io/SlipstreamLive/CHANGELOG.ja.html)が開きます（日本語以外の環境では英語版が開きます）。取扱説明書では同じ画面を図つきで解説しています。
+右下のリンクからは[取扱説明書](https://tail4126.github.io/SlipstreamLive/manual.ja.html)・[はじめにガイド](https://tail4126.github.io/SlipstreamLive/README.ja.html)・[変更履歴](https://tail4126.github.io/SlipstreamLive/CHANGELOG.ja.html)が開きます（日本語以外の環境では英語版が開きます）。取扱説明書では同じ画面を図つきで解説しています。左下のリンクは、開発を応援するページ（[Ko-fi](https://ko-fi.com/capsudio)）を開きます。応援は任意で、使える機能は変わりません。
 
 ### 配信当時の時刻（既定はオフ）
 

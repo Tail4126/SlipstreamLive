@@ -74,6 +74,7 @@
     "guideUrl": { "message": "https://tail4126.github.io/SlipstreamLive/README.html" },
     "changelog": { "message": "Що нового" },
     "changelogUrl": { "message": "https://tail4126.github.io/SlipstreamLive/CHANGELOG.html" },
+    "support": { "message": "Підтримати розробку на Ko-fi" },
     "scopeCommon": { "message": "Усі сайти" },
     "scopeCommonDesc": { "message": "Це налаштування діє на всіх підтримуваних сайтах." },
     "grantDesc": { "message": "Щоб регулювати швидкість відтворення або показувати час ефіру на $SITE$, потрібен доступ до сайту.", "placeholders": { "site": { "content": "$1", "example": "DAZN" } } },
