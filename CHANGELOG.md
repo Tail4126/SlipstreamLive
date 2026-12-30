@@ -8,6 +8,14 @@
 
 ## [未リリース]
 
+## [1.15.1] - 2026-12-31
+
+設定画面に、開発を応援するページへのリンクを加えた。再生の制御・権限・保存する内容は変えていない。
+
+### 追加
+
+- **設定画面の左下に、開発を応援するページ（[Ko-fi](https://ko-fi.com/capsudio)）へのリンクを加えた。** 押すと新しいタブで開くだけの普通のリンクで、押すまでは何も通信しない。応援の有無で使える機能は変わらない。文言は `support`（19 言語）。
+
 ## [1.15.0] - 2026-12-30
 
 対応サイトを 3 つ増やし、対応サイトの最新の作りを実際のページで確かめて、見つかった問題を直した。新しい通信は無い。権限は任意のもの（`optional_host_permissions`）だけが増えた。
@@ -1036,7 +1044,8 @@
 
 </details>
 
-[未リリース]: https://github.com/Tail4126/SlipstreamLive/compare/v1.15.0...HEAD
+[未リリース]: https://github.com/Tail4126/SlipstreamLive/compare/v1.15.1...HEAD
+[1.15.1]: https://github.com/Tail4126/SlipstreamLive/compare/v1.15.0...v1.15.1
 [1.15.0]: https://github.com/Tail4126/SlipstreamLive/compare/v1.14.3...v1.15.0
 [1.14.3]: https://github.com/Tail4126/SlipstreamLive/compare/v1.14.2...v1.14.3
 [1.14.2]: https://github.com/Tail4126/SlipstreamLive/compare/v1.14.1...v1.14.2

@@ -74,6 +74,7 @@
     "guideUrl": { "message": "https://tail4126.github.io/SlipstreamLive/README.html" },
     "changelog": { "message": "बदलाव" },
     "changelogUrl": { "message": "https://tail4126.github.io/SlipstreamLive/CHANGELOG.html" },
+    "support": { "message": "Ko-fi पर विकास में सहयोग करें" },
     "scopeCommon": { "message": "सभी साइटें" },
     "scopeCommonDesc": { "message": "यह सेटिंग सभी समर्थित साइटों पर लागू होती है।" },
     "grantDesc": { "message": "$SITE$ पर प्लेबैक स्पीड बदलने या प्रसारण का समय दिखाने के लिए साइट तक पहुंच की अनुमति ज़रूरी है।", "placeholders": { "site": { "content": "$1", "example": "DAZN" } } },

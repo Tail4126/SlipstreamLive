@@ -74,6 +74,7 @@
     "guideUrl": { "message": "https://tail4126.github.io/SlipstreamLive/README.html" },
     "changelog": { "message": "Novinky" },
     "changelogUrl": { "message": "https://tail4126.github.io/SlipstreamLive/CHANGELOG.html" },
+    "support": { "message": "Podporiť vývoj na Ko-fi" },
     "scopeCommon": { "message": "Všetky weby" },
     "scopeCommonDesc": { "message": "Toto nastavenie platí pre všetky podporované weby." },
     "grantDesc": { "message": "Aby bolo možné na $SITE$ upravovať rýchlosť prehrávania alebo zobrazovať čas vysielania, treba povoliť prístup k webu.", "placeholders": { "site": { "content": "$1", "example": "DAZN" } } },

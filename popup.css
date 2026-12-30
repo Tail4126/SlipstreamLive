@@ -63,6 +63,7 @@
     --accent: light-dark(#065fd4, #3ea6ff);          /* 既定の強調色（青） */
     --off: light-dark(#d4d4d4, #4d4d4d);             /* OFF 状態のスイッチの色 */
     --knob: #ffffff;                                 /* スイッチのつまみ（常に白） */
+    --heart: light-dark(#d6336c, #ff7aa2);           /* 開発の応援リンクのハート */
 
     /*
         末尾に数字が付いた色（#00000008 など）は 8 桁の 16 進数表記で、
@@ -1289,11 +1290,12 @@ body
     }
 }
 
-/* --- 画面最下部のリンク（はじめにガイド・取扱説明書・変更履歴） --- */
+/* --- 画面最下部のリンク（始まり側に開発の応援、終わり側にはじめにガイド・取扱説明書・変更履歴） --- */
 #page-footer
 {
     display: flex;
     flex-wrap: wrap;          /* 文字幅の広い言語でも、はみ出さずに次の行へ回す */
+    align-items: center;
     justify-content: flex-end;
     gap: 2px 4px;
     padding: 0 0 8px;
@@ -1332,6 +1334,50 @@ body
     color: var(--fg);
 }
 .doc-link:focus-visible
+{
+    outline: 2px solid var(--ui-accent);
+    outline-offset: 2px;
+}
+
+/*
+    開発の応援（Ko-fi）へのリンク。
+    右側の説明書類（.doc-link）より一段だけ目に留まるよう、面と枠線のある丸い形にして、ハートにだけ色を付けています。
+    塗りつぶしや動きを使わないのは、設定の操作より目立たせないためです。
+    ハートの色を --ui-accent にしないのは、サイトのタブを切り替えるたびに色が変わらないようにするためです。
+*/
+.support-link
+{
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    margin-inline-end: auto;   /* 終わり側の余白を広げて、このリンクだけを始まり側（横書きの日本語・英語なら左端）へ寄せる */
+    padding: 4px 12px;
+    background-color: var(--surface);
+    color: var(--fg);
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    font-size: 12px;
+    text-decoration: none;
+    transition: background-color 120ms ease, border-color 120ms ease;
+}
+
+/*
+    ハートは飾りなので、"/" の後ろに空文字を書いて、スクリーンリーダーに読み上げさせないようにしています。
+    \2665 はハートの記号、続く \fe0e は「絵文字ではなく文字として表示する」指定です（絵文字になると color が効きません）。
+*/
+.support-link::before
+{
+    content: "\2665\fe0e" / "";
+    color: var(--heart);
+    font-size: 14px;
+    line-height: 1;
+}
+.support-link:hover
+{
+    background-color: var(--surface-hover);
+    border-color: var(--heart);
+}
+.support-link:focus-visible
 {
     outline: 2px solid var(--ui-accent);
     outline-offset: 2px;
