@@ -50,7 +50,7 @@
     "showHealth": { "message": "Pokazuj zapas bufora" },
     "showHealthDesc": { "message": "Wyświetla, na ile sekund odtwarzania bez przerw wystarczy bufor." },
     "clock": { "message": "Pokazuj czas emisji" },
-    "clockDesc": { "message": "Pokazuje na pasku sterowania datę i godzinę, kiedy widoczna scena została faktycznie wyemitowana. Nagrania (VOD): czas rozpoczęcia transmisji plus pozycja odtwarzania. Transmisje na żywo: bieżąca godzina (na kanałach na żywo ABEMA i w telewizji na żywo DAZN – czas emisji podawany przez odtwarzacz, więc opóźnienie i przewijanie są uwzględnione). Na Twitchu czas rozpoczęcia jest pobierany z serwera samego Twitcha, tylko gdy to ustawienie jest włączone." },
+    "clockDesc": { "message": "Pokazuje na pasku sterowania datę i godzinę, kiedy widoczna scena została faktycznie wyemitowana. Nagrania (VOD): czas rozpoczęcia transmisji plus pozycja odtwarzania. Transmisje na żywo: bieżąca godzina (w YouTube, na kanałach na żywo ABEMA i w telewizji na żywo DAZN – czas emisji podawany przez odtwarzacz, więc opóźnienie i przewijanie są uwzględnione). Na Twitchu czas rozpoczęcia jest pobierany z serwera samego Twitcha, tylko gdy to ustawienie jest włączone." },
     "clockFormat": { "message": "Format wyświetlania" },
     "clockFormatDesc": { "message": "Symbole są zastępowane datą i godziną, pozostałe znaki wyświetlane są bez zmian. Wielkość liter ma znaczenie (M to miesiąc, m to minuta). Czas jest podawany w strefie czasowej przeglądarki." },
     "clockPreview": { "message": "Podgląd" },
@@ -77,7 +77,10 @@
     "scopeCommon": { "message": "Wszystkie witryny" },
     "scopeCommonDesc": { "message": "To ustawienie dotyczy wszystkich obsługiwanych witryn." },
     "grantDesc": { "message": "Aby regulować prędkość odtwarzania lub pokazywać czas emisji w serwisie $SITE$, potrzebny jest dostęp do witryny.", "placeholders": { "site": { "content": "$1", "example": "DAZN" } } },
+    "grantDescSpeed": { "message": "Aby regulować prędkość odtwarzania w serwisie $SITE$, potrzebny jest dostęp do witryny.", "placeholders": { "site": { "content": "$1", "example": "Facebook" } } },
     "grantHere": { "message": "Włącz w tej witrynie" },
     "grantSite": { "message": "Włącz w serwisie $SITE$", "placeholders": { "site": { "content": "$1", "example": "DAZN" } } },
+    "grantAllDesc": { "message": "Obsługiwane witryny, które nie są jeszcze włączone: $SITES$", "placeholders": { "sites": { "content": "$1", "example": "DAZN, Kick" } } },
+    "grantAll": { "message": "Włącz wszystkie" },
     "grantDone": { "message": "Włączono. Jeśli nic się nie zmieni, odśwież stronę." }
 }

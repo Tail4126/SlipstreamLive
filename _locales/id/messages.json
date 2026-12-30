@@ -50,7 +50,7 @@
     "showHealth": { "message": "Tampilkan sisa buffer" },
     "showHealthDesc": { "message": "Menampilkan sisa waktu buffer yang bisa menjaga pemutaran tetap berjalan tanpa jeda." },
     "clock": { "message": "Tampilkan waktu siaran" },
-    "clockDesc": { "message": "Menampilkan di bilah kontrol tanggal dan jam saat adegan di layar benar-benar disiarkan. Rekaman (VOD): waktu mulai siaran ditambah posisi pemutaran. Siaran langsung: waktu saat ini (di saluran langsung ABEMA dan TV langsung DAZN, waktu siaran yang dilaporkan pemutar, sehingga jeda dan putar mundur ikut diperhitungkan). Di Twitch, waktu mulai diminta dari server Twitch sendiri, hanya selama pengaturan ini aktif." },
+    "clockDesc": { "message": "Menampilkan di bilah kontrol tanggal dan jam saat adegan di layar benar-benar disiarkan. Rekaman (VOD): waktu mulai siaran ditambah posisi pemutaran. Siaran langsung: waktu saat ini (di YouTube, saluran langsung ABEMA, dan TV langsung DAZN, waktu siaran yang dilaporkan pemutar, sehingga jeda dan putar mundur ikut diperhitungkan). Di Twitch, waktu mulai diminta dari server Twitch sendiri, hanya selama pengaturan ini aktif." },
     "clockFormat": { "message": "Format tampilan" },
     "clockFormatDesc": { "message": "Simbol diganti dengan tanggal dan jam; karakter lain ditampilkan apa adanya. Huruf besar dan kecil dibedakan (M untuk bulan, m untuk menit). Waktu mengikuti zona waktu browser." },
     "clockPreview": { "message": "Pratinjau" },
@@ -77,7 +77,10 @@
     "scopeCommon": { "message": "Semua situs" },
     "scopeCommonDesc": { "message": "Setelan ini berlaku untuk semua situs yang didukung." },
     "grantDesc": { "message": "Untuk mengatur kecepatan pemutaran atau menampilkan waktu siaran di $SITE$, akses ke situs perlu diizinkan.", "placeholders": { "site": { "content": "$1", "example": "DAZN" } } },
+    "grantDescSpeed": { "message": "Untuk mengatur kecepatan pemutaran di $SITE$, akses ke situs perlu diizinkan.", "placeholders": { "site": { "content": "$1", "example": "Facebook" } } },
     "grantHere": { "message": "Aktifkan di situs ini" },
     "grantSite": { "message": "Aktifkan di $SITE$", "placeholders": { "site": { "content": "$1", "example": "DAZN" } } },
+    "grantAllDesc": { "message": "Situs yang didukung dan belum aktif: $SITES$", "placeholders": { "sites": { "content": "$1", "example": "DAZN, Kick" } } },
+    "grantAll": { "message": "Aktifkan semua" },
     "grantDone": { "message": "Sudah aktif. Jika tidak ada perubahan, muat ulang halaman." }
 }

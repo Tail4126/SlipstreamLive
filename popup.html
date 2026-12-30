@@ -41,10 +41,11 @@
     ■ 画面の構造
         ヘッダー（ロゴ＋全体の ON/OFF）
         └ #scopes
-            ├ #site   … サイト別設定（YouTube / Twitch / TwitCasting / TikTok / DAZN / Kick / ABEMA / Douyin のタブで切り替え）
-            │           DAZN・Kick・ABEMA・Douyin のタブでは、まだ許可していなければ先頭に「このサイトで有効にする」の案内（#grant）が出る
+            ├ #site   … サイト別設定（YouTube / Twitch / TwitCasting / TikTok / DAZN / Kick / ABEMA / Douyin / Facebook / Instagram / Niconico のタブで切り替え）
+            │           DAZN から後ろの 7 サイトのタブでは、まだ許可していなければ先頭に「このサイトで有効にする」の案内（#grant）が出る
             │           YouTube タブでも、YouTube TV（tv.youtube.com）のページで開いたときだけ同じ案内が出る
             └ #common … 全サイト共通設定（画面上のバッジ表示・配信当時の時刻・再生バーの常時表示）
+                        まだ許可していないサイトがあれば、末尾に「まとめて有効にする」の案内（#grant-all）が出る
         フッター（はじめにガイド・取扱説明書・変更履歴へのリンク）
 -->
 <html>
@@ -267,7 +268,7 @@
                 <!--
                     DVR 中は加速しない（1.14.0 で追加）。巻き戻しのできるサイトだけに出します。
                     data-dvr が付いた要素は、巻き戻しの無いサイト（shared/schema.js の SITES で dvr: false。
-                    TikTok・抖音）のタブでは、popup.js の render() が hidden 属性を付けて隠します。
+                    TikTok・抖音・Facebook・Instagram・ニコニコ生放送）のタブでは、popup.js の render() が hidden 属性を付けて隠します。
                 -->
                 <div class="group" data-dvr>
                     <label class="row head" data-needs="enabled">
@@ -446,6 +447,17 @@
                         <button class="help-icon" type="button" data-help="pinControlsDesc">?</button>
                         <input class="switch" type="checkbox" data-key="pinControls" />
                     </label>
+                </div>
+
+                <!--
+                    許可制のサイトを、まとめて許可するための案内（1.15.0）。
+                    まだ許可していないサイトが 1 つでもあるあいだ、popup.js の renderGrantAll() がその名前を並べて表示します。
+                    全部許可すると消え、更新で新しいサイトが増えるとまた現れるので、新しいサイトのお知らせも兼ねます。
+                    よく使う設定の邪魔にならないよう、パネルの末尾に置いています。
+                -->
+                <div id="grant-all" class="group grant" hidden>
+                    <p id="grant-all-text" class="grant-text" role="status"></p>
+                    <button id="grant-all-button" class="grant-button" type="button"></button>
                 </div>
             </div>
 

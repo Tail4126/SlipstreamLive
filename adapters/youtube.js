@@ -88,6 +88,10 @@
      */
     const UNPLUGGED = location.hostname === 'tv.youtube.com';
 
+    /** 時計（clock/youtube.js）とのやり取りに使うイベント名。変えるときは両方のファイルをそろえてください。 */
+    const SCENE_ASK  = 'slipstreamlive:scene-ask';
+    const SCENE_TELL = 'slipstreamlive:scene-tell';
+
     /**
      * YouTube 用アダプターを生成する。
      *
@@ -96,6 +100,16 @@
      * @returns {object} アダプターオブジェクト
      */
     function youtube() {
+        // 時計（clock/youtube.js）は隔離ワールドで動き、プレーヤーの API を呼べません。
+        // 呼びかけ（SCENE_ASK）が届くたびに、いま映っている場面が YouTube に届いた時刻を、その場でイベントにして返します。
+        // 値が無いとき（アーカイブなど）は返事をしません。時計は「再生速度を変更する」がオフでも動きますが、
+        // そのあいだ下の player は更新されないので、ここでは毎回探します。
+        document.addEventListener(SCENE_ASK, () => {
+            const progress = safeCall(document.getElementById('movie_player'), 'getProgressState', null);
+            const ingested = toNum(progress?.ingestionTime);
+            if (ingested > 0) document.dispatchEvent(new CustomEvent(SCENE_TELL, { detail: String(ingested) }));
+        });
+
         /** @type {Element|null} YouTube プレーヤー本体（#movie_player） */
         let player = null;
         /** @type {HTMLVideoElement|null} 現在の video 要素 */

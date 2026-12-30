@@ -636,6 +636,150 @@
     }
 
     /**
+     * データの「届き方の周期」を、バッファの末尾の伸び方から測る道具（Facebook・Instagram）。
+     *
+     * Facebook と Instagram のライブは 1〜2 秒のセグメントで届きますが、何個かが続けてまとまって届き、
+     * そのあと次のまとまりまで間が空くことがあります。2026 年 12 月 30 日の実測では、Facebook の 2 つの配信は
+     * 1 秒ごとに 1 秒ぶん・2 秒ごとに 2 秒ぶんでしたが、Instagram の配信は約 10 秒ごとに 10 秒ぶん
+     * （2 秒のセグメント 5 個が 1 秒足らずの間に続けて）でした。残量の波の大きさを決めるのはセグメント 1 個の長さ
+     * ではなくこの「まとまり」なので、segmentMeter() ではなく、続けて届いたぶんを合計して 1 回と数えます。
+     *
+     * 伸びが QUIET_MS 以上止まったら、まとまりの区切りとみなします。
+     * 1 周期の中で小休止が入ると、周期より短く測ることがあります（同じ日の Instagram の配信では、約 10 秒ごとの
+     * 10 秒ぶんが「8 秒ぶん、1.6 秒おいて 2 秒ぶん」と届き、8 秒と測りました）。つなぎ合わせて 10 秒と測る版も
+     * 試しましたが、模型のページで 200 秒ずつ比べると、先読みを詰めすぎて一瞬だけ最低速度に落ちました
+     * （残量の底は 0.8 秒。このままの版は 3 秒以上を残し、一度も落ちなかった）。そのため、つながずにおきます。
+     * 開いた直後の最初のまとまりは、先読みを溜めるための読み込みで周期を表さないので数えません。
+     * @param {number} most 「まとまり 1 回ぶん」として数える伸びの上限（秒）
+     * @returns {{ measure: (video: HTMLVideoElement|null) => void, summary: (reduce: (steps: number[]) => number, guess: number) => number, reset: () => void }}
+     *     使い方は segmentMeter() と同じです
+     */
+    function burstMeter(most) {
+        const QUIET_MS    = 600; // これだけ伸びが止まったら、次のまとまりとみなす（ミリ秒）
+        const BURST_MIN   = 0.2; // 数えるまとまりの下限（秒）
+        const BURST_KEEP  = 9;   // 何回ぶん覚えておくか
+        const BURST_MIN_N = 3;   // 使い始めるのに必要な記録の数
+
+        /** @type {number} 前回見たバッファの末尾（秒） */
+        let edge    = NaN;
+        /** @type {number} 最後に伸びた時刻 */
+        let grewAt  = -Infinity;
+        /** @type {number} 今のまとまりの合計（秒）。NaN なら、数えないまとまり（最初の 1 回・シークの後） */
+        let total   = NaN;
+        /** @type {number[]} 直近のまとまりの大きさ（秒） */
+        const bursts = [];
+
+        return {
+            measure(video) {
+                let end = NaN;
+                try {
+                    const ranges = video?.buffered;
+                    if (ranges?.length) end = ranges.end(ranges.length - 1);
+                } catch {
+                    end = NaN;
+                }
+                const grew = end - edge;
+                edge = end;
+                if (grew === 0 || Number.isNaN(grew)) return;
+
+                const now = performance.now();
+                if (grew < 0 || grew > most) {
+                    // シークや読み込み直しで末尾が飛んだとき。続くまとまりも読み込み直しなので数えません。
+                    total = NaN;
+                } else if (now - grewAt >= QUIET_MS && grewAt !== -Infinity) {
+                    // 前のまとまりが終わったので記録し、新しいまとまりを数え始めます。
+                    if (total >= BURST_MIN && total <= most) {
+                        bursts.push(total);
+                        if (bursts.length > BURST_KEEP) bursts.shift();
+                    }
+                    total = grew;
+                } else {
+                    total += grew;
+                }
+                grewAt = now;
+            },
+
+            summary: (reduce, guess) => (bursts.length >= BURST_MIN_N ? reduce(bursts) : guess),
+
+            reset() {
+                edge   = NaN;
+                grewAt = -Infinity;
+                total  = NaN;
+                bursts.length = 0;
+            },
+        };
+    }
+
+    // =========================================================================
+    // Facebook と Instagram に共通のプレーヤーを読む道具
+    // =========================================================================
+    //
+    // どちらも Meta 製の同じ系統のプレーヤー（React の部品と、MPEG-DASH を自前で再生する仕組み）で動きます。
+    // 2026 年 12 月 30 日の Chrome では、Facebook が comet_nextgendash、Instagram が comet_oz でした。
+    // クラス名はすべて自動生成（x1lliihq など）で当てにならないため、属性と React の内部データを手がかりにします。
+
+    /** video の React の内部ノードから、祖先へ何段まで状態を探すか。実測ではどちらのサイトも 2 段上にありました。 */
+    const META_UPWARD = 12;
+
+    /** 1 つの部品が持つフック（useState など）を何個まで調べるか。実測では 1 個目でした。 */
+    const META_HOOKS  = 40;
+
+    /** video から何階層まで上へたどって、プレーヤーの外枠を探すか。実測では 7〜8 階層上でした。 */
+    const META_CLIMB  = 16;
+
+    /**
+     * その video がライブ配信かどうかを、プレーヤー自身の状態に尋ねる。
+     *
+     * プレーヤーの部品は、再生の状態（bufferEnd など）をひとまとめにしたオブジェクトをフックに持ち、その中の
+     * internal_coreVideoPlayerMetaData.isLiveStreaming が、ライブなら true、録画（終わったライブを含む）なら false です。
+     * React の内部データの形は予告なく変わりうるので、見つからなければ null（不明）を返します。
+     * @param {HTMLVideoElement} video 対象の video 要素
+     * @returns {boolean|null} ライブかどうか。分からなければ null
+     */
+    function metaLive(video) {
+        try {
+            const key = Object.keys(video).find((name) => name.startsWith('__reactFiber$'));
+            for (let node = key ? video[key] : null, i = 0; node && i < META_UPWARD; node = node.return, i++) {
+                // 関数の部品の memoizedState は、フックを next でつないだ列になっています。
+                let hook = node.memoizedState;
+                for (let j = 0; j < META_HOOKS && hook !== null && typeof hook === 'object' && 'next' in hook; hook = hook.next, j++) {
+                    const live = hook.memoizedState?.internal_coreVideoPlayerMetaData?.isLiveStreaming;
+                    if (typeof live === 'boolean') return live;
+                }
+            }
+        } catch { }
+        return null;
+    }
+
+    /**
+     * プレーヤーの外枠（映像と、操作ボタンの層の両方を含む要素）を返す。
+     * 操作ボタンの層には data-instancekey という属性があり、外枠の直下に置かれています。
+     * @param {HTMLVideoElement|null|undefined} video 対象の video 要素
+     * @returns {Element|null} 外枠。見つからなければ null
+     */
+    function metaRoot(video) {
+        for (let node = video?.parentElement, depth = 0; node && depth < META_CLIMB; node = node.parentElement, depth++) {
+            if (node.querySelector(':scope > [data-instancekey]')) return node;
+        }
+        return null;
+    }
+
+    /**
+     * 遅延（秒）を推定する。
+     *
+     * comet_oz のプレーヤーは、動画の長さ（duration）を「配信の最新地点」に合わせて伸ばし続けます。
+     * まだ受け取っていない分も含むので、有限ならこれを使います（実測では、データが届く直前だけ受信済みの末尾より 8 秒先でした）。
+     * comet_nextgendash は Infinity なので、受信済みの末尾からの遅れを使います。
+     * どちらも、配信者の手元からサーバーに届くまでの時間は含みません。
+     * @param {HTMLVideoElement|null|undefined} video 対象の video 要素
+     * @returns {number} 推定した遅延（秒）。求められなければ NaN
+     */
+    function metaLatency(video) {
+        const behind = Number.isFinite(video?.duration) ? video.duration - video.currentTime : NaN;
+        return behind >= 0 ? behind : bufferedLatency(video);
+    }
+
+    /**
      * ページ内の <video> 要素を探し続け、入れ替わりを検知する「見張り役」を作る。
      *
      * ■ なぜ必要？
@@ -910,6 +1054,7 @@
     globalThis.__slipstreamliveUtil ??= {
         clamp, toNum, pick, series, tracker,
         ENDLESS, WALL_MIN, WALL_MAX, BADGE_STYLE_PLAIN, safeCall, seekableLatency, bufferedLatency,
-        visibleArea, largest, dashLag, segmentMeter, videoWatcher, registerSite, steerCores,
+        visibleArea, largest, dashLag, segmentMeter, burstMeter, metaLive, metaRoot, metaLatency,
+        videoWatcher, registerSite, steerCores,
     };
 })();

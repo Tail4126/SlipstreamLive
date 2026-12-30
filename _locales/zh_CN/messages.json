@@ -50,7 +50,7 @@
     "showHealth": { "message": "显示缓冲状态" },
     "showHealthDesc": { "message": "显示可不卡顿维持播放的剩余时长（缓冲残量）。" },
     "clock": { "message": "显示直播当时的时间" },
-    "clockDesc": { "message": "在播放栏中显示当前画面实际播出时的日期和时间。回放（录像）：直播开始时间 + 播放位置。直播：当前时间（ABEMA 的直播频道和 DAZN 的直播电视使用播放器提供的播出时间，因此会反映延迟和回退）。在 Twitch 上，仅在此设置开启时，才会向 Twitch 自己的服务器查询直播开始时间。" },
+    "clockDesc": { "message": "在播放栏中显示当前画面实际播出时的日期和时间。回放（录像）：直播开始时间 + 播放位置。直播：当前时间（YouTube、ABEMA 的直播频道和 DAZN 的直播电视使用播放器提供的播出时间，因此会反映延迟和回退）。在 Twitch 上，仅在此设置开启时，才会向 Twitch 自己的服务器查询直播开始时间。" },
     "clockFormat": { "message": "显示格式" },
     "clockFormatDesc": { "message": "符号会被替换为日期和时间，其他字符按原样显示。区分大小写（M 为月，m 为分）。时间按浏览器的时区显示。" },
     "clockPreview": { "message": "示例" },
@@ -77,7 +77,10 @@
     "scopeCommon": { "message": "所有网站" },
     "scopeCommonDesc": { "message": "此设置适用于所有受支持的网站。" },
     "grantDesc": { "message": "要在 $SITE$ 上调节播放速度或显示直播当时的时间，需要允许访问该网站。", "placeholders": { "site": { "content": "$1", "example": "DAZN" } } },
+    "grantDescSpeed": { "message": "要在 $SITE$ 上调节播放速度，需要允许访问该网站。", "placeholders": { "site": { "content": "$1", "example": "Facebook" } } },
     "grantHere": { "message": "在此网站上启用" },
     "grantSite": { "message": "在 $SITE$ 上启用", "placeholders": { "site": { "content": "$1", "example": "DAZN" } } },
+    "grantAllDesc": { "message": "尚未启用的支持网站：$SITES$", "placeholders": { "sites": { "content": "$1", "example": "DAZN, Kick" } } },
+    "grantAll": { "message": "全部启用" },
     "grantDone": { "message": "已启用。若没有变化，请刷新页面。" }
 }

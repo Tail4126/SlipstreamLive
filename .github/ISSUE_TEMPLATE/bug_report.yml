@@ -37,6 +37,10 @@ body:
               - DAZN
               - Kick
               - ABEMA
+              - Douyin / 抖音
+              - Facebook Live
+              - Instagram Live
+              - Niconico Live / ニコニコ生放送
               - Multiple sites / 複数サイト
               - Not site-specific — settings page, etc. / サイトに依存しない（設定画面など）
       validations:

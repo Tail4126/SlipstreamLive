@@ -11,7 +11,7 @@
  *
  *   この拡張機能では、やることは 3 つです。
  *     1) 「アンインストールされたときに開くページ（アンケート）」を登録する
- *     2) ユーザーが許可したサイト（DAZN・Kick・ABEMA と YouTube TV）で動かすスクリプトを登録する
+ *     2) ユーザーが許可したサイト（DAZN・Kick・ABEMA・抖音・Facebook・Instagram・ニコニコ生放送と YouTube TV）で動かすスクリプトを登録する
  *     3) ツールバーのアイコンが押されたら、設定画面をタブで開く（openSettings()）
  *
  * ■ 2) が必要な理由
@@ -19,7 +19,7 @@
  *   書いてありますが、そこへ新しいホストを足すと、Chrome は更新時に権限の承認を求め、
  *   承認されるまで全利用者の拡張機能を無効にします。Firefox（Manifest V3）は、更新で
  *   増えたホストの権限を付与しないため、足したサイトでは動きません。
- *   そこで DAZN・Kick・ABEMA と YouTube TV（tv.youtube.com）は optional_host_permissions に置き、
+ *   そこで DAZN・Kick・ABEMA・抖音・Facebook・Instagram・ニコニコ生放送と YouTube TV（tv.youtube.com）は optional_host_permissions に置き、
  *   設定画面の「このサイトで有効にする」で
  *   ユーザーに許可をもらってから、ここで scripting.registerContentScripts() を使って
  *   manifest に書いたのと同じ 2 組のスクリプト（ISOLATED world と MAIN world）を登録します。
@@ -68,6 +68,7 @@ const SURVEY_URL = 'https://forms.gle/d6kbXD7QREL1VSmk9';
 /*
  * 許可を得てから動かすもの（許可の単位）は、shared/schema.js の GRANTS にまとめてあります。
  *   例: [{ id: 'dazn', site: 'dazn', … }, { id: 'kick', … }, { id: 'abema', … },
+ *        { id: 'douyin', … }, { id: 'facebook', … }, { id: 'instagram', … }, { id: 'niconico', … },
  *        { id: 'youtubetv', site: 'youtube', origins: ['https://tv.youtube.com/*'], … }]
  * id はスクリプトの登録 ID に、site は読み込むアダプター（adapters/<site>.js）に使います。
  * YouTube TV は YouTube の一部なので、YouTube と同じ adapters/youtube.js を読み込みます。
@@ -104,7 +105,7 @@ const clockFiles = (site) => ({ js: ['clock/core.js', `clock/${site}.js`], css: 
  *   - allFrames: true         … iframe の中のプレーヤーにも入る
  *   - world: 'MAIN'           … inject.js はページと同じ実行環境で動き、video 要素の速度を横取りする
  *   - persistAcrossSessions   … ブラウザを再起動しても登録を残す
- * 配信当時の時刻を持つもの（grant.clock がある DAZN・Kick・ABEMA）は、3 組目として `<id>-clock` も登録します。
+ * 配信当時の時刻を持つもの（grant.clock がある DAZN・Kick・ABEMA・抖音・ニコニコ生放送）は、3 組目として `<id>-clock` も登録します。
  * こちらは manifest の clock の content_scripts と同じく、いちばん外側のフレームだけ・document_end です。
  * 時刻の表示も再生バーの常時表示もオフのときは、clock/core.js が何もしません（登録はしたままにします）。
  * id は拡張機能の中で一意であればよく、先頭に「_」は使えません（ブラウザの予約）。

@@ -50,7 +50,7 @@
     "showHealth": { "message": "Show buffer health" },
     "showHealthDesc": { "message": "Displays remaining buffer time that can sustain playback without pausing." },
     "clock": { "message": "Show broadcast time" },
-    "clockDesc": { "message": "Shows in the player's control bar when the scene on screen was actually broadcast. Archives (VODs): the stream's start time plus the playback position. Live streams: the current time (on ABEMA's live channels and DAZN's live TV, the broadcast time reported by the player, so delay and rewinding are accounted for). On Twitch, the start time is requested from Twitch's own server, only while this setting is on." },
+    "clockDesc": { "message": "Shows in the player's control bar when the scene on screen was actually broadcast. Archives (VODs): the stream's start time plus the playback position. Live streams: the current time (on YouTube, ABEMA's live channels, and DAZN's live TV, the broadcast time reported by the player, so delay and rewinding are accounted for). On Twitch, the start time is requested from Twitch's own server, only while this setting is on." },
     "clockFormat": { "message": "Display format" },
     "clockFormatDesc": { "message": "Symbols are replaced with the date and time; all other characters are shown as typed. Symbols are case-sensitive (M is the month, m is the minute). Times use the browser's time zone." },
     "clockPreview": { "message": "Preview" },
@@ -77,7 +77,10 @@
     "scopeCommon": { "message": "All sites" },
     "scopeCommonDesc": { "message": "This setting applies to all supported sites." },
     "grantDesc": { "message": "Access to the site is needed to adjust playback speed or show the broadcast time on $SITE$.", "placeholders": { "site": { "content": "$1", "example": "DAZN" } } },
+    "grantDescSpeed": { "message": "Access to the site is needed to adjust playback speed on $SITE$.", "placeholders": { "site": { "content": "$1", "example": "Facebook" } } },
     "grantHere": { "message": "Enable on this site" },
     "grantSite": { "message": "Enable on $SITE$", "placeholders": { "site": { "content": "$1", "example": "DAZN" } } },
+    "grantAllDesc": { "message": "Supported sites not enabled yet: $SITES$", "placeholders": { "sites": { "content": "$1", "example": "DAZN, Kick" } } },
+    "grantAll": { "message": "Enable all" },
     "grantDone": { "message": "Enabled. If nothing changes, reload the page." }
 }

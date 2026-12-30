@@ -50,7 +50,7 @@
     "showHealth": { "message": "버퍼 잔량 표시" },
     "showHealthDesc": { "message": "영상 멈춤 없이 재생을 유지할 수 있는 시간(버퍼 잔량)을 표시합니다." },
     "clock": { "message": "방송 당시 시각 표시" },
-    "clockDesc": { "message": "지금 화면에 나오는 장면이 실제로 방송된 날짜와 시각을 재생 바에 표시합니다. 다시보기(VOD)는 방송 시작 시각 + 재생 위치, 라이브는 현재 시각입니다(ABEMA의 방송 중 채널과 DAZN의 라이브 TV는 플레이어가 가진 방송 시각이므로 지연이나 되감기도 반영됩니다). Twitch에서는 이 설정이 켜져 있을 때만 방송 시작 시각을 Twitch 자체 서버에 조회합니다." },
+    "clockDesc": { "message": "지금 화면에 나오는 장면이 실제로 방송된 날짜와 시각을 재생 바에 표시합니다. 다시보기(VOD)는 방송 시작 시각 + 재생 위치, 라이브는 현재 시각입니다(YouTube, ABEMA의 방송 중 채널과 DAZN의 라이브 TV는 플레이어가 가진 방송 시각이므로 지연이나 되감기도 반영됩니다). Twitch에서는 이 설정이 켜져 있을 때만 방송 시작 시각을 Twitch 자체 서버에 조회합니다." },
     "clockFormat": { "message": "표시 형식" },
     "clockFormatDesc": { "message": "기호를 날짜와 시각으로 바꾸어 표시하고, 기호가 아닌 문자는 그대로 표시합니다. 대문자와 소문자를 구별합니다(M은 월, m은 분). 시각은 브라우저의 시간대로 표시합니다." },
     "clockPreview": { "message": "표시 예" },
@@ -77,7 +77,10 @@
     "scopeCommon": { "message": "모든 사이트" },
     "scopeCommonDesc": { "message": "이 설정은 지원되는 모든 사이트에 적용됩니다." },
     "grantDesc": { "message": "$SITE$에서 재생 속도를 조절하거나 방송 당시 시각을 표시하려면 사이트 접근을 허용해야 합니다.", "placeholders": { "site": { "content": "$1", "example": "DAZN" } } },
+    "grantDescSpeed": { "message": "$SITE$에서 재생 속도를 조절하려면 사이트 접근을 허용해야 합니다.", "placeholders": { "site": { "content": "$1", "example": "Facebook" } } },
     "grantHere": { "message": "이 사이트에서 사용" },
     "grantSite": { "message": "$SITE$에서 사용", "placeholders": { "site": { "content": "$1", "example": "DAZN" } } },
+    "grantAllDesc": { "message": "아직 사용하지 않는 지원 사이트: $SITES$", "placeholders": { "sites": { "content": "$1", "example": "DAZN, Kick" } } },
+    "grantAll": { "message": "모두 사용" },
     "grantDone": { "message": "사용하도록 설정했습니다. 바뀌지 않으면 페이지를 새로 고치세요." }
 }

@@ -50,7 +50,7 @@
     "showHealth": { "message": "バッファ残量を表示" },
     "showHealthDesc": { "message": "映像を止めずに再生を維持できる時間（バッファ残量）を表示します。" },
     "clock": { "message": "配信当時の時刻を表示する" },
-    "clockDesc": { "message": "いま映っている場面が実際に配信された日時を、再生バーに表示します。アーカイブ（録画・見逃し）では配信開始時刻＋再生位置、ライブではその時点の時刻です（ABEMA の放送中のチャンネルと DAZN のライブ TV は、プレイヤーが持っている放送時刻なので、遅延や巻き戻しの分も反映されます）。Twitch では、この設定がオンのときだけ、配信開始時刻を Twitch 自身のサーバーに問い合わせます。" },
+    "clockDesc": { "message": "いま映っている場面が実際に配信された日時を、再生バーに表示します。アーカイブ（録画・見逃し）では配信開始時刻＋再生位置、ライブではその時点の時刻です（YouTube・ABEMA の放送中のチャンネル・DAZN のライブ TV は、プレイヤーが持っている放送時刻なので、遅延や巻き戻しの分も反映されます）。Twitch では、この設定がオンのときだけ、配信開始時刻を Twitch 自身のサーバーに問い合わせます。" },
     "clockFormat": { "message": "表示形式" },
     "clockFormatDesc": { "message": "記号を日時に置き換えて表示し、記号以外の文字はそのまま表示します。大文字と小文字は区別します（M は月、m は分）。時刻はブラウザのタイムゾーンで表示します。" },
     "clockPreview": { "message": "表示例" },
@@ -77,7 +77,10 @@
     "scopeCommon": { "message": "全サイト共通" },
     "scopeCommonDesc": { "message": "この設定はすべての対応サイトに適用されます。" },
     "grantDesc": { "message": "$SITE$ で再生速度の調整や配信当時の時刻の表示を使うには、サイトへのアクセスの許可が必要です。", "placeholders": { "site": { "content": "$1", "example": "DAZN" } } },
+    "grantDescSpeed": { "message": "$SITE$ で再生速度の調整を使うには、サイトへのアクセスの許可が必要です。", "placeholders": { "site": { "content": "$1", "example": "Facebook" } } },
     "grantHere": { "message": "このサイトで有効にする" },
     "grantSite": { "message": "$SITE$ で有効にする", "placeholders": { "site": { "content": "$1", "example": "DAZN" } } },
+    "grantAllDesc": { "message": "まだ有効にしていない対応サイト：$SITES$", "placeholders": { "sites": { "content": "$1", "example": "DAZN, Kick" } } },
+    "grantAll": { "message": "まとめて有効にする" },
     "grantDone": { "message": "有効にしました。変わらないときは、ページを再読み込みしてください。" }
 }

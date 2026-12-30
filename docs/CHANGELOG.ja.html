@@ -11,7 +11,7 @@
 <meta property="og:type" content="article">
 <meta property="og:title" content="変更履歴 — Slipstream Live">
 <meta property="og:description" content="Slipstream Live の変更履歴。使う人に関係のある変更だけを、バージョンごとに短くまとめています。">
-<meta property="og:image" content="https://tail4126.github.io/SlipstreamLive/images/slipstreamlive.jpg">
+<meta property="og:image" content="https://tail4126.github.io/SlipstreamLive/images/slipstreamlive.png">
 <meta property="og:url" content="https://tail4126.github.io/SlipstreamLive/CHANGELOG.ja.html">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:,">
@@ -46,13 +46,26 @@
         <h1>変更履歴</h1>
         <p class="lede">使う人に関係のある変更だけを、バージョンごとに短くまとめています。開発者向けの細かい記録は <a href="https://github.com/Tail4126/SlipstreamLive/blob/main/CHANGELOG.md" target="_blank" rel="noopener">GitHub の CHANGELOG.md</a> にあります。</p>
         <div class="page-meta">
-            <span>最新バージョン 1.14.3</span>
+            <span>最新バージョン 1.15.0</span>
         </div>
         <div class="note">
             <p><strong>更新したら、開いている配信のページを再読み込みしてください。</strong>更新の直後は、すでに開いていたタブでの制御が止まります。再読み込みすると、新しいバージョンで動き始めます。</p>
         </div>
     </div>
 
+
+    <section class="doc-section" id="v1-15-0">
+        <h2>1.15.0 <span class="num">2026-12-30</span></h2>
+        <ul>
+            <li><strong>Facebook Live・Instagram Live・ニコニコ生放送に対応しました。</strong>そのサイトのページで設定画面を開き、<span class="ui">「このサイトで有効にする」</span>を押して許可すると動き始めます。許可するまで、そのサイトには一切アクセスしません。</li>
+            <li><strong>許可制のサイトを一度に許可できる<span class="ui">「まとめて有効にする」</span>ボタンを加えました。</strong>設定画面の<span class="ui">「全サイト共通」</span>のいちばん下に、まだ有効にしていないサイトの一覧と一緒に出ます。</li>
+            <li>ニコニコ生放送では「配信当時の時刻」も表示できます。追っかけ再生とタイムシフトの速度は変えません。Facebook と Instagram は時刻の表示に対応していません。</li>
+            <li>設定画面のサイトタブを 2 段にしました。</li>
+            <li>YouTube：長く続いているライブで「配信当時の時刻」が数十秒ずれることがあったのを直しました。</li>
+            <li>Kick：24 時間を超えた配信で、プレイヤーの幅によって「配信当時の時刻」が出ないことがあったのを直しました。</li>
+            <li>ツイキャス：配信していないチャンネルのページに <code>1.00x</code> と表示されていたのを直しました。</li>
+        </ul>
+    </section>
 
     <section class="doc-section" id="v1-14-3">
         <h2>1.14.3 <span class="num">2026-12-23</span></h2>

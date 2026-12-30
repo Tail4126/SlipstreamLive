@@ -7,7 +7,7 @@
  * ■ このファイルは何をするもの？
  *   配信サイトの再生バーに、いま映っている場面が実際に配信された日時を表示します。
  *     - アーカイブ（録画・見逃し）… 配信開始時刻 ＋ 再生位置
- *     - ライブ                     … その時点の時刻（設定により、配信開始からの経過時間も）
+ *     - ライブ                     … その時点の時刻か、場面ごとに記録された時刻（設定により、配信開始からの経過時間も）
  *   あわせて、各サイト標準の再生バーを動画に重ねずに常に表示する機能（pinControls）も受け持ちます。
  *   どちらも OnAir Clock（1.2.0）から移植したもので、速度の制御（inject.js）とは独立して動きます。
  *
@@ -15,7 +15,7 @@
  *   隔離ワールド（ISOLATED）。shared/schema.js・common.js・content.js より後に、
  *   clock/<サイト ID>.js と clock/<サイト ID>.css と組で読み込まれます。
  *     - YouTube・Twitch・ツイキャス・TikTok … manifest の content_scripts（run_at: document_end）
- *     - DAZN・Kick・ABEMA                   … 許可が付いたあと、background.js が登録する `<id>-clock`
+ *     - DAZN・Kick・ABEMA・抖音・ニコニコ生放送 … 許可が付いたあと、background.js が登録する `<id>-clock`
  *   読み込むアドレスは shared/schema.js の SITES の clock にまとめてあります。
  *   document_end にしているのは、document_start で動く common.js（道具箱 SLPSTRM）が
  *   必ず先に読み込まれているようにするためです（別々の登録のスクリプトどうしの順番は保証されません）。

@@ -50,7 +50,7 @@
     "showHealth": { "message": "Mostrar o estado do buffer" },
     "showHealthDesc": { "message": "Mostra o tempo de buffer restante que permite manter a reprodução sem pausas." },
     "clock": { "message": "Mostrar a hora da emissão" },
-    "clockDesc": { "message": "Mostra na barra de controlos a data e a hora em que a cena no ecrã foi realmente emitida. Gravações (VOD): hora de início da transmissão mais a posição de reprodução. Em direto: a hora atual (nos canais em direto da ABEMA e na TV em direto da DAZN, a hora de emissão indicada pelo leitor, pelo que o atraso e os recuos são tidos em conta). Na Twitch, a hora de início é pedida ao próprio servidor da Twitch, apenas enquanto esta definição estiver ativada." },
+    "clockDesc": { "message": "Mostra na barra de controlos a data e a hora em que a cena no ecrã foi realmente emitida. Gravações (VOD): hora de início da transmissão mais a posição de reprodução. Em direto: a hora atual (no YouTube, nos canais em direto da ABEMA e na TV em direto da DAZN, a hora de emissão indicada pelo leitor, pelo que o atraso e os recuos são tidos em conta). Na Twitch, a hora de início é pedida ao próprio servidor da Twitch, apenas enquanto esta definição estiver ativada." },
     "clockFormat": { "message": "Formato de apresentação" },
     "clockFormatDesc": { "message": "Os símbolos são substituídos pela data e hora; os restantes caracteres aparecem tal como foram escritos. Maiúsculas e minúsculas são distinguidas (M é o mês, m é o minuto). A hora segue o fuso horário do navegador." },
     "clockPreview": { "message": "Pré-visualização" },
@@ -77,7 +77,10 @@
     "scopeCommon": { "message": "Todos os sites" },
     "scopeCommonDesc": { "message": "Esta definição aplica-se a todos os sites suportados." },
     "grantDesc": { "message": "Para ajustar a velocidade de reprodução ou mostrar a hora da emissão em $SITE$, é necessário permitir o acesso ao site.", "placeholders": { "site": { "content": "$1", "example": "DAZN" } } },
+    "grantDescSpeed": { "message": "Para ajustar a velocidade de reprodução em $SITE$, é necessário permitir o acesso ao site.", "placeholders": { "site": { "content": "$1", "example": "Facebook" } } },
     "grantHere": { "message": "Ativar neste site" },
     "grantSite": { "message": "Ativar em $SITE$", "placeholders": { "site": { "content": "$1", "example": "DAZN" } } },
+    "grantAllDesc": { "message": "Sites compatíveis ainda não ativados: $SITES$", "placeholders": { "sites": { "content": "$1", "example": "DAZN, Kick" } } },
+    "grantAll": { "message": "Ativar todos" },
     "grantDone": { "message": "Ativado. Se nada mudar, recarregue a página." }
 }

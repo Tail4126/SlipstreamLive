@@ -50,7 +50,7 @@
     "showHealth": { "message": "Afficher l'état du tampon" },
     "showHealthDesc": { "message": "Affiche le temps de tampon restant capable de maintenir la lecture sans interruption." },
     "clock": { "message": "Afficher l'heure de diffusion" },
-    "clockDesc": { "message": "Affiche dans la barre de commandes la date et l'heure auxquelles la scène à l'écran a réellement été diffusée. Rediffusions (VOD) : heure de début du stream plus position de lecture. Directs : l'heure actuelle (sur les chaînes en direct d'ABEMA et la TV en direct de DAZN, l'heure de diffusion fournie par le lecteur, qui tient compte du retard et des retours en arrière). Sur Twitch, l'heure de début est demandée au serveur de Twitch lui-même, uniquement lorsque ce réglage est activé." },
+    "clockDesc": { "message": "Affiche dans la barre de commandes la date et l'heure auxquelles la scène à l'écran a réellement été diffusée. Rediffusions (VOD) : heure de début du stream plus position de lecture. Directs : l'heure actuelle (sur YouTube, les chaînes en direct d'ABEMA et la TV en direct de DAZN, l'heure de diffusion fournie par le lecteur, qui tient compte du retard et des retours en arrière). Sur Twitch, l'heure de début est demandée au serveur de Twitch lui-même, uniquement lorsque ce réglage est activé." },
     "clockFormat": { "message": "Format d'affichage" },
     "clockFormatDesc": { "message": "Les symboles sont remplacés par la date et l'heure ; les autres caractères s'affichent tels quels. Les majuscules et minuscules sont distinguées (M pour le mois, m pour la minute). L'heure suit le fuseau horaire du navigateur." },
     "clockPreview": { "message": "Aperçu" },
@@ -77,7 +77,10 @@
     "scopeCommon": { "message": "Tous les sites" },
     "scopeCommonDesc": { "message": "Ce paramètre s'applique à tous les sites pris en charge." },
     "grantDesc": { "message": "L'accès au site est nécessaire pour régler la vitesse de lecture ou afficher l'heure de diffusion sur $SITE$.", "placeholders": { "site": { "content": "$1", "example": "DAZN" } } },
+    "grantDescSpeed": { "message": "L'accès au site est nécessaire pour régler la vitesse de lecture sur $SITE$.", "placeholders": { "site": { "content": "$1", "example": "Facebook" } } },
     "grantHere": { "message": "Activer sur ce site" },
     "grantSite": { "message": "Activer sur $SITE$", "placeholders": { "site": { "content": "$1", "example": "DAZN" } } },
+    "grantAllDesc": { "message": "Sites pris en charge pas encore activés : $SITES$", "placeholders": { "sites": { "content": "$1", "example": "DAZN, Kick" } } },
+    "grantAll": { "message": "Tout activer" },
     "grantDone": { "message": "Activé. Si rien ne change, rechargez la page." }
 }
