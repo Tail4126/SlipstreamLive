@@ -14,7 +14,7 @@ Video arrives in chunks, so the buffer rises and falls like a sawtooth; speeding
 
 ■ Tuned for each site
 
-Defaults are tuned per site and per browser. Streams that can't be sped up, such as TwitCasting's low-latency (WebRTC) streams, are skipped, and VODs, clips, and ads are never touched. YouTube premieres are left alone unless you turn them on. If Twitch's player stops with an error like "Error #3000," it presses Twitch's own reload button so only the video comes back.
+Defaults are tuned per site and per browser. Streams that can't be sped up, such as TwitCasting's ultra-low-latency (WebRTC) streams, are skipped, and VODs, clips, and ads are never touched. YouTube premieres are left alone unless you turn them on. If Twitch's player stops with an error like "Error #3000," it presses Twitch's own reload button so only the video comes back.
 
 DAZN, Kick, ABEMA, Douyin, Facebook, Instagram, and Niconico work only after you allow them: click the toolbar icon on that site to open the settings and press "Enable on this site." Until then, the extension has no access to that site at all.
 

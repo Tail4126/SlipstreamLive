@@ -51,7 +51,7 @@ Slipstream Live does that watching for you, about 50 times per second.
 * 📌 **Always-visible control bar** — keeps each site's own control bar below the video instead of hiding it over the picture (off by default).
 * 🩹 **Twitch error recovery** — when the player stops with a numbered error such as #3000, it presses Twitch's own reload button, so playback returns in about a second without reloading the page.
 * 🔁 **Kick endless-spinner recovery** — when playback stays on the loading spinner and never resumes, it has Kick's player reload the stream, so playback returns within a few seconds without reloading the page.
-* 🎛️ **TikTok LIVE on Chrome, too** — on most PCs, Chrome plays TikTok LIVE through a pipeline that ignores speed changes. Slipstream Live has TikTok use the standard one it already uses on Firefox and Edge, so the speed can be adjusted (can be switched off).
+* 🎛️ **TikTok LIVE and Douyin on Chrome, too** — on most PCs, Chrome plays TikTok LIVE and Douyin through a pipeline that ignores speed changes. Slipstream Live has both use the standard one they already use on Firefox and Edge, so the speed can be adjusted (can be switched off).
 * 🌍 **19 UI languages** — English, 日本語, 한국어, Deutsch, Español, Français, Português (BR), Português (PT), Polski, Čeština, Slovenčina, Русский, Українська, Bahasa Indonesia, Bahasa Melayu, हिन्दी, العربية, 简体中文, 繁體中文. Arabic gets a fully mirrored right-to-left layout.
 * 🔒 **No tracking, minimal network access** — the only request it ever makes is asking Twitch's own server for a stream's start time when you show the broadcast time on Twitch. See [PRIVACY.md](PRIVACY.md).
 
@@ -163,7 +163,7 @@ While watching an archive you can tell what time a moment went out, and during a
 | YouTube | ✓ | ✓ | Live: when the scene on screen reached YouTube (also after rewinding) / Archive: stream start + playback position | Right of the time display |
 | Twitch | ✓ | ✓ | Live: current time / Archive: stream start + playback position | Right of the play and volume buttons |
 | TwitCasting | ✓ | ✓ | Live: current time / Archive: stream start + playback position | Live: right of volume / Archive: right of the time display |
-| TikTok LIVE | ✓ | — | Current time | Right of the play and reload buttons |
+| TikTok LIVE | ✓ | — | Current time (LIVE rooms, `/@name/live`, only; not shown in the LIVE feed, `/live`) | Right of the play and reload buttons |
 | Kick | ✓ | ✓ | Live: current time / Archive: stream start + playback position | Right end of the bar's left group |
 | ABEMA | ✓ | ✓ (catch-up) | Live channels: the broadcast time the player reports / Catch-up: broadcast start + playback position | Live: left end of the bottom controls / Catch-up: right of the time display |
 | Douyin | ✓ | — | Current time | Right of the play and reload buttons |
@@ -171,7 +171,7 @@ While watching an archive you can tell what time a moment went out, and during a
 | Niconico Live | ✓ | — (timeshift not tested) | Program start + the elapsed time the site shows | Right of the site's elapsed time |
 
 * **Display format** uses symbols (default `[YYYY/MM/DD hh:mm:ss]`): year `YYYY` `YY`, month `MM` `M` `MMM` (Mar) `MMMM` (March), day `DD` `D`, weekday `DDD` (Thu) `DDDD` (Thursday) `AAA` (木) `AAAA` (木曜日), hour `hh` `h`, minute `mm` `m`, second `ss` `s`. Symbols are case-sensitive; anything else is shown as typed. Clicking a symbol in the settings inserts it. Times use the browser's time zone.
-* **Also show elapsed time when live** (on by default) puts the elapsed time, like `1:23:45`, in front. On ABEMA's live channels and DAZN's live TV, it counts from the start of the current program. TikTok LIVE only shows its own elapsed time right after you move the mouse, so it's shown here instead and TikTok's is hidden. On Douyin it counts from the time built into the room's ID, so it can run about a minute long. Kick and Niconico already show it themselves, so nothing is added there.
+* **Also show elapsed time when live** (on by default) puts the elapsed time, like `1:23:45`, in front. On ABEMA's live channels and DAZN's live TV, it counts from the start of the current program. ABEMA's video clock runs ahead of its schedule (by 15 seconds when measured in January 2027, 25 on news channels), so for that long after a program change it still shows the previous program's elapsed time. TikTok LIVE only shows its own elapsed time right after you move the mouse, so it's shown here instead and TikTok's is hidden. On Douyin it counts from the time built into the room's ID, so it can run about a minute long. Kick and Niconico already show it themselves, so nothing is added there.
 * Where the time sits in the same spot as the SlipstreamLive badges (Twitch, TwitCasting live, TikTok, Kick, Douyin), it reads from left to right: elapsed time and time, then playback speed, delay, and buffer. YouTube follows the same order. On ABEMA's live channels (time at the left end, badges on the right), DAZN (time in the row above the seek bar), and Niconico (time in the center, badges next to the volume), the time sits apart from the badges.
 * On Kick, the time wraps onto two or three lines when the player is too narrow. If it still doesn't fit, the time is hidden first, then buffer, delay, and speed, so Kick's own buttons always stay in view.
 * **Always show the control bar below the video** (off by default) keeps each site's own control bar visible instead of overlaying the video; the video gets slightly smaller to make room. Full screen is left alone. Niconico's control bar already stays below the video, so nothing changes there. It works independently of the time display.
@@ -226,6 +226,15 @@ just makes playback outrun each arriving segment and stall briefly, over and ove
 effective speed rather than raising it. Slipstream Live compares the seconds the speed-up *should*
 have gained against the seconds it *actually* gained, and stands down when the latter falls below
 half the former. If you drift behind again, it goes straight back to catching up.
+
+**Watching a rewound stream (DVR).** By default, Slipstream Live speeds up after you rewind too, as long
+as there's enough buffer, and takes you back to the live edge. To watch the rewound part at normal
+speed instead, turn on **Don't speed up during DVR** on that site's tab (added in 1.14.0, off by default).
+While the player reports that you're not at the live edge and you're at least **Delay to treat as DVR (s)**
+(60 seconds by default) further behind than usual, playback stays at 1.00x with neither the speed-up nor
+the 0.15x brake. Going back to the live edge, for example with the Live button, resumes normal control.
+Falling that far behind for other reasons, such as pausing, counts too. The setting is on the YouTube,
+Twitch, TwitCasting, DAZN, Kick, and ABEMA tabs.
 
 **A note on premieres:** a YouTube premiere plays a pre-recorded video on a live schedule, and
 while it runs it is indistinguishable from a live stream. Slipstream Live leaves premieres alone by
@@ -294,7 +303,7 @@ same family, also stops the player's own built-in catch-up from fighting with it
 tries to catch up by itself at 1.02x, Slipstream Live's decisions take precedence too. On DAZN's low-latency
 streams, where the player (dash.js) tries to speed up and slow down by itself, Slipstream Live's
 decisions take precedence in the same way. So do they on Facebook, whose player switches between 1x and 1.1x by itself
-to catch up on some streams.)
+to catch up on some streams, and on Douyin, whose player goes to 1.1x right after a stream opens.)
 
 ---
 
@@ -313,10 +322,12 @@ to catch up on some streams.)
 | **Maximum slowdown threshold** | 0.0–10.0s | 0.80s | 2.00s *(FF 0.50s)* | 0.30s | 0.50s | 0.80s | 2.00s | 0.80s | 0.50s | 0.80s | 0.80s | 0.30s | Drop to 0.15x while buffer health is below this. |
 | **Lower volume during maximum slowdown** | ON / OFF | ON | ON | ON | ON | ON | ON | ON | ON | ON | ON | ON | Ducks the audio while at 0.15x. |
 | **Volume during maximum slowdown** | 0–100% | 30% | 30% | 30% | 30% | 30% | 30% | 30% | 30% | 30% | 30% | 30% | Percentage of *your* current volume (5% steps). 100 = no change, 0 = mute. |
+| **Don't speed up during DVR** | ON / OFF | OFF | OFF | OFF | — | OFF | OFF | OFF | — | — | — | — | While you're watching a rewound stream, plays at 1.00x and uses neither the speed-up nor the 0.15x brake (see *Watching a rewound stream (DVR)* above). The row doesn't appear on sites where you can't keep watching a rewound stream, nor on Niconico, where rewound playback is never touched anyway. |
+| **Delay to treat as DVR (s)** | 10–600s | 60s | 60s | 60s | — | 60s | 60s | 60s | — | — | — | — | Only used when *Don't speed up during DVR* is **On**: stand down once you're at least this much further behind than usual (5 s steps). |
 | **Control premieres** | ON / OFF | OFF | — | — | — | — | — | — | — | — | — | — | Whether premieres count as live streams. Off = they're left alone entirely. YouTube only, so the row appears on that tab alone. |
 | **Recover from player errors** | ON / OFF | — | ON | — | — | — | — | — | — | — | — | — | Presses Twitch's own reload button when the player stops with a numbered error such as #3000, so playback returns without a page reload. Twitch only, so the row appears on that tab alone. |
 | **Recover from endless loading** | ON / OFF | — | — | — | — | — | ON | — | — | — | — | — | When the position hasn't moved for about 6 seconds on the loading spinner, has Kick's player reload the stream, so playback returns without a page reload (see *Recovering from Kick's endless spinner* above). Kick only, so the row appears on that tab alone. |
-| **Allow speed changes in Chrome** | ON / OFF | — | — | — | ON | — | — | — | ON | — | — | — | Has TikTok pages see at most 4 CPU cores, so Chrome plays TikTok LIVE through the standard pipeline whose speed can be changed (see *TikTok LIVE on Chrome* above). Takes effect after a page reload, and does nothing on Firefox. TikTok only, so the row appears on that tab alone. |
+| **Allow speed changes in Chrome** | ON / OFF | — | — | — | ON | — | — | — | ON | — | — | — | Has TikTok and Douyin pages see at most 4 CPU cores, so Chrome plays them through the standard pipeline whose speed can be changed (see *TikTok LIVE on Chrome* above). Takes effect after a page reload, and does nothing on Firefox. TikTok and Douyin only, so the row appears on those two tabs alone. |
 
 *FF = the default used on Firefox, which reports buffer levels differently. Twitch is the only
 site where it differs.*
@@ -380,8 +391,8 @@ the emergency brake far less likely to fire. You stay a little further behind li
 rarely matters when you're listening rather than chatting.*
 
 *The added margin sits on top of your **Maximum slowdown threshold**. With that switch **Off**, the
-automatic levels protect one segment's worth of buffer instead — the length the site reports, 0.5–5
-seconds — because there is no 0.15x brake left to catch a trough that reaches zero.*
+automatic levels protect one segment's worth of buffer instead — as reported by the site or measured,
+roughly 0.5–10 seconds — because there is no 0.15x brake left to catch a trough that reaches zero.*
 
 *The automatic levels also damp the decision twice over: hysteresis raises the entry line by 0.2 s,
 and after any mode change at least 2 seconds pass before the next speed-up may begin. With
@@ -537,9 +548,11 @@ doesn't visibly oscillate.
 When there's nothing to control, the loop drops to a 1-second watch mode rather than stopping. It
 can't rely on media events to wake it: YouTube and Twitch play ads through the same `<video>` as
 the stream, so when an ad ends there's no `loadstart` or `play` to listen for — only a DOM class
-changes. The timer stops completely in one case only, when the extension is switched off, since
-that state always announces itself through the settings attribute. The loop also runs once
-immediately when the tab becomes visible again.
+changes. The timer stops completely in two cases only: when speed control is switched off, and when the
+page loses touch with the extension because it was disabled, removed, or updated. Switching speed control
+back on always announces itself through the settings attribute. A page that lost touch starts working again
+once reloaded (on Firefox, as soon as the extension is back). The loop also runs once immediately when the
+tab becomes visible again.
 
 ---
 
@@ -772,27 +785,30 @@ re-validates what it reads against its own independent bounds.
 ### Adding a site
 
 Write one adapter exposing `video()` / `media()` / `status()` / `needs()` / `root()` / `host()` /
-`reset()` plus `respectUserRate` / `gap` / `badgeClass` / `badgeStyle` (and, optionally, `heal()` —
-`inject.js` skips it on adapters that don't provide one), register it, and add
-matching entries to `SITES` in `shared/schema.js` and to all three manifests: the site's hosts go into the
-ISOLATED-world entry, plus a MAIN-world entry of its own that loads `shared/util.js`, the new adapter and
-`inject.js`. `media()` and `status()` may hand back the same result object every time. `inject.js` itself
+`reset()` plus `respectUserRate` / `gap` / `badgeClass` / `badgeStyle`. Two parts are optional, and `inject.js`
+skips them when they're missing: `heal()`, which gets a stuck player going again, and `behind` in the result of
+`status()`, how far playback is from the end of the range you can seek in.
+`media()` and `status()` may hand back the same result object every time. `inject.js` itself
 doesn't need to change, and neither does most of `KEYS` — defaults written with `all()` pick the
 new site up automatically, leaving `floorThreshold` to fill in by hand, plus a `false` for the new site in
 `recover` and `forceMse`, which list every site by name.
 
-**New sites, however, should not go into the manifests' `content_scripts`; make them opt-in like DAZN, Kick, ABEMA, Douyin, Facebook, Instagram, and Niconico.**
+**Don't put new sites into the manifests' `content_scripts`; make them opt-in like DAZN, Kick, ABEMA, Douyin, Facebook, Instagram, and Niconico.**
 Adding a host to the static `matches` makes Chrome ask every user to approve the new permission on
 update and disable the extension until they do, and Firefox (MV3) never grants host permissions
-that an update adds, so the new site simply wouldn't work there. An opt-in site needs only three
-additions, with no changes to `background.js` or the settings page:
+that an update adds, so the new site simply wouldn't work there. An opt-in site takes four
+additions (five with the broadcast time). `background.js`, the settings tabs, and the **Enable all** list pick it up
+without changes:
 
 1. Add its hosts to `optional_host_permissions` in all three manifests.
 2. Add an entry to `SITES` in `shared/schema.js` whose `origins` holds the same match patterns (this
-   makes the settings show **Enable on this site** for it).
+   makes the settings show **Enable on this site** for it). If you can't keep watching a rewound
+   stream on the site, add `dvr: false` too, which hides the *Don't speed up during DVR* rows.
 3. Put the adapter at `adapters/<site id>.js`. `scriptsOf()` in `background.js` registers the same
    ISOLATED and MAIN pair as the manifests use, in the MAIN world, in all frames, at `document_start`.
-4. Optionally, for the broadcast time: give the `SITES` entry a `clock` list (match patterns within `origins`,
+4. Add the site's colors to `popup.css` under `:root[data-site = '<site id>']`; without them its tab falls back to
+   the default color.
+5. Optionally, for the broadcast time: give the `SITES` entry a `clock` list (match patterns within `origins`,
    top-level pages only) and add `clock/<site id>.js` and `clock/<site id>.css`. `scriptsOf()` then also registers
    `<id>-clock` (`clock/core.js` plus those two files) in the ISOLATED world, top frame only, at `document_end`.
    See the header of `clock/core.js` for what a site file passes to `SLPSTRM_CLOCK.start()`, and keep every rule in the
@@ -806,8 +822,8 @@ tab of its own: the site's tab shows **Enable on this site** only while that add
 Content scripts get injected into every frame (`all_frames: true`), so a single page ends up
 running several independent instances. Frames without a `<video>` settle into the 1-second watch
 mode, which is cheap: each tick compares one attribute string and runs a couple of selectors. Note
-that `timer stopped` in the debug log now means the extension is switched off — during normal
-playback it should never appear.
+that `timer stopped` in the debug log means speed control was switched off, or the extension was
+disabled, removed, or updated — otherwise it should never appear during playback.
 
 ### Debugging
 
@@ -826,7 +842,8 @@ is moving fast; from 1.11.0 those troughs are still recorded, so expect the trou
 
 Whenever learned data is thrown away, a `flush` line tells you why, e.g.
 `flush {what: 'all', reason: 'seeked', samples: 812, troughs: 5640, levels: 50}`. The reasons are
-`seeked`, `media changed`, `recover (player healed)`, and `idle: …` when the extension goes idle
+`seeked`, `media changed`, `recover (player healed)`, `dvr hold ended` (*Don't speed up during DVR* let go;
+with `(setting disabled)` appended if you switched it off), and `idle: …` when the extension goes idle
 (not live, premiere, no video, disabled, no settings, bridge lost). `what: 'levels'` means buffer
 health could not be read for a whole short-term window, and `what: 'gain'` means the speed-up was
 re-armed after being found futile.

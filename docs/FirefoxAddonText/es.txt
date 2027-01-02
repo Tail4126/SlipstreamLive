@@ -14,7 +14,7 @@ El video llega por fragmentos, así que el búfer sube y baja como un diente de 
 
 ■ Ajustado para cada sitio
 
-Los valores por defecto están ajustados para cada sitio y navegador. Las transmisiones que no se pueden acelerar, como las de baja latencia (WebRTC) de TwitCasting, se omiten, y nunca toca VOD, clips ni anuncios. Los estrenos de YouTube quedan fuera salvo que los actives. Si el reproductor de Twitch se detiene con un error como "Error #3000", pulsa el propio botón de recarga de Twitch para que solo vuelva el video.
+Los valores por defecto están ajustados para cada sitio y navegador. Las transmisiones que no se pueden acelerar, como las de latencia ultrabaja (WebRTC) de TwitCasting, se omiten, y nunca toca VOD, clips ni anuncios. Los estrenos de YouTube quedan fuera salvo que los actives. Si el reproductor de Twitch se detiene con un error como "Error #3000", pulsa el propio botón de recarga de Twitch para que solo vuelva el video.
 
 DAZN, Kick, ABEMA, Douyin, Facebook, Instagram y Niconico solo funcionan con tu permiso: abre los ajustes con el icono de la extensión en ese sitio y pulsa "Activar en este sitio". Hasta entonces, la extensión no tiene ningún acceso a ese sitio.
 

@@ -34,12 +34,16 @@
  *     遅れると dash.js が範囲の中へ移します）。最前線にいるかどうかは tracker で推定します（DAZN と同じ）。
  *
  * ■ CM
- *   テレビの CM は、配信の映像そのものに差し込まれています（サーバー側の広告挿入。MPD のアドレスは
- *   Yospace の形式で、差し込まれた部分はそれぞれ別の Period になります）。番組の Period の ID は
- *   数字だけですが、差し込まれた Period の ID は「yo-1.0.1」のように yo- で始まります（2026 年 11 月の実測では、
- *   番組の終わりに yo-1.0.1・yo-1.0.2・yo-1.0.3 の 30 秒・30 秒・15 秒が続き、数字の ID の短い Period を挟んで
- *   次の番組に戻りました）。yo- の Period のあいだは制御しません。今どの Period を再生しているかは、dash.js のプレーヤーの実体
- *   （React の内部データから探します。search() を参照）に尋ねます。
+ *   テレビの CM は、配信の映像そのものに差し込まれていて、1 本ごとに別の Period になっています。見分ける手がかりは 2 つあり、
+ *   どちらかに当てはまる Period のあいだは制御しません。
+ *     1) ID が「yo-1.0.1」のように yo- で始まる … 番組の途中などに入る CM。15 秒か 30 秒のものが 3 本ほど続きます
+ *        （MPD のアドレスは Yospace の形式で、CM を差し替える仕組みのものとみられます）。映像のアドレスは読めません。
+ *     2) 映像のアドレス（SegmentTemplate の media）が mp4ad/ で始まる … 番組と番組の間などに入る CM と番組の宣伝。
+ *        Period の ID は番組と同じ数字だけなので、ID では見分けられません。
+ *   2027 年 1 月 2 日の実測では、同じアニメのチャンネルに両方がありました。同じ日に 10 チャンネルを調べると、番組の
+ *   アドレスは mp4/・mp4live/・mp4news/、番組の直前の無音のつなぎは mp4cd/ でした。CM だけを流す commercial
+ *   チャンネルは、調べた間ずっと mp4ad/ だったので、制御の対象外になります。
+ *   今どの Period を再生しているかは、dash.js のプレーヤーの実体（React の内部データから探します。search() を参照）に尋ねます。
  *   実体が見つからないときは、CM を見分けられないまま、ほかの判定だけで動きます。
  *
  * ■ バッジの位置
@@ -97,8 +101,11 @@
     /** video の React の内部ノードから、祖先へ何段まで実体を探すか。2026 年 11 月の実測では 3 段上にありました。 */
     const UPWARD = 12;
 
-    /** 差し込まれた Period（CM）の ID の形。番組の Period の ID は数字だけです。 */
+    /** CM の Period の ID の形（このファイルの冒頭の「CM」の 1）。 */
     const INSERTED = /^yo-/;
+
+    /** CM の映像のアドレスの形（同じく 2。例：mp4ad/abema-anime/0/…）。先頭に別のアドレスが付いても見つけられます。 */
+    const AD_MEDIA = /(^|\/)mp4ad\//;
 
     /**
      * セグメント 1 個の長さがまだ測れていないときに使う値（秒）。
@@ -153,6 +160,22 @@
             if (props !== null && typeof props === 'object' && owns(props.player, video)) return props.player;
         }
         return null;
+    }
+
+    /**
+     * 指定の Period の、映像のアドレスのひな形（SegmentTemplate の media）を、dash.js が読み込み済みの MPD から読む。
+     * MPD は数秒ごとに新しくなり、終わった Period は消えて番号（index）がずれるので、毎回 ID から番号を引き直します。
+     * @param {object|null} dash dash.js のプレーヤーの実体
+     * @param {string} id Period の ID
+     * @returns {string} アドレスのひな形。分からなければ空文字
+     */
+    function mediaOf(dash, id) {
+        const mpd     = safeCall(dash, 'getDashAdapter', null);
+        const periods = safeCall(mpd, 'getStreamsInfo', null);
+        const info    = Array.isArray(periods) ? periods.find((period) => period?.id === id) : null;
+        const set     = info ? safeCall(mpd, 'getAdaptationForType', null, info.index, 'video', info) : null;
+        const media   = set?.SegmentTemplate?.media;
+        return typeof media === 'string' ? media : '';
     }
 
     /**
@@ -228,16 +251,19 @@
         }
 
         /**
-         * 今再生している Period が、差し込まれたもの（CM）かどうか。
+         * 今再生している Period が、差し込まれたもの（CM）かどうか（見分け方はこのファイルの冒頭の「CM」を参照）。
          * dash.js の getActiveStream() は、再生位置が今いる Period を返します
          * （2026 年 11 月の実測で、ID が切り替わったのは再生位置がその Period の始まりに達したときでした）。
          * 実体が見つからない・尋ねられないときは false（番組とみなす）を返します。
+         * media() から 1 秒に最大 10 回ほど呼ばれますが、1 回 0.01 ミリ秒もかからないので、結果は覚えておきません。
          * @returns {boolean} 差し込まれた Period なら true
          */
         function inserted() {
-            const stream = safeCall(player(), 'getActiveStream', null);
-            const id = safeCall(stream, 'getStreamInfo', null)?.id;
-            return typeof id === 'string' && INSERTED.test(id);
+            const dash   = player();
+            const stream = safeCall(dash, 'getActiveStream', null);
+            const id     = safeCall(stream, 'getStreamInfo', null)?.id;
+            if (typeof id !== 'string') return false;
+            return INSERTED.test(id) || AD_MEDIA.test(mediaOf(dash, id));
         }
 
         /**

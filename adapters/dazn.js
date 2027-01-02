@@ -4,7 +4,7 @@
  * adapters/dazn.js — DAZN 専用の「アダプター」
  * =============================================================================
  *
- * ■ このサイトだけ読み込まれ方が違う
+ * ■ このサイトは許可制で読み込まれる（Kick・ABEMA など、DAZN より後に足したサイトも同じ）
  *   YouTube・Twitch・ツイキャス・TikTok と違い、DAZN のスクリプトは manifest に書いていません。
  *   ユーザーが設定画面の「このサイトで有効にする」で www.dazn.com へのアクセスを許可したときに、
  *   background.js が scripting.registerContentScripts() で

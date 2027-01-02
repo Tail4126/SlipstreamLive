@@ -14,7 +14,7 @@ Video přichází po kouscích, takže buffer roste a klesá jako pila; zrychlen
 
 ■ Vyladěno pro každý web
 
-Výchozí hodnoty jsou vyladěné pro každý web a prohlížeč. Přenosy, které zrychlit nejde, například přenosy TwitCastingu s nízkou latencí (WebRTC), se přeskakují a záznamů, klipů ani reklam se nikdy nedotkne. Premiéry na YouTube nechává být, dokud je nezapnete. Když se přehrávač Twitche zastaví s chybou jako „Error #3000“, stiskne vlastní tlačítko Twitche pro opětovné načtení, takže se vrátí jen video. V Chromu na počítačích s 6 a více jádry procesoru zajistí, aby TikTok LIVE použil standardní přehrávací jádro a změna rychlosti fungovala (lze vypnout).
+Výchozí hodnoty jsou vyladěné pro každý web a prohlížeč. Přenosy, které zrychlit nejde, například přenosy TwitCastingu s ultranízkou latencí (WebRTC), se přeskakují a záznamů, klipů ani reklam se nikdy nedotkne. Premiéry na YouTube nechává být, dokud je nezapnete. Když se přehrávač Twitche zastaví s chybou jako „Error #3000“, stiskne vlastní tlačítko Twitche pro opětovné načtení, takže se vrátí jen video. V Chromu na počítačích s 6 a více jádry procesoru zajistí, aby TikTok LIVE použil standardní přehrávací jádro a změna rychlosti fungovala (lze vypnout).
 
 Některé weby, například Kick, fungují jen s vaším svolením: na daném webu otevřete ikonou rozšíření nastavení a klikněte na „Zapnout na tomto webu“. Do té doby k němu rozšíření nemá žádný přístup.
 

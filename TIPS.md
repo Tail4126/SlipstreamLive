@@ -14,7 +14,7 @@ window.__slipstreamliveDebug = true;
 これで1秒ごとに現在の内部状態がコンソールへ出力されるようになります（`[slipstreamlive]` プレフィックス付き）。
 
 > **ページ読み込み時のログについて**
-> `adapter` 行と `cannot hijack …: accessor not found` 行は、ページを開いた直後（コンソールを開くより前）に流れます。このフラグはページ側の `window` に置かれるため再読み込みで消えてしまい、上の手順では拾えません。通常のデバッグでは気にしなくて構いません。
+> `adapter` 行は、ページを開いた直後（コンソールを開くより前）に流れます。このフラグはページ側の `window` に置かれるため再読み込みで消えてしまい、上の手順では拾えません。通常のデバッグでは気にしなくて構いません。
 
 ---
 
@@ -59,7 +59,7 @@ speedup  rate=1.25 now=8.32+0.00 health2.0s(avg=7.84 sd=1.20 n= 100) trough20.0s
 | 条件 | `margin` の値 |
 | :--- | :--- |
 | 下限機能が ON | `最低速度にする閾値` ＋ 段階ごとの上乗せ（安定 1.0 / 標準 0.3 / 積極的 0.1 秒） |
-| 下限機能が OFF、かつ `auto` が1以上 | セグメント1個ぶん（サイトが報告する目安、0.5〜5秒程度） |
+| 下限機能が OFF、かつ `auto` が1以上 | セグメント1個ぶん（サイトの報告や実測による目安。多くは0.5〜5秒、ABEMA と Instagram は10秒ほどになることがある） |
 
 下限が OFF のときに上乗せではなくセグメント長を使うのは、谷が0を割っても受け止める 0.15x のブレーキが無いためです。
 
@@ -80,8 +80,8 @@ speedup  rate=1.25 now=8.32+0.00 health2.0s(avg=7.84 sd=1.20 n= 100) trough20.0s
 | ログ内容 | 出るタイミング／意味 |
 | :--- | :--- |
 | `settings {...}` | `data-slpstrm` 属性経由で設定の変化を検出した時。現在有効な設定一式を表示 |
-| `media {...}` | 再生中のメディア（動画ID）が切り替わった時。`live` フラグを含み、YouTube のみ `premiere` フラグも含む。TikTok と DAZN の ID は `パス#番号` の形で、番号は同じ `<video>` の再生ソースが入れ替わるたび（LIVE フィードで次の配信へ移ったときなど）に増える。Kick の ID は `セッションID#番号` の形（IVS プレーヤーの再生セッションの ID で、チャンネルを移ったり読み込み直したりするたびに変わる）。プレーヤーの実体が見つからないときは TikTok・DAZN と同じ `パス#番号` になる。ABEMA も `パス#番号` の形で、チャンネルを移るとパスが変わる。テレビに差し込まれた CM（ID が `yo-` で始まる Period）の間は末尾に `#ad` が付き、`live: false` になる。Facebook と Instagram も `パス#番号` の形で、配信が終わったあとに残りを見返している間は `live: false` になる。ニコニコ生放送も `パス#番号` の形で、LIVE ボタンの `data-live-status` が `live` でない間（追っかけ再生・タイムシフト）は `live: false` になる |
-| `flush {what, reason, …}` | 学習した観測データを捨てた時（中身があるときだけ）。`what` は捨てた対象で、`all`（短期窓・谷・安定判定のすべて。`samples` / `troughs` / `levels` の件数を添える）・`levels`（安定判定用の履歴だけ）・`gain`（空回り判定の履歴）のいずれか。`reason` は、`all` なら `seeked`（シーク）・`media changed`（配信の切り替わり）・`recover (player healed)`（プレーヤーの立て直し）・`idle: not live` / `idle: premiere` / `idle: no video` / `idle: disabled` / `idle: no settings` / `idle: bridge lost`（待機に入った）、`levels` なら `no samples …`（短期窓の長さのあいだ残量が読めなかった）、`gain` なら `re-armed (latency grew)` / `re-armed (cooldown)`。1.11.0 からは、不安定になったときや状態が切り替わったときには捨てないので、その理由は出ない |
+| `media {...}` | 再生中のメディア（動画ID）が切り替わった時。`live` フラグを含み、YouTube のみ `premiere` フラグも含む。TikTok と DAZN の ID は `パス#番号` の形で、番号は同じ `<video>` の再生ソースが入れ替わるたび（LIVE フィードで次の配信へ移ったときなど）に増える。Kick の ID は `セッションID#番号` の形（IVS プレーヤーの再生セッションの ID で、チャンネルを移ったり読み込み直したりするたびに変わる）。プレーヤーの実体が見つからないときは TikTok・DAZN と同じ `パス#番号` になる。ABEMA と抖音も `パス#番号` の形で、チャンネルや直播間を移るとパスが変わる。ABEMA のテレビに入る CM（ID が `yo-` で始まる Period と、映像のアドレスが `mp4ad/` の Period）の間は末尾に `#ad` が付き、`live: false` になる。Facebook と Instagram も `パス#番号` の形で、配信が終わったあとに残りを見返している間は `live: false` になる。ニコニコ生放送も `パス#番号` の形で、LIVE ボタンの `data-live-status` が `live` でない間（追っかけ再生・タイムシフト）は `live: false` になる |
+| `flush {what, reason, …}` | 学習した観測データを捨てた時（中身があるときだけ）。`what` は捨てた対象で、`all`（短期窓・谷・安定判定のすべて。`samples` / `troughs` / `levels` の件数を添える）・`levels`（安定判定用の履歴だけ）・`gain`（空回り判定の履歴）のいずれか。`reason` は、`all` なら `seeked`（シーク）・`media changed`（配信の切り替わり）・`recover (player healed)`（プレーヤーの立て直し）・`dvr hold ended` / `dvr hold ended (setting disabled)`（「DVR 中は加速しない」の見送りが解けた）・`idle: not live` / `idle: premiere` / `idle: no video` / `idle: disabled` / `idle: no settings` / `idle: bridge lost`（待機に入った）、`levels` なら `no samples …`（短期窓の長さのあいだ残量が読めなかった）、`gain` なら `re-armed (latency grew)` / `re-armed (cooldown)`。1.11.0 からは、不安定になったときや状態が切り替わったときには捨てないので、その理由は出ない |
 | `stall {...}` | ライブ再生中にバッファ枯渇（`waiting` イベント）が発生した時。サイト名・再生位置・`readyState`・`health` を記録 |
 | `speedup is futile; standing down {...}` | `FUTILE` 状態に入った瞬間。要求量・実績・判定に使った窓の長さを添える |
 | `speedup re-armed { recover }` | `FUTILE` で見送っていた加速を再開した時。`recover` はその時に使った復帰しきい値（秒） |
@@ -89,9 +89,13 @@ speedup  rate=1.25 now=8.32+0.00 health2.0s(avg=7.84 sd=1.20 n= 100) trough20.0s
 | `cannot hijack playbackRate <error>` | `<video>` の乗っ取りをブラウザに拒まれた時。この要素については所有権を主張せず、速度制御を諦める |
 | `badges on fallback shelf <element>` | プレイヤーのコントロールバーが見つからず、バッジを左上の暗い帯へ逃がした時。Kick はマウスを動かしたときだけコントロールバーを作るため、ページを開いてから最初にマウスを動かすまでの間にも出る（コントロールバーが現れれば、以後はそちらへ移る） |
 | `tick failed <error>` | メインループが例外を投げた時（サイト側の仕様変更などが原因になりうる） |
-| `timer <ms>ms` / `timer stopped` | 監視周期が変わった時。**`timer stopped` は機能をOFFにしたことを意味し、再生中に現れることは想定されていない** — もし再生中にこれが出ていたら不具合の手がかりになる |
+| `timer <ms>ms` / `timer stopped` | 監視周期が変わった時。**`timer stopped` は、機能をOFFにしたか、拡張機能が無効化・削除・更新されてページとのつながりが切れたことを意味する** — どちらでもないのに再生中に出ていたら、不具合の手がかりになる |
+| `dvr hold on {...}` / `dvr hold off {...}` | 設定「DVR 中は加速しない」で制御を見送り始めた時／見送りをやめた時。`latency`（今の遅延）・`base`（最前線にいたときの遅延）・`edge`（巻き戻せる範囲の末尾からの遅れ。読めるのは YouTube だけ）・`behind`（判定に使った遅れ）・`limit`（設定の秒数）を添える。見送っている間は `normal` のまま 1.00x になる。設定をオフにしてやめたときは `{ reason: 'setting disabled' }` |
+| `bridge lost` / `bridge back` | 設定を渡す側（`content.js`）からの返事が途絶えた時／戻った時。拡張機能を無効化・削除・更新すると、4 秒ほどで `lost` が出る。Chrome では、ページに残った `content.js` が「無効」も書き込むため、たいてい先に `settings {...}` と `timer stopped` が出る。`back` が出るのは、開いているページへ新しい `content.js` が入る Firefox だけ |
+| `paint failed <error>` | バッジの描き直しに失敗した時。見た目だけの問題で、速度と音量の制御は続く |
 | `adapter <name> <url>` | ページ読み込み時に、どのサイト用アダプタが適用されたか（前述のとおり通常は見えません） |
 | `tiktok: the WebCodecs player is in use, …` | TikTok がそのページを WebCodecs 方式で再生していて、速度を変えられない時（ページごとに 1 回だけ）。Chrome で TikTok タブの「Chrome での速度変更を有効にする」がオフ、またはオンにしたあとページを再読み込みしていない状態。直後の `media {...}` は `live: false` になる |
+| `douyin: the WebCodecs player is in use, …` | 抖音で、上の TikTok と同じ状態になった時。見るのは Douyin タブの「Chrome での速度変更を有効にする」 |
 
 ---
 
@@ -99,17 +103,19 @@ speedup  rate=1.25 now=8.32+0.00 health2.0s(avg=7.84 sd=1.20 n= 100) trough20.0s
 
 | 症状 | まず見るところ |
 | :--- | :--- |
-| まったく加速しない | `auto=` の段階と `room=…/…` の左右。左が右を超えていなければ「まだ安全でない」と判断している状態。`calm=NO` が続いていないかも確認 |
+| まったく加速しない | `auto=` の段階と `room=…/…` の左右。左が右を超えていなければ「まだ安全でない」と判断している状態。`calm=NO` が続いていないかも確認。`dvr hold on` が出たあと `dvr hold off` が出ていなければ、「DVR 中は加速しない」で見送っている状態 |
 | 最低速度（0.15x）に入りすぎる | `trough` の `sd` が大きくないか。大きければ谷が暴れており、`auto=` を1段階「安定」寄りへ |
 | 加速するがすぐ戻る | `gain=` に `FUTILE` が付いていないか。付いていれば仕様どおりの動作 |
 | YouTube のプレミア公開で何も起きない | `media {... premiere: true}` の直後に `timer 1000ms` が出ていれば、設定で対象外にしているため意図的に手を引いた状態。`YouTube` タブの「プレミア公開も制御する」を確認 |
 | TikTok で何も起きない | `tiktok: the WebCodecs player is in use` の行が出ていないか。出ていれば速度を変えられない再生方式なので、`TikTok` タブの「Chrome での速度変更を有効にする」を確認してページを再読み込み。`media {...}` の行自体が出ない場合は、LIVE のページ（`/live`・`/@ユーザー名/live`）ではない可能性 |
+| 抖音で何も起きない | ログ自体が 1 行も出なければ、まだ許可していない（`Douyin` タブの「このサイトで有効にする」）。`douyin: the WebCodecs player is in use` が出ていれば、`Douyin` タブの「Chrome での速度変更を有効にする」を確認してページを再読み込み。`media {...}` が出ない場合は、直播間のページ（`live.douyin.com/<数字>`）ではない可能性 |
+| DAZN で何も起きない | ログ自体が 1 行も出なければ、まだ許可していない（`DAZN` タブの「このサイトで有効にする」）。`media {... live: false}` なら、見逃し配信など、ライブではない映像を見ている |
 | Kick で何も起きない | ログ自体が 1 行も出なければ、まだ許可していない（`Kick` タブの「このサイトで有効にする」）。`media {... live: false}` なら、アーカイブ・クリップを見ているか、配信に差し込まれた広告の最中で、意図的に制御していない状態 |
 | ABEMA で何も起きない | ログ自体が 1 行も出なければ、まだ許可していない（`ABEMA` タブの「このサイトで有効にする」）。`media {... id: "…#ad", live: false}` なら CM の最中で、意図的に制御していない状態（番組に戻れば `#ad` の無い id に変わる）。`live: false` のまま `#ad` も無ければ、ビデオ（見逃し配信）を見ている。音を消したままタブを裏に回すと、ABEMA 自身のプレーヤーが一時停止したり読み込みが遅れたりして、遅延が大きく伸びることがある（拡張機能が手を出していない CM の間にも起きた） |
 | Facebook で何も起きない | ログ自体が 1 行も出なければ、まだ許可していない（`Facebook` タブの「このサイトで有効にする」）。`media {... live: false}` なら、画面にいちばん大きく映っている動画が録画かリールで、意図的に制御していない状態 |
 | Instagram で何も起きない | ログ自体が 1 行も出なければ、まだ許可していない（`Instagram` タブの「このサイトで有効にする」）。`timer 1000ms` のまま `media {...}` が出なければ、ライブのページ（`/ユーザー名/live/`）ではない |
 | ニコニコ生放送で何も起きない | ログ自体が 1 行も出なければ、まだ許可していない（`Niconico` タブの「このサイトで有効にする」）。`media {... live: false}` なら、LIVE ボタンの `data-live-status` が `live` ではない（追っかけ再生・タイムシフト・放送の前後）。意図的に制御していない状態 |
 | Kick でくるくる表示のまま止まる | `recover seek #1` や `recover reload #1` が出ていれば、自動復帰が動いている。出ないまま止まり続けるなら、`Kick` タブの「読み込み中のまま止まったら自動復帰する」がオフか、一時停止中・広告中・アーカイブ（`media {... live: false}`）のどれか。`reload` の直後に Kick のプレイヤーが認証のエラーを出すのは、再生用のトークンの期限切れで、Kick 自身が新しいトークンで読み込み直すので問題ない。`#4` まで出ても戻らなければ、配信か回線そのものが止まっている |
-| 再生中に `timer stopped` が出る | 想定外。Issue での報告に役立つ手がかり |
+| 機能をオンにしたままなのに、再生中に `timer stopped` が出る | 拡張機能が更新・無効化されていれば正常（ページを再読み込みすると動き始める）。そうでなければ想定外で、Issue での報告に役立つ手がかり |
 
 Issueで不具合報告する際も、この `timer stopped` が再生中に出ていないか、`gain=` に `FUTILE` が付いているか、`calm` の状態がどうかを見ると原因の切り分けがしやすくなります。

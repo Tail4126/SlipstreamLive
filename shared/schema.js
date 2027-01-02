@@ -70,7 +70,7 @@
      *   `$`          … ここで文字列が終わる
      *   → "twitch.tv" と "player.twitch.tv" は一致し、"nottwitch.tv" は一致しません。
      *
-     * ■ origins を持つサイト（DAZN・Kick・ABEMA）の動かし方
+     * ■ origins を持つサイト（DAZN から後ろ）の動かし方
      *   1.6.0 までの 4 サイトは、manifest の content_scripts にスクリプトを静的に書いています。
      *   ここへホストを足すと、Chrome は更新時に新しい権限の承認を求め、承認されるまで
      *   すべての利用者の拡張機能を無効にしてしまいます。Firefox（Manifest V3）は、更新で
@@ -194,8 +194,8 @@
 
     /**
      * 許可を得てから動かすものの一覧（許可の単位）。SITES から組み立てます。
-     *   - サイトそのものが許可制（origins を持つ DAZN・Kick・ABEMA）… id はサイト ID、required: true
-     *   - サイトの追加のアドレス（extras。YouTube TV）               … id は extras の id、required: false
+     *   - サイトそのものが許可制（origins を持つサイト。DAZN から後ろ）… id はサイト ID、required: true
+     *   - サイトの追加のアドレス（extras。YouTube TV）                 … id は extras の id、required: false
      * site は設定値とアダプターを共有するサイトの ID です（読み込むアダプターは adapters/<site>.js）。
      * clock は配信当時の時刻を動かすアドレスで、サイトそのものが許可制のものだけが持ちます（SITES の clock を参照）。
      * background.js はこれを見てスクリプトを登録し、設定画面は許可の案内を出し分けます。
@@ -210,7 +210,7 @@
 
     /**
      * 「全サイトに同じ既定値を配る」ためのヘルパー。
-     * 例: all(true) → { youtube: true, twitch: true, twitcasting: true, tiktok: true, dazn: true, kick: true, abema: true }
+     * 例: all(true) → { youtube: true, twitch: true, …, niconico: true }（すべてのサイトが入ります）
      *
      * Object.fromEntries は [キー, 値] の配列をオブジェクトに変換する関数です。
      * SITES から鍵を起こすので、対応サイトを増やしても書き足しが要りません。
@@ -261,7 +261,7 @@
      *   dvrHoldBehind    … dvrHold の「最前線からの遅れ」の秒数。ふだんの遅延からよけいに遅れた秒数で比べます
      *   recover          … プレイヤーが止まったまま戻らないとき、自動で復帰させるか
      *                      （Twitch は「エラー #3000」などのエラー、Kick は読み込み中のまま止まった状態が対象）
-     *   forceMse         … Chrome の TikTok で、速度を変えられる再生方式（MSE）を選ばせるか
+     *   forceMse         … Chrome の TikTok と抖音で、速度を変えられる再生方式（MSE）を選ばせるか
      *                      （仕組みは adapters/tiktok.js の冒頭を参照）
      *   clock            … 再生バーに「配信当時の時刻」を表示するか（仕組みは clock/core.js の冒頭を参照）
      *   clockFormat      … 配信当時の時刻の表示形式（YYYY/MM/DD hh:mm:ss などの記号。clock/core.js の formatDate）
@@ -339,7 +339,7 @@
 
         // DVR 中は加速しない（1.14.0 で追加。Firefox 版のレビューでの要望から）。
         // 既存の利用者の動き（巻き戻した後も加速して最前線へ戻る）を変えないよう、既定はオフです。
-        // TikTok・抖音・Facebook・Instagram は巻き戻しが無いので、設定画面には出しません（SITES の dvr）。
+        // TikTok・抖音・Facebook・Instagram・ニコニコ生放送のタブには出しません（理由は SITES の dvr を参照）。
         dvrHold:          { def: all(false) },
         dvrHoldBehind:    { range: [10, 600, 5], def: all(60) },
 
