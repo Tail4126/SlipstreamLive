@@ -14,7 +14,7 @@ O vídeo chega aos blocos, por isso o buffer sobe e desce em dente de serra; ace
 
 ■ Afinado para cada site
 
-Os valores predefinidos estão afinados por site e por navegador. As emissões que não podem ser aceleradas, como as de baixa latência (WebRTC) do TwitCasting, são ignoradas, e VOD, clipes e anúncios nunca são tocados. As estreias do YouTube ficam de fora, a não ser que as atives. Se o leitor da Twitch parar com um erro como «Error #3000», carrega no próprio botão de recarregar da Twitch para que só o vídeo volte.
+Os valores predefinidos estão afinados por site e por navegador. As emissões que não podem ser aceleradas, como as de latência ultrabaixa (WebRTC) do TwitCasting, são ignoradas, e VOD, clipes e anúncios nunca são tocados. As estreias do YouTube ficam de fora, a não ser que as atives. Se o leitor da Twitch parar com um erro como «Error #3000», carrega no próprio botão de recarregar da Twitch para que só o vídeo volte.
 
 A DAZN, a Kick, a ABEMA, o Douyin, o Facebook, o Instagram e o Niconico só funcionam com a tua autorização: abre as definições pelo ícone da extensão nesse site e carrega em «Ativar neste site». Até lá, a extensão não tem qualquer acesso a esse site.
 

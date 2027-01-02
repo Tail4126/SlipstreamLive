@@ -115,7 +115,7 @@
     const resetSite = document.getElementById('reset-site');
 
     /**
-     * 許可を得てから動かすサイト（DAZN・Kick・ABEMA と YouTube TV）の案内と、その中の文言・ボタン。
+     * 許可を得てから動かすもの（shared/schema.js の GRANTS。DAZN から後ろのサイトと YouTube TV）の案内と、その中の文言・ボタン。
      * 表示するかどうかと文言は renderGrant() が決めます。
      */
     const grant       = document.getElementById('grant');
@@ -338,9 +338,9 @@
     /**
      * 選択中のサイトのタブで、許可の案内に使う「許可の単位」（GRANTS の 1 項目）を選ぶ。
      *
-     *   サイトそのものが許可制（DAZN・Kick・ABEMA） … 常にそれ
-     *   追加のアドレス（YouTube の YouTube TV）      … 今見ているページがそのアドレスのときか、
-     *                                                  この画面でたった今許可したときだけ
+     *   サイトそのものが許可制（DAZN から後ろのサイト） … 常にそれ
+     *   追加のアドレス（YouTube の YouTube TV）         … 今見ているページがそのアドレスのときか、
+     *                                                     この画面でたった今許可したときだけ
      *
      * 追加のアドレスを「今見ているページ」に限るのは、YouTube タブを開いた全員に
      * YouTube TV（米国内向けのサービス）の案内を出さないためです。

@@ -14,7 +14,7 @@ Video tiba secara berketul, jadi penimbal naik turun seperti gigi gergaji; mempe
 
 ■ Ditala untuk setiap tapak
 
-Nilai lalai ditala mengikut tapak dan pelayar. Siaran yang tidak boleh dipercepat, seperti siaran kependaman rendah (WebRTC) TwitCasting, dilangkau, dan VOD, klip serta iklan tidak pernah disentuh. Tayangan perdana YouTube juga dibiarkan kecuali anda menghidupkannya. Jika pemain Twitch terhenti dengan ralat seperti “Error #3000”, ia menekan butang muat semula Twitch sendiri supaya hanya video yang kembali.
+Nilai lalai ditala mengikut tapak dan pelayar. Siaran yang tidak boleh dipercepat, seperti siaran kependaman ultra rendah (WebRTC) TwitCasting, dilangkau, dan VOD, klip serta iklan tidak pernah disentuh. Tayangan perdana YouTube juga dibiarkan kecuali anda menghidupkannya. Jika pemain Twitch terhenti dengan ralat seperti “Error #3000”, ia menekan butang muat semula Twitch sendiri supaya hanya video yang kembali.
 
 DAZN, Kick, ABEMA, Douyin, Facebook, Instagram dan Niconico hanya berfungsi dengan kebenaran anda: buka tetapan melalui ikon sambungan di tapak itu dan tekan “Dayakan di tapak ini”. Sebelum itu, Slipstream Live langsung tiada akses ke tapak tersebut.
 

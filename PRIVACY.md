@@ -1,6 +1,6 @@
 # Privacy Policy / プライバシーポリシー
 
-**Last updated / 最終更新:** 2026-12-30
+**Last updated / 最終更新:** 2027-01-02
 
 > **Note on Language / 言語に関する注記**
 > このポリシーは英語で書いたものが正式版で、日本語訳は参考用です。両者の内容にズレがあった場合は英語版を優先します。
@@ -43,10 +43,10 @@ The Extension runs on your device. It doesn't collect, store remotely, or sell a
 | :--- | :--- | :--- |
 | Per-site settings | Playback rate, buffer thresholds, feature toggles for YouTube / Twitch / TwitCasting / TikTok / DAZN / Kick / ABEMA / Douyin / Facebook / Instagram / Niconico | So your preferences apply on each site |
 | Global settings | Master switch, badge display, broadcast time on/off and its display format (e.g. `[YYYY/MM/DD hh:mm:ss]`), elapsed time on/off, always-visible control bar on/off | So your preferences apply everywhere |
-| Settings tab state | `youtube`, `twitch`, `twitcasting`, `tiktok`, `dazn`, `kick`, `abema`, or `douyin` | So the settings open on the tab you last selected when you're not on a supported site |
+| Settings tab state | `youtube`, `twitch`, `twitcasting`, `tiktok`, `dazn`, `kick`, `abema`, `douyin`, `facebook`, `instagram`, or `niconico` | So the settings open on the tab you last selected when you're not on a supported site |
 | Settings format version | `2` | So settings saved by an older version are converted to the current format once, after an update |
 
-The "settings tab state" is just a short label for which of the eleven site tabs you last had selected in the settings. No URLs, titles, channel names, video IDs, timestamps — nothing like that. And for any site outside the supported eight, nothing is recorded at all.
+The "settings tab state" is just a short label for which of the eleven site tabs you last had selected in the settings. No URLs, titles, channel names, video IDs, timestamps — nothing like that. And for any site outside the supported eleven, nothing is recorded at all.
 
 #### 1.2 Only ever in memory (never saved)
 
@@ -100,6 +100,8 @@ https://tv.youtube.com/*           (only after you allow it)
 
 Live-chat frames are excluded on purpose. On these pages, the Extension only looks at the video player's buffer state and adjusts speed/volume. It doesn't touch page content, form inputs, cookies, credentials, or account info.
 
+On Twitch and Kick, it also gets a stuck player going again when the matching setting is on (the default): it presses Twitch's own reload button or has the site's player reload the stream. The player then fetches the video again from the service, as it does whenever you reload the page.
+
 When you turn on the broadcast time or the always-visible control bar (both off by default), the Extension also, on the top-level page of each site only: reads the stream's start time from the page (its structured data for search engines, the player, or the broadcast date printed on the page), inserts a small time display into the player's control bar, and changes the layout so the control bar stays visible. What it reads is used only to compute the time shown, and nothing from the page is saved or sent anywhere (the Twitch request in §3 sends only the channel name or video number from the address).
 
 On Facebook and Instagram, the Extension also asks the page's own video player whether the video being shown is live, so that it can leave recorded videos and reels alone. It doesn't read posts, messages, comments, or who you are.
@@ -117,9 +119,9 @@ One more thing happens on TikTok and Douyin, in Chromium-based browsers only: th
 
 #### Links in the settings page
 
-The settings page holds two links to the project's documentation site on GitHub Pages: the extension icon opens the home page, and the link in the bottom-right corner opens the user manual. Both open in a new tab.
+The settings page holds ordinary links to two places. The extension icon and the links in the bottom-right corner (getting started, user manual, and changelog) open the project's documentation site on GitHub Pages. The link in the bottom-left corner opens the developer's page on Ko-fi, where you can support development; it's entirely optional and changes nothing in the Extension. They all open in a new tab.
 
-Nothing is loaded until you click one. Clicking one is an ordinary navigation your browser performs, exactly as if you had typed the address in yourself — the Extension attaches no identifier, no settings, and nothing about what you were watching. Once a page from `github.io` is open, GitHub's own privacy policy applies to it, as it would for any other site you visit.
+Nothing is loaded until you click one. Clicking one is an ordinary navigation your browser performs, exactly as if you had typed the address in yourself — the Extension attaches no identifier, no settings, and nothing about what you were watching. Once a page from `github.io` is open, GitHub's own privacy policy applies to it, and on Ko-fi, Ko-fi's does, as it would for any other site you visit.
 
 #### The uninstall survey
 
@@ -187,7 +189,7 @@ For how the Extension actually works, see the [user manual](https://tail4126.git
 | :--- | :--- | :--- |
 | サイト別設定 | YouTube / Twitch / ツイキャス / TikTok / DAZN / Kick / ABEMA / 抖音 / Facebook / Instagram / ニコニコ生放送 ごとの再生速度、しきい値、機能のオン・オフ | 各サイトで設定を反映させるため |
 | 全体設定 | マスタースイッチ、バッジ表示、配信当時の時刻のオン・オフと表示形式（例: `[YYYY/MM/DD hh:mm:ss]`）、経過時間のオン・オフ、再生バーの常時表示のオン・オフ | どのサイトでも設定を反映させるため |
-| 設定画面のタブ状態 | `youtube` / `twitch` / `twitcasting` / `tiktok` / `dazn` / `kick` / `abema` / `douyin` | 対応サイト以外を開いているときに、最後に選択していたタブで設定画面を開くため |
+| 設定画面のタブ状態 | `youtube` / `twitch` / `twitcasting` / `tiktok` / `dazn` / `kick` / `abema` / `douyin` / `facebook` / `instagram` / `niconico` | 対応サイト以外を開いているときに、最後に選択していたタブで設定画面を開くため |
 | 設定の形式の版 | `2` | 古い版で保存された設定を、更新後に 1 度だけ今の形式へ書き換えるため |
 
 「設定画面のタブ状態」は、設定画面で対応11サイトのうちどのタブを最後に選択していたかを示す短いラベルにすぎません。URL、タイトル、チャンネル名、動画ID、日時などは一切記録しません。対応サイト以外については何も記録しません。
@@ -244,6 +246,8 @@ https://tv.youtube.com/*           （許可した場合のみ）
 
 ライブチャットのフレームはあえて対象外にしています。これらのページで行うのは、プレイヤーのバッファ状態を見て速度・音量を調整することだけです。ページ内容やフォーム入力、Cookie、認証情報、アカウント情報には触れません。
 
+Twitch と Kick では、それぞれの自動復帰の設定がオン（既定）のとき、止まったプレイヤーを立て直すこともします。Twitch 自身の再読み込みボタンを押すか、サイトのプレイヤーに配信を読み込み直させるもので、ページを再読み込みしたときと同じように、プレイヤーが配信サービスから映像を取り直します。
+
 配信当時の時刻か、再生バーの常時表示をオンにしたとき（どちらも既定はオフ）は、各サイトのいちばん外側のページでだけ、次のことも行います。配信開始時刻をページから読む（検索エンジン向けの構造化データ、プレイヤー、ページに書かれた放送日時）、プレイヤーの再生バーに小さな時刻の表示を入れる、再生バーが隠れないようにレイアウトを変える。読んだ内容は表示する時刻の計算にだけ使い、ページから読んだものを保存したり送ったりはしません（§3 の Twitch への問い合わせで送るのは、アドレスにあるチャンネル名か動画の番号だけです）。
 
 Facebook と Instagram では、録画やリールに触らないために、表示中の動画がライブかどうかをページ自身の動画プレイヤーに尋ねます。投稿・メッセージ・コメントや、あなたが誰であるかは読みません。
@@ -261,9 +265,9 @@ TikTok と抖音では、Chromium 系ブラウザの場合に限り、もう 1 �
 
 #### 設定画面内のリンクについて
 
-設定画面には、GitHub Pages 上のドキュメントサイトへのリンクが2つあります。拡張機能のアイコンがトップページ、右下のリンクが取扱説明書です。どちらも新しいタブで開きます。
+設定画面には、2 つの行き先への普通のリンクがあります。拡張機能のアイコンと、右下のリンク（はじめに・取扱説明書・変更履歴）は、GitHub Pages 上のドキュメントサイトを開きます。左下のリンクは、開発を応援できる Ko-fi の開発者のページを開きます（応援は任意で、使える機能は変わりません）。どれも新しいタブで開きます。
 
-クリックするまで、何も読み込みません。クリックしたあとの動作は、そのアドレスを自分で入力したときとまったく同じ、ブラウザによる通常のページ遷移です。本拡張機能が識別子や設定内容、視聴していた配信の情報をリンクに付け足すことはありません。`github.io` のページを開いた後は、他のサイトを訪れたときと同様に GitHub 側のプライバシーポリシーが適用されます。
+クリックするまで、何も読み込みません。クリックしたあとの動作は、そのアドレスを自分で入力したときとまったく同じ、ブラウザによる通常のページ遷移です。本拡張機能が識別子や設定内容、視聴していた配信の情報をリンクに付け足すことはありません。`github.io` のページを開いた後は、他のサイトを訪れたときと同様に GitHub 側のプライバシーポリシーが、Ko-fi のページでは Ko-fi のプライバシーポリシーが適用されます。
 
 #### アンインストール時のアンケートについて
 

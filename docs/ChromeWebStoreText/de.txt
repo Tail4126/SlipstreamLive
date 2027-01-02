@@ -14,7 +14,7 @@ Video kommt in Stücken an, daher steigt und fällt der Puffer wie ein Sägezahn
 
 ■ Auf jede Website abgestimmt
 
-Die Standardwerte sind pro Website und pro Browser abgestimmt. Streams, die sich nicht beschleunigen lassen, etwa die Low-Latency-Streams (WebRTC) von TwitCasting, werden übersprungen, und VODs, Clips und Werbung bleiben unberührt. YouTube-Premieren bleiben außen vor, solange du sie nicht einschaltest. Bleibt der Twitch-Player mit einem Fehler wie „Error #3000“ stehen, drückt es den Neu-laden-Knopf von Twitch selbst, sodass nur das Video zurückkommt. In Chrome auf Computern mit 6 oder mehr CPU-Kernen sorgt es dafür, dass TikTok LIVE seine Standard-Engine nutzt, damit Tempoänderungen funktionieren (abschaltbar).
+Die Standardwerte sind pro Website und pro Browser abgestimmt. Streams, die sich nicht beschleunigen lassen, etwa die Ultra-Low-Latency-Streams (WebRTC) von TwitCasting, werden übersprungen, und VODs, Clips und Werbung bleiben unberührt. YouTube-Premieren bleiben außen vor, solange du sie nicht einschaltest. Bleibt der Twitch-Player mit einem Fehler wie „Error #3000“ stehen, drückt es den Neu-laden-Knopf von Twitch selbst, sodass nur das Video zurückkommt. In Chrome auf Computern mit 6 oder mehr CPU-Kernen sorgt es dafür, dass TikTok LIVE seine Standard-Engine nutzt, damit Tempoänderungen funktionieren (abschaltbar).
 
 Manche Websites, etwa Kick, funktionieren erst mit deiner Erlaubnis: Öffne auf der Website über das Symbol der Erweiterung die Einstellungen und klicke auf „Auf dieser Website aktivieren“. Bis dahin hat die Erweiterung keinerlei Zugriff auf diese Website.
 

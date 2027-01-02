@@ -14,7 +14,7 @@ Video datang per potongan, sehingga buffer naik-turun seperti gigi gergaji; memp
 
 ■ Disetel untuk setiap situs
 
-Nilai default disetel per situs dan per browser. Siaran yang tidak bisa dipercepat, seperti siaran latensi rendah (WebRTC) TwitCasting, dilewati, dan VOD, klip, serta iklan tidak pernah disentuh. Premiere YouTube juga dibiarkan kecuali Anda mengaktifkannya. Jika pemutar Twitch berhenti dengan galat seperti “Error #3000”, ekstensi ini menekan tombol muat ulang milik Twitch sendiri sehingga hanya videonya yang kembali.
+Nilai default disetel per situs dan per browser. Siaran yang tidak bisa dipercepat, seperti siaran latensi ultra-rendah (WebRTC) TwitCasting, dilewati, dan VOD, klip, serta iklan tidak pernah disentuh. Premiere YouTube juga dibiarkan kecuali Anda mengaktifkannya. Jika pemutar Twitch berhenti dengan galat seperti “Error #3000”, ekstensi ini menekan tombol muat ulang milik Twitch sendiri sehingga hanya videonya yang kembali.
 
 DAZN, Kick, ABEMA, Douyin, Facebook, Instagram, dan Niconico hanya berjalan dengan izin Anda: buka pengaturan lewat ikon ekstensi di situs tersebut lalu tekan “Aktifkan di situs ini”. Sebelum itu, ekstensi ini sama sekali tidak memiliki akses ke situs tersebut.
 

@@ -48,7 +48,7 @@
     /**
      * 本体との接続が切れたときに、ページ側へ書き込む設定。
      * inject.js はこれを「拡張機能全体が無効」と受け取り、横取りしていた速度と音量を
-     * ページへ返して完全に止まります（adapters/tiktok.js のコア数の見せかけも止まります）。
+     * ページへ返して完全に止まります（TikTok と抖音のコア数の見せかけ（shared/util.js の steerCores()）も止まります）。
      */
     const STOPPED = JSON.stringify({ enabled: false });
 

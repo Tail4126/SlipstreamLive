@@ -29,6 +29,7 @@
  *   Auto   … バッファ残量を統計的に観測し、「安全に加速できる余裕」を自動推定する
  *   Gain   … 加速が実際に効いているかを検証し、無駄なら加速をやめる
  *   Noise  … 遅延のばらつきを記録する（デバッグ表示用）
+ *   Dvr    … 設定「DVR 中は加速しない」がオンのとき、巻き戻して見ている間の制御を見送る
  *   tick   … 上記すべてを 20 ミリ秒ごとに呼び出す司令塔
  *
  * ■ 速さのための約束事
@@ -101,9 +102,9 @@
 
     /**
      * 遅延（latency）と最前線にいるか（atHead）を問い合わせ直す間隔（ミリ秒）。
-     * どちらもバッジ表示と、加速を見送っている状態からの復帰判定（0.2 秒以上の変化を見る）
-     * にしか使わないため、0.1 秒ごとで足ります。YouTube では「詳細統計情報」を組み立てる
-     * 重めの API なので、毎回呼ばないことの効果が大きい部分です。
+     * 使うのはバッジ表示と、空回りで加速をやめた状態からの復帰判定（0.2 秒以上の変化を見る。Gain）、
+     * 「DVR 中は加速しない」の判定（10 秒以上の遅れを見る。Dvr）だけなので、0.1 秒ごとで足ります。
+     * YouTube では「詳細統計情報」を組み立てる重めの API なので、毎回呼ばないことの効果が大きい部分です。
      */
     const STATUS_MS  = 100;
 
@@ -626,7 +627,7 @@
     /**
      * ON/OFF として扱う設定キーの一覧。
      *
-     * forceMse（TikTok の再生方式の切り替え）はここに含めません。使うのは adapters/tiktok.js で、
+     * forceMse（TikTok と抖音の再生方式の切り替え）はここに含めません。使うのは shared/util.js の steerCores() で、
      * ページのスクリプトより先、このファイルが設定を受け取るより前の時点で必要になるため、
      * あちらが data-slpstrm 属性を直接読み、同じ「厳密に true のときだけ有効」の基準で検証します。
      */
@@ -715,7 +716,7 @@
     let mediaId  = null;
     /** @type {number} 次にメディアの情報を問い合わせる時刻 */
     let mediaAt  = -Infinity;
-    /** @type {{ latency: number, atHead: boolean }} 最後に問い合わせた遅延の情報 */
+    /** @type {{ latency: number, atHead: boolean, behind?: number }} 最後に問い合わせた遅延の情報 */
     let status   = { latency: NaN, atHead: true };
     /** @type {number} 次に遅延の情報を問い合わせる時刻 */
     let statusAt = -Infinity;
@@ -1518,6 +1519,7 @@
     /**
      * 学習してきた観測データをすべて捨てる。
      * @param {boolean} [release=false] true なら統計用に確保したメモリも手放す
+     * @param {string} [reason] デバッグログの flush に出す理由
      * @returns {void}
      */
     function purge(release = false, reason = 'unknown') {

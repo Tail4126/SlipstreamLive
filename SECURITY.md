@@ -37,11 +37,11 @@ Haven't heard anything after two weeks? Feel free to nudge the advisory thread.
 
 ### Scope
 
-**In scope** — anything in this repository: the content scripts, the MAIN-world control loop, the site adapters, the settings page, the manifest, and the static site published from `docs/`. Specifically:
+**In scope** — anything in this repository: the content scripts (the broadcast time in `clock/` included), the MAIN-world control loop, the site adapters, the background script, the settings page, the manifests, and the static site published from `docs/`. Specifically:
 
 * A page script escaping the MAIN/ISOLATED world boundary, or reaching the extension's internal helpers.
 * A page script sneaking out-of-range values through the `data-` attribute into the control loop.
-* Anything that makes the extension send network requests, load remote code, or transmit user data — [PRIVACY.md](PRIVACY.md) says it never does any of that.
+* Anything that makes the extension load remote code, transmit user data, or send any network request other than the one [PRIVACY.md](PRIVACY.md) allows: asking Twitch for a stream's start time, only while the broadcast time is on. That includes making this request carry more than the channel name or video number.
 * A page reading or changing the extension's stored settings without the user doing anything.
 * Anything in `docs/` that could be turned against a reader — an injected script on the published pages, or a link in the settings page or the manual that leads somewhere other than where it says.
 
@@ -96,11 +96,11 @@ Give me a reasonable amount of time to ship a fix before you publish details. On
 
 ### 報告の範囲
 
-**対象** — このリポジトリに含まれるものすべて（コンテンツスクリプト、MAIN world の制御ループ、各サイトアダプタ、設定画面、マニフェスト、`docs/` から公開している静的サイト）。特に次のようなものが対象です。
+**対象** — このリポジトリに含まれるものすべて（コンテンツスクリプト（配信当時の時刻を出す `clock/` を含む）、MAIN world の制御ループ、各サイトアダプタ、バックグラウンドのスクリプト、設定画面、マニフェスト、`docs/` から公開している静的サイト）。特に次のようなものが対象です。
 
 * ページ側のスクリプトが MAIN / ISOLATED の境界を越えたり、拡張機能の内部ヘルパーに触れたりできてしまう経路
 * ページ側のスクリプトが `data-` 属性経由で範囲外の値を制御ループに流し込める経路
-* 拡張機能が外部と通信したり、外部コードを読み込んだり、ユーザーデータを送信したりしてしまうもの（[PRIVACY.md](PRIVACY.md) では「一切やらない」と明言している部分です）
+* 拡張機能が外部コードを読み込んだり、ユーザーデータを送信したり、[PRIVACY.md](PRIVACY.md) で認めている 1 種類（配信当時の時刻をオンにしたときだけ行う、Twitch への開始時刻の問い合わせ）以外の通信をしてしまうもの。この問い合わせに、チャンネル名か動画の番号以外の情報を載せられてしまう経路も含みます
 * ユーザーが何もしていないのに、ページ側が保存済みの設定を読み書きできてしまうもの
 * `docs/` 配下で読者に害が及びうるもの。公開ページへのスクリプト混入や、設定画面・取扱説明書のリンクが表示と違う場所へ飛ぶ、といった経路
 

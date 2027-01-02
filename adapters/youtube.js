@@ -25,12 +25,17 @@
  *   needs()         … このサイトが必要とするバッファの目安秒数
  *   host()          … バッジを差し込みたい場所（コントロールバー）を返す
  *
+ *   次の 2 つは任意です。
+ *   heal()          … 止まったプレーヤーを立て直す（今は Twitch と Kick だけ。設定 recover がオンのときに呼ばれます）
+ *   status() の behind … 巻き戻せる範囲の末尾からの遅れ（今は YouTube だけ。inject.js の Dvr が使います）
+ *
  *   media() と status() は制御ループから頻繁に呼ばれるため、結果の入れ物（オブジェクト）を
  *   使い回して返してかまいません。inject.js は、次に呼ぶまでの間に値を読み終えます。
  *
  * ■ 読み込まれ方
  *   manifest.json は、サイトごとに「shared/util.js → そのサイトのアダプター → inject.js」
- *   だけを読み込みます。YouTube のページに Twitch・ツイキャス・TikTok のアダプターは入りません。
+ *   だけを読み込みます。YouTube のページに、ほかのサイトのアダプターは入りません。
+ *   許可制のサイト（DAZN から後ろ）は、background.js が同じ並びで登録します。
  *
  * ■ YouTube の特徴
  *   #movie_player 要素に、内部 API（getVideoData など）が生えています。

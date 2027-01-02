@@ -14,7 +14,7 @@ Wideo przychodzi kawałkami, więc bufor rośnie i spada jak piła; przyspieszen
 
 ■ Dostrojone do każdej witryny
 
-Wartości domyślne są dostrojone do każdej witryny i przeglądarki. Transmisje, których nie da się przyspieszyć, np. transmisje TwitCastingu o niskim opóźnieniu (WebRTC), są pomijane, a nagrania, klipy i reklamy nigdy nie są ruszane. Premiery na YouTube są pomijane, chyba że je włączysz. Jeśli odtwarzacz Twitcha zatrzyma się z błędem w rodzaju „Error #3000”, rozszerzenie naciska własny przycisk ponownego wczytania Twitcha, więc wraca tylko obraz.
+Wartości domyślne są dostrojone do każdej witryny i przeglądarki. Transmisje, których nie da się przyspieszyć, np. transmisje TwitCastingu o ultraniskim opóźnieniu (WebRTC), są pomijane, a nagrania, klipy i reklamy nigdy nie są ruszane. Premiery na YouTube są pomijane, chyba że je włączysz. Jeśli odtwarzacz Twitcha zatrzyma się z błędem w rodzaju „Error #3000”, rozszerzenie naciska własny przycisk ponownego wczytania Twitcha, więc wraca tylko obraz.
 
 DAZN, Kick, ABEMA, Douyin, Facebook, Instagram i Niconico działają dopiero za twoją zgodą: otwórz ustawienia ikoną rozszerzenia w tej witrynie i kliknij „Włącz w tej witrynie”. Do tego czasu rozszerzenie nie ma żadnego dostępu do tej witryny.
 

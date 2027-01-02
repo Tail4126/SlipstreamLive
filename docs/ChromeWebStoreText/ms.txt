@@ -14,7 +14,7 @@ Video tiba secara berketul, jadi penimbal naik turun seperti gigi gergaji; mempe
 
 ■ Ditala untuk setiap tapak
 
-Nilai lalai ditala mengikut tapak dan pelayar. Siaran yang tidak boleh dipercepat, seperti siaran kependaman rendah (WebRTC) TwitCasting, dilangkau, dan VOD, klip serta iklan tidak pernah disentuh. Tayangan perdana YouTube juga dibiarkan kecuali anda menghidupkannya. Jika pemain Twitch terhenti dengan ralat seperti “Error #3000”, ia menekan butang muat semula Twitch sendiri supaya hanya video yang kembali. Dalam Chrome pada komputer dengan 6 teras CPU atau lebih, ia membuat TikTok LIVE menggunakan enjin standardnya supaya perubahan kelajuan berfungsi (boleh dimatikan).
+Nilai lalai ditala mengikut tapak dan pelayar. Siaran yang tidak boleh dipercepat, seperti siaran kependaman ultra rendah (WebRTC) TwitCasting, dilangkau, dan VOD, klip serta iklan tidak pernah disentuh. Tayangan perdana YouTube juga dibiarkan kecuali anda menghidupkannya. Jika pemain Twitch terhenti dengan ralat seperti “Error #3000”, ia menekan butang muat semula Twitch sendiri supaya hanya video yang kembali. Dalam Chrome pada komputer dengan 6 teras CPU atau lebih, ia membuat TikTok LIVE menggunakan enjin standardnya supaya perubahan kelajuan berfungsi (boleh dimatikan).
 
 Sesetengah tapak, seperti Kick, hanya berfungsi dengan kebenaran anda: buka tetapan melalui ikon sambungan di tapak itu dan tekan “Dayakan di tapak ini”. Sebelum itu, Slipstream Live langsung tiada akses ke tapak tersebut.
 
